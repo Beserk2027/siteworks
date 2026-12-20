@@ -1,6 +1,24 @@
 {
-  "sitequote_full": {"product_id": "", "buy_url": ""},
-  "punchpro_full": {"product_id": "", "buy_url": ""},
-  "crewclock_full": {"product_id": "", "buy_url": ""},
-  "sitebook_pro": {"product_id": "", "buy_url": ""}
+  "_help": "Payhip: set secret (product secret key from the product's licence key settings) and buy_url. valid_days makes a key expire, e.g. 365 for a yearly plan.",
+  "sitequote_full": {
+    "provider": "payhip",
+    "secret": "",
+    "buy_url": ""
+  },
+  "punchpro_full": {
+    "provider": "payhip",
+    "secret": "",
+    "buy_url": ""
+  },
+  "crewclock_full": {
+    "provider": "payhip",
+    "secret": "",
+    "buy_url": ""
+  },
+  "sitebook_pro": {
+    "provider": "payhip",
+    "secret": "",
+    "buy_url": "",
+    "valid_days": 365
+  }
 }

@@ -60,14 +60,14 @@ open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(page('SiteWor
 NETWORK = {
     'buildcalc': ['advertising (Google AdMob, Android app only)'],
     'converter': ['advertising (Google AdMob, Android app only)', 'daily currency rates from ExchangeRate-API (open.er-api.com); no personal data is sent'],
-    'sitequote': ['licence key check with Gumroad when you unlock the full version'],
-    'punchpro': ['licence key check with Gumroad when you unlock the full version'],
-    'crewclock': ['licence key check with Gumroad when you unlock the full version'],
+    'sitequote': ['licence key check with Payhip when you unlock the full version'],
+    'punchpro': ['licence key check with Payhip when you unlock the full version'],
+    'crewclock': ['licence key check with Payhip when you unlock the full version'],
     'sitesafe': ['advertising (Google AdMob, Android app only)'],
     'toolpick': ['a small settings file from this website with store links; opening a store link takes you to that store, which has its own privacy policy'],
     'pricewatch': ['the monthly price file and supplier list from this website'],
     'tradedocs': ['a small file from this website with partner links; partner sites have their own privacy policies'],
-    'sitebook': ['licence key check with Gumroad for your subscription, about once a week'],
+    'sitebook': ['licence key check with Payhip for your subscription, about once a week'],
 }
 for a in apps:
     i = a['id']

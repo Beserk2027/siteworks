@@ -19,7 +19,7 @@ Future<void> runSiteApp(AppConfig config, WidgetBuilder home) async {
   await Settings.load();
   await Ads.init(config);
   await Billing.instance.init(config);
-  if (config.isPaidApp) License.remote.refresh();
+  if (config.isPaidApp) License.remote.refresh().then((_) => License.revalidate(config));
   runApp(SiteApp(config: config, home: home));
 }
 

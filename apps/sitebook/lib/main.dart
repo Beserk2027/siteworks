@@ -10,7 +10,4 @@ const config = AppConfig(
   privacyPolicyUrl: 'privacy/sitebook.html',
 );
 
-void main() => runSiteApp(config, (_) {
-      License.revalidate(config);
-      return const HomePage();
-    });
+void main() => runSiteApp(config, (_) => const HomePage());
