@@ -193,7 +193,7 @@ def main(feeds_path, prev_path, out_path):
             print(f"  MOVED {sid}: {h['moved_to']}")
         if h["fails"]:
             print(f"  FAIL {sid}: {h.get('error')}")
-        elif h["n"] == 0:
+        elif h["n"] == 0 and not h.get("blocked"):
             print(f"  EMPTY {sid} (no stories in the last {MAX_AGE_DAYS} days)")
 
 
