@@ -20,5 +20,10 @@
     "secret": "",
     "buy_url": "",
     "valid_days": 365
+  },
+  "healthkitchen_pro": {
+    "provider": "payhip",
+    "secret": "",
+    "buy_url": ""
   }
 }

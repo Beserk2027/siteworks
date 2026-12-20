@@ -1,4 +1,4 @@
-# Builds all 10 web apps and the website, and publishes them on GitHub Pages.
+# Builds all the web apps and the website, and publishes them on GitHub Pages.
 # Runs on every push to main and after the monthly price update.
 name: Website
 on:

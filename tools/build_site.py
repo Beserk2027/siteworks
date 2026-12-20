@@ -51,8 +51,8 @@ for a in apps:
 <div class="btns"><a class="btn" href="{i}/">Open app · افتح</a>
 {f'<a class="btn alt" href="{apk_base}/{i}.apk">Android APK</a>' if apk_base else ''}
 <a class="btn alt" href="privacy/{i}.html">Privacy</a></div></div>""")
-open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(page('SiteWorks apps for contractors and traders', f"""
-<header><h1>SiteWorks apps</h1><p>Practical tools for contracting and trading companies · أدوات عملية لشركات المقاولات والتجارة</p></header>
+open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(page('SiteWorks apps', f"""
+<header><h1>SiteWorks apps</h1><p>Practical tools for contracting and trading companies, and for everyday life · أدوات عملية لشركات المقاولات والتجارة وللحياة اليومية</p></header>
 <main><div class="grid">{''.join(cards)}</div>
 <p style="font-size:14px;color:#556;margin-top:24px">Open any app in your browser, then choose "Install" or "Add to Home screen" to use it like a phone app, even offline.
 افتح أي تطبيق في المتصفح ثم اختر «تثبيت» أو «إضافة إلى الشاشة الرئيسية» لاستخدامه كتطبيق، حتى دون إنترنت.</p></main>"""))
@@ -68,7 +68,11 @@ NETWORK = {
     'pricewatch': ['the monthly price file and supplier list from this website'],
     'tradedocs': ['a small file from this website with partner links; partner sites have their own privacy policies'],
     'sitebook': ['licence key check with Payhip for your subscription, about once a week'],
+    'healthkitchen': ['advertising (Google AdMob, Android app only)', 'recipe updates and partner links from this website; no personal or health data is sent', 'licence key check with Payhip when you unlock the full version'],
 }
+CHILDREN = {'healthkitchen': 'The app is meant for adults. It is not directed at children.'}
+HEALTH = ('<h3>Health information</h3><p>The health conditions you tick, your favourites, meal plan and shopping list are stored only on your device. '
+          'They are never sent to us, to advertisers or to anyone else. The app gives general information, not medical advice.</p>')
 for a in apps:
     i = a['id']
     net = ''.join(f'<li>{html.escape(n)}</li>' for n in NETWORK[i])
@@ -79,7 +83,8 @@ for a in apps:
 <h3>Camera and photos</h3><p>If you add photos, the app uses the camera or gallery only when you tap the button, and keeps the photos on your device.</p>
 <h3>Internet use</h3><p>The app connects to the internet only for:</p><ul>{net}</ul>
 {'<h3>Advertising</h3><p>The free Android app shows ads from Google AdMob. Google may use your device advertising ID to show and measure ads. You can reset or limit this in your phone settings. See <a href="https://policies.google.com/technologies/ads">how Google uses data in ads</a>. The web version shows no ads.</p>' if ads else ''}
-<h3>Children</h3><p>The app is meant for adults working in construction and trade. It is not directed at children.</p>
+<h3>Children</h3><p>{CHILDREN.get(i, 'The app is meant for adults working in construction and trade. It is not directed at children.')}</p>
+{HEALTH if i == 'healthkitchen' else ''}
 <h3>Contact</h3><p>Questions: <a href="mailto:{html.escape(email)}">{html.escape(email)}</a></p>
 <hr><div class="ar"><h3>الخصوصية باختصار</h3><p>يحفظ التطبيق بياناتك على جهازك فقط، ولا نبيع أي بيانات. يتصل بالإنترنت فقط للأغراض المذكورة أعلاه.</p></div>
 </article></main>"""
