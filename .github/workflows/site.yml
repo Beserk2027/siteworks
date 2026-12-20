@@ -28,7 +28,7 @@ jobs:
           base="/${GITHUB_REPOSITORY#*/}/"
           if [[ "${GITHUB_REPOSITORY#*/}" == *.github.io ]]; then base="/"; fi
           apk="https://github.com/${GITHUB_REPOSITORY}/releases/latest/download"
-          tools/build_web.sh "$base" "${CONTACT_EMAIL:-contact@example.com}" "$apk"
+          tools/build_web.sh "$base" "${CONTACT_EMAIL:-siteworks.apps@gmail.com}" "$apk"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist/site
