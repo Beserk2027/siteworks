@@ -1,4 +1,4 @@
-"""Builds digest.json for Majlis Feed: the latest headlines from every
+"""Builds digest.json for Globeline: the latest headlines from every
 built-in source in site/config/feeds.json, plus a health record that hides a
 source from the app after it has failed for a whole day and brings it back
 once it works again. Runs every two hours in a free GitHub Actions job.
@@ -27,7 +27,7 @@ EXCERPT = 220
 PER_SOURCE = 20
 MAX_AGE_DAYS = 4
 DEAD_AFTER = 12  # failed runs in a row; 12 runs two hours apart is one day
-UA = "MajlisFeed/1.0 (+https://github.com/beserk2027/siteworks; RSS reader)"
+UA = "Globeline/1.0 (+https://github.com/beserk2027/siteworks; RSS reader)"
 
 
 def feed_url(s):

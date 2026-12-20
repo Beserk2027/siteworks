@@ -1,4 +1,4 @@
-package app.siteworks.majlis
+package app.siteworks.globeline
 
 import io.flutter.embedding.android.FlutterActivity
 

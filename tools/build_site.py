@@ -68,7 +68,7 @@ NETWORK = {
     'pricewatch': ['the monthly price file and supplier list from this website'],
     'tradedocs': ['a small file from this website with partner links; partner sites have their own privacy policies'],
     'sitebook': ['licence key check with Payhip for your subscription, about once a week'],
-    'majlis': ['advertising (Google AdMob, Android app only)',
+    'globeline': ['advertising (Google AdMob, Android app only)',
                'news headlines from this website and from the news sites, YouTube channels and social accounts you choose to follow; opening a story takes you to the publisher, which has its own privacy policy',
                'licence key check with Payhip when you buy Pro'],
 }

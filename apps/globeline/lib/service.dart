@@ -143,10 +143,10 @@ class FeedService extends ChangeNotifier {
 
   /// Stories from the sources the user has switched on, filtered and sorted.
   List<FeedItem> timeline({String? cat, String? sourceId}) {
-    final lang = contentLang;
+    final langs = contentLangs;
     final on = {
       for (final s in allSources)
-        if (s.on && (lang == 'all' || s.lang == lang) && (cat == null || s.cat == cat) && (sourceId == null || s.id == sourceId))
+        if (s.on && (s.custom || langs.contains(s.lang)) && (cat == null || s.cat == cat) && (sourceId == null || s.id == sourceId))
           s.id,
     };
     return mergeItems(_items.where((i) => on.contains(i.sourceId)), muted: muted);
@@ -219,7 +219,7 @@ class FeedService extends ChangeNotifier {
 
   Future<String?> _get(String url) async {
     try {
-      final res = await http.get(Uri.parse(url), headers: kIsWeb ? null : {'User-Agent': 'MajlisFeed/1.0 (Android; RSS reader)'})
+      final res = await http.get(Uri.parse(url), headers: kIsWeb ? null : {'User-Agent': 'Globeline/1.0 (Android; RSS reader)'})
           .timeout(const Duration(seconds: 15));
       if (res.statusCode != 200) return null;
       return utf8.decode(res.bodyBytes, allowMalformed: true);
@@ -230,11 +230,29 @@ class FeedService extends ChangeNotifier {
 
   // ----- preferences
 
-  /// Which languages to show: all, en or ar.
-  String get contentLang => Settings.instance.getString('mj_lang') ?? 'all';
-  set contentLang(String v) {
-    Settings.instance.setString('mj_lang', v);
+  /// Languages of the stories to show. Starts with English and Arabic, or
+  /// Arabic alone for readers who chose the Arabic interface first.
+  Set<String> get contentLangs {
+    final v = Settings.instance.getString('mj_langs');
+    if (v == null) return Strings.isArabic ? {'ar'} : {'en', 'ar'};
+    return v.split(',').where((s) => s.isNotEmpty).toSet();
+  }
+
+  Future<void> toggleLang(String lang) async {
+    final set = contentLangs;
+    if (!set.remove(lang)) set.add(lang);
+    if (set.isEmpty) return;
+    await Settings.instance.setString('mj_langs', set.join(','));
     notifyListeners();
+  }
+
+  /// Languages that built-in sources are available in, most sources first.
+  List<String> get availableLangs {
+    final count = <String, int>{};
+    for (final s in defaultSources) {
+      count[s.lang] = (count[s.lang] ?? 0) + 1;
+    }
+    return count.keys.toList()..sort((a, b) => count[b]!.compareTo(count[a]!));
   }
 
   List<String> get muted => (Settings.instance.getString('mj_muted') ?? '').split('\n').where((s) => s.trim().isNotEmpty).toList();

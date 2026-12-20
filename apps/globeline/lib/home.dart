@@ -12,7 +12,10 @@ import 'strings.dart';
 
 FeedService get _svc => FeedService.instance;
 
-const categories = ['gulf', 'world', 'business', 'tech', 'sports', 'science', 'video', 'mine'];
+const categories = ['world', 'mideast', 'asia', 'europe', 'americas', 'africa', 'business', 'tech', 'sports', 'science', 'video', 'mine'];
+
+/// Languages written right to left.
+const rtlLangs = {'ar', 'fa', 'ur', 'he'};
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -26,7 +29,7 @@ class _HomePageState extends State<HomePage> {
   @override
   void initState() {
     super.initState();
-    Strings.register(majlisStrings);
+    Strings.register(globelineStrings);
     _svc.init().then((_) => _svc.refresh());
   }
 
@@ -163,7 +166,7 @@ class StoryCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final src = _svc.sourceById(item.sourceId);
     final theme = Theme.of(context);
-    final rtl = src?.lang == 'ar';
+    final rtl = rtlLangs.contains(src?.lang);
     final meta = '${src?.name ?? ''}  ·  ${timeAgo(item.published)}';
     return Card(
       margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),

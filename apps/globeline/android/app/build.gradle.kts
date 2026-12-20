@@ -12,7 +12,7 @@ val keystorePropertiesFile = rootProject.file(System.getenv("SITEWORKS_KEY_PROPE
 if (keystorePropertiesFile.exists()) keystoreProperties.load(FileInputStream(keystorePropertiesFile))
 
 android {
-    namespace = "app.siteworks.majlis"
+    namespace = "app.siteworks.globeline"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -23,7 +23,7 @@ android {
 
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "app.siteworks.majlis"
+        applicationId = "app.siteworks.globeline"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion

@@ -1,8 +1,8 @@
-/// Strings for Majlis Feed in English and Arabic.
-const majlisStrings = {
+/// Strings for Globeline in English and Arabic.
+const globelineStrings = {
   'en': {
     'feed': 'Feed', 'top': 'Top stories', 'social': 'Social', 'saved': 'Saved', 'sources': 'Sources',
-    'all': 'All', 'cat_gulf': 'Gulf', 'cat_world': 'World', 'cat_business': 'Business', 'cat_tech': 'Tech',
+    'all': 'All', 'cat_world': 'World', 'cat_mideast': 'Middle East', 'cat_asia': 'Asia', 'cat_europe': 'Europe', 'cat_americas': 'Americas', 'cat_africa': 'Africa', 'cat_business': 'Business', 'cat_tech': 'Tech',
     'cat_sports': 'Sports', 'cat_science': 'Science', 'cat_video': 'Video', 'cat_mine': 'My sources',
     'empty_feed': 'Pull down to load the latest stories. Choose what you follow under Sources.',
     'empty_top': 'Stories that several outlets are reporting will be grouped here so you can compare how each covers them.',
@@ -20,9 +20,9 @@ const majlisStrings = {
     'saved_limit': 'The free version keeps up to 30 saved stories.',
     'remove': 'Remove', 'default_sources': 'Built-in sources', 'my_sources': 'Your sources',
     'add_account': 'Add an account', 'platform': 'Platform', 'username': 'User name or profile link', 'label': 'Label (optional)',
-    'content_lang': 'Stories in', 'lang_all': 'Both', 'lang_en': 'English', 'lang_ar': 'Arabic',
+    'content_lang': 'Show stories in',
     'muted': 'Muted words', 'muted_hint': 'One word or phrase per line. Stories containing them are hidden.',
-    'advertise': 'Advertise in Majlis Feed', 'feed_failed': 'Some sources could not be loaded',
+    'advertise': 'Advertise in Globeline', 'feed_failed': 'Some sources could not be loaded',
     'pro_perks': 'Pro: no ads, unlimited sources and saved stories',
     'just_now': 'now', 'm_ago': 'm', 'h_ago': 'h', 'd_ago': 'd',
     'follow_tip': 'To see posts in your feed, add Bluesky, Mastodon or YouTube accounts as sources.',
@@ -30,7 +30,7 @@ const majlisStrings = {
   },
   'ar': {
     'feed': 'الأخبار', 'top': 'أبرز القصص', 'social': 'التواصل', 'saved': 'المحفوظة', 'sources': 'المصادر',
-    'all': 'الكل', 'cat_gulf': 'الخليج', 'cat_world': 'العالم', 'cat_business': 'الأعمال', 'cat_tech': 'التقنية',
+    'all': 'الكل', 'cat_world': 'العالم', 'cat_mideast': 'الشرق الأوسط', 'cat_asia': 'آسيا', 'cat_europe': 'أوروبا', 'cat_americas': 'الأمريكتان', 'cat_africa': 'أفريقيا', 'cat_business': 'الأعمال', 'cat_tech': 'التقنية',
     'cat_sports': 'الرياضة', 'cat_science': 'العلوم', 'cat_video': 'فيديو', 'cat_mine': 'مصادري',
     'empty_feed': 'اسحب للأسفل لتحميل آخر الأخبار. اختر ما تتابعه من المصادر.',
     'empty_top': 'القصص التي تنقلها عدة وسائل إعلام تُجمع هنا لتقارن تغطية كل منها.',
@@ -48,12 +48,18 @@ const majlisStrings = {
     'saved_limit': 'النسخة المجانية تحفظ حتى 30 قصة.',
     'remove': 'إزالة', 'default_sources': 'المصادر المدمجة', 'my_sources': 'مصادرك',
     'add_account': 'إضافة حساب', 'platform': 'المنصة', 'username': 'اسم المستخدم أو رابط الحساب', 'label': 'الوصف (اختياري)',
-    'content_lang': 'لغة الأخبار', 'lang_all': 'الكل', 'lang_en': 'الإنجليزية', 'lang_ar': 'العربية',
+    'content_lang': 'اعرض الأخبار بلغة',
     'muted': 'كلمات مكتومة', 'muted_hint': 'كلمة أو عبارة في كل سطر. تُخفى القصص التي تحتويها.',
-    'advertise': 'أعلن في مجلس فيد', 'feed_failed': 'تعذر تحميل بعض المصادر',
+    'advertise': 'أعلن في غلوب لاين', 'feed_failed': 'تعذر تحميل بعض المصادر',
     'pro_perks': 'برو: بلا إعلانات، ومصادر ومحفوظات بلا حدود',
     'just_now': 'الآن', 'm_ago': 'د', 'h_ago': 'س', 'd_ago': 'ي',
     'follow_tip': 'لتظهر المنشورات في الأخبار، أضف حسابات Bluesky أو ماستودون أو يوتيوب كمصادر.',
     'source_errors': 'لا يعمل',
   },
+};
+
+/// Language names, written in that language so readers recognise their own.
+const languageNames = {
+  'en': 'English', 'ar': 'العربية', 'fr': 'Français', 'es': 'Español', 'de': 'Deutsch', 'pt': 'Português',
+  'hi': 'हिंदी', 'ur': 'اردو', 'tr': 'Türkçe', 'fa': 'فارسی', 'id': 'Bahasa Indonesia', 'ru': 'Русский', 'sw': 'Kiswahili',
 };

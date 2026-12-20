@@ -6,6 +6,7 @@ import 'home.dart' show categories;
 import 'main.dart';
 import 'model.dart';
 import 'service.dart';
+import 'strings.dart';
 
 FeedService get _svc => FeedService.instance;
 
@@ -20,7 +21,7 @@ class SourcesPage extends StatelessWidget {
       builder: (context, _) {
         final defaults = _svc.defaultSources;
         final custom = _svc.customSources;
-        final lang = _svc.contentLang;
+        final langs = _svc.contentLangs;
         return Scaffold(
           appBar: AppBar(title: Text(tr('sources'))),
           floatingActionButton: FloatingActionButton.extended(
@@ -33,15 +34,14 @@ class SourcesPage extends StatelessWidget {
               title: Text(tr('content_lang')),
               subtitle: Padding(
                 padding: const EdgeInsets.only(top: 8),
-                child: SegmentedButton<String>(
-                  segments: [
-                    ButtonSegment(value: 'all', label: Text(tr('lang_all'))),
-                    ButtonSegment(value: 'en', label: Text(tr('lang_en'))),
-                    ButtonSegment(value: 'ar', label: Text(tr('lang_ar'))),
-                  ],
-                  selected: {lang},
-                  onSelectionChanged: (v) => _svc.contentLang = v.first,
-                ),
+                child: Wrap(spacing: 6, runSpacing: 6, children: [
+                  for (final l in _svc.availableLangs)
+                    FilterChip(
+                      label: Text(languageNames[l] ?? l),
+                      selected: langs.contains(l),
+                      onSelected: (_) => _svc.toggleLang(l),
+                    ),
+                ]),
               ),
             ),
             ListTile(
@@ -69,20 +69,20 @@ class SourcesPage extends StatelessWidget {
                 secondary: IconButton(icon: const Icon(Icons.delete_outline), tooltip: tr('remove'), onPressed: () => _svc.removeCustom(s)),
               ),
             for (final cat in categories.where((c) => c != 'mine')) ...[
-              if (defaults.any((s) => s.cat == cat && (lang == 'all' || s.lang == lang))) _header(context, tr('cat_$cat')),
-              for (final s in defaults.where((s) => s.cat == cat && (lang == 'all' || s.lang == lang)))
+              if (defaults.any((s) => s.cat == cat && langs.contains(s.lang))) _header(context, tr('cat_$cat')),
+              for (final s in defaults.where((s) => s.cat == cat && langs.contains(s.lang)))
                 SwitchListTile(
                   value: s.on,
                   onChanged: (v) => _svc.setOn(s, v),
                   title: Text(s.name),
-                  subtitle: Text('${s.lang == 'ar' ? 'العربية' : 'English'} · ${_typeLabel(s.type)}'),
+                  subtitle: Text('${languageNames[s.lang] ?? s.lang} · ${_typeLabel(s.type)}'),
                 ),
             ],
             const Divider(),
             ListTile(
               leading: const Icon(Icons.campaign_outlined),
               title: Text(tr('advertise')),
-              onTap: () => launchUrl(Uri.parse('mailto:${_svc.advertiseEmail}?subject=Majlis%20Feed%20advertising')),
+              onTap: () => launchUrl(Uri.parse('mailto:${_svc.advertiseEmail}?subject=Globeline%20advertising')),
             ),
           ]),
         );

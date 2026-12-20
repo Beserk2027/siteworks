@@ -3,12 +3,12 @@ import 'package:site_core/site_core.dart';
 import 'home.dart';
 
 const config = AppConfig(
-  appName: 'Majlis Feed',
-  appNameAr: 'مجلس فيد',
+  appName: 'Globeline',
+  appNameAr: 'غلوب لاين',
   seedColor: 0xFF00796B,
   adsEnabled: true,
-  proProductId: 'majlis_pro',
-  privacyPolicyUrl: 'privacy/majlis.html',
+  proProductId: 'globeline_pro',
+  privacyPolicyUrl: 'privacy/globeline.html',
 );
 
 void main() => runSiteApp(config, (_) => const HomePage());

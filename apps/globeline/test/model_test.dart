@@ -2,8 +2,9 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:majlis/home.dart' show categories;
-import 'package:majlis/model.dart';
+import 'package:globeline/home.dart' show categories;
+import 'package:globeline/model.dart';
+import 'package:globeline/strings.dart';
 
 const rss = '''<?xml version="1.0"?>
 <rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>Demo</title>
@@ -124,7 +125,7 @@ void main() {
     for (final s in sources) {
       expect(ids.add(s['id'] as String), isTrue, reason: 'duplicate ${s['id']}');
       expect(categories, contains(s['cat']), reason: s['id'] as String);
-      expect(['en', 'ar'], contains(s['lang']));
+      expect(languageNames.keys, contains(s['lang']), reason: s['id'] as String);
       expect(SourceType.values.map((t) => t.name), contains(s['type']));
     }
     expect(sources.where((s) => s['on'] == true && s['lang'] == 'ar'), isNotEmpty);

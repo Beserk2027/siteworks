@@ -1,6 +1,6 @@
 {
-    "name": "majlis",
-    "short_name": "majlis",
+    "name": "globeline",
+    "short_name": "globeline",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
