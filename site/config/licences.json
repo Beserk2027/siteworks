@@ -15,6 +15,11 @@
     "secret": "",
     "buy_url": ""
   },
+  "majlis_pro": {
+    "provider": "payhip",
+    "secret": "",
+    "buy_url": ""
+  },
   "sitebook_pro": {
     "provider": "payhip",
     "secret": "",

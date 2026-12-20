@@ -1,0 +1,50 @@
+# Majlis Feed: every two hours, reads the built-in news sources listed in
+# site/config/feeds.json and publishes digest.json on the news-data branch,
+# where the app downloads it. Sources that fail for a whole day are hidden
+# from the app until they work again, so the list looks after itself.
+name: News digest
+on:
+  schedule:
+    - cron: "17 */2 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main, "claude/**"]
+    paths:
+      - site/config/feeds.json
+      - apps/majlis/tool/build_digest.py
+      - .github/workflows/news.yml
+permissions:
+  contents: write
+concurrency:
+  group: news-digest
+  cancel-in-progress: false
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install feedparser
+      - name: Previous health record
+        run: |
+          git fetch --depth=1 origin news-data 2>/dev/null && git show FETCH_HEAD:digest.json > "$RUNNER_TEMP/prev.json" || echo '{}' > "$RUNNER_TEMP/prev.json"
+      - name: Build digest
+        run: |
+          mkdir -p "$RUNNER_TEMP/out"
+          python apps/majlis/tool/build_digest.py site/config/feeds.json "$RUNNER_TEMP/prev.json" "$RUNNER_TEMP/out/digest.json"
+      - name: Publish to the news-data branch
+        # Only the main branch publishes; other branches just test the sources.
+        if: github.ref == 'refs/heads/main'
+        run: |
+          cd "$RUNNER_TEMP/out"
+          git init -q -b news-data
+          git config user.name "news-bot"
+          git config user.email "news-bot@users.noreply.github.com"
+          git add digest.json
+          git commit -qm "News digest $(date -u +%FT%TZ)"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" news-data
+        env:
+          GH_TOKEN: ${{ github.token }}
