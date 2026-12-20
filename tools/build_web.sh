@@ -3,7 +3,7 @@
 # Usage: tools/build_web.sh <base_path e.g. /siteworks/> <contact_email> <apk_base_url>
 set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"
-base="${1:-/}"; email="${2:-contact@example.com}"; apk="${3:-apk}"
+base="${1:-/}"; email="${2:-contact@example.com}"; apk="${3-}"
 out="$root/dist/site"
 rm -rf "$out" && mkdir -p "$out"
 python3 "$root/tools/build_site.py" "$out" "$email" "$apk"

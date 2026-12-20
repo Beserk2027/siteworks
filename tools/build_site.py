@@ -49,7 +49,7 @@ for a in apps:
 <span class="tag">{html.escape(a['model'])}</span>
 <p>{html.escape(a['en_desc'])}</p><p class="ar">{html.escape(a['ar_desc'])}</p>
 <div class="btns"><a class="btn" href="{i}/">Open app · افتح</a>
-<a class="btn alt" href="{apk_base}/{i}.apk">Android APK</a>
+{f'<a class="btn alt" href="{apk_base}/{i}.apk">Android APK</a>' if apk_base else ''}
 <a class="btn alt" href="privacy/{i}.html">Privacy</a></div></div>""")
 open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(page('SiteWorks apps for contractors and traders', f"""
 <header><h1>SiteWorks apps</h1><p>Practical tools for contracting and trading companies · أدوات عملية لشركات المقاولات والتجارة</p></header>

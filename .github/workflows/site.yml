@@ -24,10 +24,15 @@ jobs:
       - name: Build site
         env:
           CONTACT_EMAIL: ${{ vars.CONTACT_EMAIL }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           base="/${GITHUB_REPOSITORY#*/}/"
           if [[ "${GITHUB_REPOSITORY#*/}" == *.github.io ]]; then base="/"; fi
-          apk="https://github.com/${GITHUB_REPOSITORY}/releases/latest/download"
+          # Show APK download buttons only once a release with APKs exists.
+          apk=""
+          if gh api "repos/${GITHUB_REPOSITORY}/releases/latest" >/dev/null 2>&1; then
+            apk="https://github.com/${GITHUB_REPOSITORY}/releases/latest/download"
+          fi
           tools/build_web.sh "$base" "${CONTACT_EMAIL:-siteworks.apps@gmail.com}" "$apk"
       - uses: actions/upload-pages-artifact@v3
         with:
