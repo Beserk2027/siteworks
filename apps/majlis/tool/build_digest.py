@@ -3,6 +3,10 @@ built-in source in site/config/feeds.json, plus a health record that hides a
 source from the app after it has failed for a whole day and brings it back
 once it works again. Runs every two hours in a free GitHub Actions job.
 
+Sites that refuse servers but serve phones are listed under "direct" and the
+app reads them itself. A feed that moved is found again through the site's
+home page.
+
 Only the headline, a short excerpt, the image address and the link are kept;
 readers open the publisher's own page for the story.
 
@@ -14,6 +18,7 @@ import html
 import json
 import re
 import sys
+import urllib.parse
 import urllib.request
 
 import feedparser
@@ -77,11 +82,48 @@ def when(e):
     return None
 
 
+HEADERS = {"User-Agent": UA, "Accept": "application/rss+xml, application/atom+xml, application/xml, text/xml, */*"}
+LINK = re.compile(r"<link[^>]+>", re.I)
+HREF = re.compile(r"""href=["']([^"']+)["']""", re.I)
+# Answers that mean the site refuses servers but would answer a phone, so the
+# app reads these sources directly instead of hiding them.
+BLOCKED = {401, 403, 405, 406, 429, 451, 503}
+
+
+def download(url):
+    with urllib.request.urlopen(urllib.request.Request(url, headers=HEADERS), timeout=25) as r:
+        return r.read()
+
+
+def discover(url):
+    """Finds the feed a site's home page advertises, for feeds that moved."""
+    parts = urllib.parse.urlsplit(url)
+    page = download(f"{parts.scheme}://{parts.netloc}/").decode("utf-8", "replace")
+    for tag in LINK.findall(page):
+        low = tag.lower()
+        if "alternate" in low and ("application/rss+xml" in low or "application/atom+xml" in low):
+            m = HREF.search(tag)
+            if m:
+                return urllib.parse.urljoin(url, html.unescape(m.group(1)))
+    return None
+
+
 def fetch(s):
-    req = urllib.request.Request(feed_url(s), headers={"User-Agent": UA, "Accept": "application/rss+xml, application/atom+xml, application/xml, text/xml, */*"})
-    with urllib.request.urlopen(req, timeout=25) as r:
-        body = r.read()
-    parsed = feedparser.parse(body)
+    url = feed_url(s)
+    try:
+        parsed = feedparser.parse(download(url))
+        if not parsed.entries:
+            raise ValueError("no entries")
+    except Exception as ex:  # noqa: BLE001
+        if getattr(ex, "code", None) in BLOCKED or s.get("type", "rss") != "rss":
+            raise
+        moved = discover(url)
+        if not moved or moved == url:
+            raise
+        parsed = feedparser.parse(download(moved))
+        if not parsed.entries:
+            raise
+        s["moved_to"] = moved
     cutoff = dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=MAX_AGE_DAYS)
     items = []
     for e in parsed.entries[:40]:
@@ -104,8 +146,6 @@ def fetch(s):
         items.append(item)
         if len(items) >= PER_SOURCE:
             break
-    if not parsed.entries:
-        raise ValueError("no entries")
     return items
 
 
@@ -125,21 +165,32 @@ def main(feeds_path, prev_path, out_path):
                 got = f.result()
                 items.extend(got)
                 health[s["id"]] = {"fails": 0, "n": len(got)}
+                if s.get("moved_to"):
+                    health[s["id"]]["moved_to"] = s["moved_to"]
             except Exception as ex:  # noqa: BLE001 - any failure counts
+                code = getattr(ex, "code", None)
+                if code in BLOCKED:
+                    # Refused to servers only: phones read it directly.
+                    health[s["id"]] = {"fails": 0, "n": 0, "blocked": True, "error": str(ex)[:120]}
+                    continue
                 fails = prev_health.get(s["id"], {}).get("fails", 0) + 1
                 health[s["id"]] = {"fails": fails, "n": 0, "error": str(ex)[:120]}
     items.sort(key=lambda i: i.get("p", ""), reverse=True)
     dead = sorted(i for i, h in health.items() if h["fails"] >= DEAD_AFTER)
+    blocked = sorted(i for i, h in health.items() if h.get("blocked"))
     out = {
         "updated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "items": items,
         "dead": dead,
+        "direct": blocked,
         "health": health,
     }
     json.dump(out, open(out_path, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     ok = sum(1 for h in health.values() if h["fails"] == 0)
-    print(f"{len(items)} stories from {ok}/{len(sources)} sources; hidden: {', '.join(dead) or 'none'}")
+    print(f"{len(items)} stories from {ok - len(blocked)}/{len(sources)} sources; read on phones: {', '.join(blocked) or 'none'}; hidden: {', '.join(dead) or 'none'}")
     for sid, h in sorted(health.items()):
+        if h.get("moved_to"):
+            print(f"  MOVED {sid}: {h['moved_to']}")
         if h["fails"]:
             print(f"  FAIL {sid}: {h.get('error')}")
         elif h["n"] == 0:

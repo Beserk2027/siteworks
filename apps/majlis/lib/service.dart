@@ -161,11 +161,13 @@ class FeedService extends ChangeNotifier {
     final digestTime = DateTime.tryParse('${_digest['updated'] ?? ''}');
     final digestFresh = digestTime != null && DateTime.now().toUtc().difference(digestTime) < const Duration(hours: 6);
 
-    // Sources read on the phone: the user's own, plus the defaults when the
-    // digest is missing or old (not on the web, where browsers block it).
+    // Sources read on the phone: the user's own, the built-in ones that
+    // refuse the digest server, and all built-in ones when the digest is
+    // missing or old. Not on the web, where browsers block other sites.
+    final refuseServer = {...((_digest['direct'] as List?) ?? const []).cast<String>()};
     final direct = [
       ...customSources.where((s) => s.on),
-      if (!digestFresh && !kIsWeb) ...defaultSources.where((s) => s.on),
+      if (!kIsWeb) ...defaultSources.where((s) => s.on && (!digestFresh || refuseServer.contains(s.id))),
     ];
     final fetched = <FeedItem>[];
     errors.clear();
