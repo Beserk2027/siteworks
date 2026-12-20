@@ -53,7 +53,6 @@
   {"id": "alarabiya", "name": "العربية", "type": "rss", "url": "https://www.alarabiya.net/feed/rss2/ar.xml", "lang": "ar", "cat": "mideast", "on": true},
   {"id": "aawsat", "name": "الشرق الأوسط", "type": "rss", "url": "https://aawsat.com/feed", "lang": "ar", "cat": "mideast", "on": true},
   {"id": "alkhaleej", "name": "الخليج", "type": "rss", "url": "https://www.alkhaleej.ae/rss.xml", "lang": "ar", "cat": "mideast", "on": false},
-  {"id": "albayan", "name": "البيان", "type": "rss", "url": "https://www.albayan.ae/rss", "lang": "ar", "cat": "mideast", "on": false},
   {"id": "cnnarabic", "name": "سي إن إن بالعربية", "type": "rss", "url": "https://arabic.cnn.com/api/v1/rss/rss.xml", "lang": "ar", "cat": "world", "on": false},
   {"id": "france24ar", "name": "فرانس 24", "type": "rss", "url": "https://www.france24.com/ar/rss", "lang": "ar", "cat": "world", "on": false},
   {"id": "dwar", "name": "DW عربية", "type": "rss", "url": "https://rss.dw.com/rdf/rss-ar-all", "lang": "ar", "cat": "world", "on": false},

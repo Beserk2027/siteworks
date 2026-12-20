@@ -38,7 +38,8 @@ class _HomePageState extends State<HomePage> {
     return ListenableBuilder(
       listenable: _svc,
       builder: (context, _) {
-        final pages = [const FeedView(), const TopView(), const SocialView(), const SavedView()];
+        // Not const, so each view rebuilds when the feed changes.
+        final pages = [FeedView(key: const ValueKey(0)), TopView(), SocialView(), SavedView()];
         return SiteScaffold(
           config: config,
           actions: [
@@ -125,7 +126,12 @@ class _FeedViewState extends State<FeedView> {
           onRefresh: _svc.refresh,
           child: items.isEmpty
               ? ListView(children: [
-                  Padding(padding: const EdgeInsets.all(32), child: Text(tr('empty_feed'), textAlign: TextAlign.center)),
+                  Padding(
+                    padding: const EdgeInsets.all(32),
+                    child: _svc.loading
+                        ? const Center(child: CircularProgressIndicator())
+                        : Text(tr('empty_feed'), textAlign: TextAlign.center),
+                  ),
                 ])
               : ListView.builder(
                   itemCount: items.length + (featured.isNotEmpty ? 1 : 0) + 1,
@@ -236,7 +242,7 @@ class StoryCard extends StatelessWidget {
             Navigator.pop(ctx);
             final s = _svc.sourceById(item.sourceId);
             Navigator.of(context).push(MaterialPageRoute(
-              builder: (_) => SiteScaffold(config: config, title: s?.name, showSettings: false, body: FeedView(sourceId: item.sourceId)),
+              builder: (_) => SiteScaffold(config: config, title: s?.name, showSettings: false, body: ListenableBuilder(listenable: _svc, builder: (_, _) => FeedView(sourceId: item.sourceId))),
             ));
           }),
         ]),
