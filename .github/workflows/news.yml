@@ -48,6 +48,10 @@ jobs:
           git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" news-data
         env:
           GH_TOKEN: ${{ github.token }}
+      - name: Print the test digest
+        if: github.ref != 'refs/heads/main'
+        run: |
+          echo "DIGEST_B64_START"; gzip -9c "$RUNNER_TEMP/out/digest.json" | base64 -w0; echo; echo "DIGEST_B64_END"
       - name: Keep the test digest
         if: github.ref != 'refs/heads/main'
         uses: actions/upload-artifact@v4
