@@ -1,0 +1,30 @@
+# Refreshes MaterialPrice Watch's market prices once a month from the World
+# Bank's free commodity data, then republishes the website.
+name: Monthly prices
+on:
+  schedule:
+    - cron: "0 6 5 * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install openpyxl
+      - run: python apps/pricewatch/tool/update_prices.py site/config/prices.json
+      - name: Commit if changed
+        run: |
+          git config user.name "price-bot"
+          git config user.email "price-bot@users.noreply.github.com"
+          git add site/config/prices.json
+          git diff --cached --quiet || (git commit -m "Monthly price update" && git push)
+      - name: Republish website
+        run: gh workflow run site.yml
+        env:
+          GH_TOKEN: ${{ github.token }}

@@ -1,0 +1,201 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter/foundation.dart';
+import 'package:url_launcher/url_launcher.dart';
+
+import 'unlock.dart';
+
+import 'ads.dart';
+import 'app_config.dart';
+import 'billing.dart';
+import 'license.dart';
+import 'remote_config.dart';
+import 'settings.dart';
+import 'strings.dart';
+import 'theme.dart';
+
+/// Loads settings, ads and billing, then runs the app.
+Future<void> runSiteApp(AppConfig config, WidgetBuilder home) async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Settings.load();
+  await Ads.init(config);
+  await Billing.instance.init(config);
+  if (config.isPaidApp) License.remote.refresh();
+  runApp(SiteApp(config: config, home: home));
+}
+
+class SiteApp extends StatelessWidget {
+  const SiteApp({super.key, required this.config, required this.home});
+  final AppConfig config;
+  final WidgetBuilder home;
+
+  @override
+  Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: Settings.instance,
+      builder: (context, _) {
+        final lang = Settings.instance.languageCode;
+        return MaterialApp(
+          title: lang == 'ar' ? config.appNameAr : config.appName,
+          debugShowCheckedModeBanner: false,
+          theme: buildTheme(config.seedColor, Brightness.light),
+          darkTheme: buildTheme(config.seedColor, Brightness.dark),
+          locale: Locale(lang),
+          supportedLocales: const [Locale('en'), Locale('ar')],
+          localizationsDelegates: GlobalMaterialLocalizations.delegates,
+          home: Builder(builder: home),
+        );
+      },
+    );
+  }
+}
+
+/// App name in the current language.
+String appTitle(AppConfig c) => Strings.isArabic ? c.appNameAr : c.appName;
+
+/// A screen with the app bar, a settings button and the banner slot.
+class SiteScaffold extends StatelessWidget {
+  const SiteScaffold({
+    super.key,
+    required this.config,
+    required this.body,
+    this.title,
+    this.actions = const [],
+    this.floatingActionButton,
+    this.showSettings = true,
+    this.bottom,
+  });
+
+  final AppConfig config;
+  final Widget body;
+  final String? title;
+  final List<Widget> actions;
+  final Widget? floatingActionButton;
+  final bool showSettings;
+
+  /// Optional navigation bar shown above the banner.
+  final Widget? bottom;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(title ?? appTitle(config)),
+        actions: [
+          ...actions,
+          if (showSettings)
+            IconButton(
+              tooltip: tr('settings'),
+              icon: const Icon(Icons.settings_outlined),
+              onPressed: () => Navigator.of(context).push(MaterialPageRoute(
+                  builder: (_) => SettingsPage(config: config))),
+            ),
+        ],
+      ),
+      body: SafeArea(child: body),
+      floatingActionButton: floatingActionButton,
+      bottomNavigationBar: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [?bottom, BannerSlot(config: config)],
+      ),
+    );
+  }
+}
+
+class SettingsPage extends StatefulWidget {
+  const SettingsPage({super.key, required this.config, this.extra = const []});
+  final AppConfig config;
+  final List<Widget> extra;
+
+  @override
+  State<SettingsPage> createState() => _SettingsPageState();
+}
+
+class _SettingsPageState extends State<SettingsPage> {
+  @override
+  void initState() {
+    super.initState();
+    Billing.instance.results.listen((ok) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(tr(ok ? 'thanks' : 'purchase_failed'))));
+    });
+  }
+
+  Future<void> _buy(String id) async {
+    final ok = await Billing.instance.buy(id);
+    if (!ok && mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(tr('store_unavailable'))));
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final s = Settings.instance;
+    final c = widget.config;
+    return ListenableBuilder(
+      listenable: s,
+      builder: (context, _) => Scaffold(
+        appBar: AppBar(title: Text(tr('settings'))),
+        body: ListView(
+          children: [
+            ListTile(
+              leading: const Icon(Icons.language),
+              title: Text(tr('language')),
+              trailing: SegmentedButton<String>(
+                segments: const [
+                  ButtonSegment(value: 'en', label: Text('EN')),
+                  ButtonSegment(value: 'ar', label: Text('ع')),
+                ],
+                selected: {s.languageCode},
+                onSelectionChanged: (v) => s.languageCode = v.first,
+              ),
+            ),
+            ListTile(
+              leading: const Icon(Icons.straighten),
+              title: Text(tr('units')),
+              trailing: SegmentedButton<bool>(
+                segments: [
+                  ButtonSegment(value: true, label: Text(tr('metric'))),
+                  ButtonSegment(value: false, label: Text(tr('imperial'))),
+                ],
+                selected: {s.metric},
+                onSelectionChanged: (v) => s.metric = v.first,
+              ),
+            ),
+            ...widget.extra,
+            if (c.isPaidApp)
+              ListTile(
+                leading: const Icon(Icons.workspace_premium_outlined),
+                title: Text(tr('full_version')),
+                trailing: s.proUnlocked ? Text(tr('unlocked')) : null,
+                onTap: s.proUnlocked ? null : () => showUnlockSheet(context, c),
+              ),
+            if (c.adsEnabled &&
+                Ads.started &&
+                c.removeAdsProductId != null &&
+                !s.adsRemoved)
+              ListTile(
+                leading: const Icon(Icons.block),
+                title: Text(tr('remove_ads')),
+                onTap: () => _buy(c.removeAdsProductId!),
+              ),
+            if (c.usePlayBilling && !kIsWeb)
+              ListTile(
+                leading: const Icon(Icons.restore),
+                title: Text(tr('restore')),
+                onTap: Billing.instance.restore,
+              ),
+            if (c.privacyPolicyUrl != null && sitePage(c.privacyPolicyUrl!) != null)
+              ListTile(
+                leading: const Icon(Icons.privacy_tip_outlined),
+                title: Text(tr('privacy')),
+                onTap: () => launchUrl(Uri.parse(sitePage(c.privacyPolicyUrl!)!),
+                    mode: LaunchMode.externalApplication),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}

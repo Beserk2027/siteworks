@@ -1,0 +1,43 @@
+# Builds all 10 web apps and the website, and publishes them on GitHub Pages.
+# Runs on every push to main and after the monthly price update.
+name: Website
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Build site
+        env:
+          CONTACT_EMAIL: ${{ vars.CONTACT_EMAIL }}
+        run: |
+          base="/${GITHUB_REPOSITORY#*/}/"
+          if [[ "${GITHUB_REPOSITORY#*/}" == *.github.io ]]; then base="/"; fi
+          apk="https://github.com/${GITHUB_REPOSITORY}/releases/latest/download"
+          tools/build_web.sh "$base" "${CONTACT_EMAIL:-contact@example.com}" "$apk"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

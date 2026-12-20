@@ -1,0 +1,9 @@
+{
+  "stores": [
+    {"name": "Amazon.com", "url": "https://www.amazon.com/s?k={q}&tag={tag}", "tag": ""},
+    {"name": "Amazon.ae", "url": "https://www.amazon.ae/s?k={q}&tag={tag}", "tag": ""},
+    {"name": "Amazon.sa", "url": "https://www.amazon.sa/s?k={q}&tag={tag}", "tag": ""},
+    {"name": "Amazon.co.uk", "url": "https://www.amazon.co.uk/s?k={q}&tag={tag}", "tag": ""}
+  ],
+  "disclosure": ""
+}
