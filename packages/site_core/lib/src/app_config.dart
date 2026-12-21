@@ -12,6 +12,7 @@ class AppConfig {
     this.buyUrl,
     this.licenseProductId,
     this.usePlayBilling = false,
+    this.showUnits = true,
   });
 
   final String appName;
@@ -42,6 +43,9 @@ class AppConfig {
 
   /// Use Google Play Billing (only once the app is published on Play).
   final bool usePlayBilling;
+
+  /// Whether the settings page offers metric or imperial units.
+  final bool showUnits;
 
   bool get isPaidApp => proProductId != null;
 

@@ -37,7 +37,11 @@ class _BannerSlotState extends State<BannerSlot> {
   bool _loaded = false;
 
   bool get _wanted =>
-      widget.config.adsEnabled && Ads.started && !Settings.instance.adsRemoved;
+      widget.config.adsEnabled &&
+      Ads.started &&
+      !Settings.instance.adsRemoved &&
+      // A paid licence also removes ads in apps that have both.
+      !(widget.config.isPaidApp && Settings.instance.proUnlocked);
 
   @override
   void didChangeDependencies() {

@@ -1,0 +1,46 @@
+# Keeps Hikaya's drama catalog in step with the submission and report issue
+# forms, then republishes the website. No one has to approve each listing.
+name: Hikaya catalog
+on:
+  issues:
+    types: [opened, edited, closed, reopened, labeled]
+permissions:
+  contents: write
+  issues: write
+  actions: write
+concurrency:
+  group: dramas
+  cancel-in-progress: false
+jobs:
+  intake:
+    if: contains(github.event.issue.labels.*.name, 'drama-submission') || contains(github.event.issue.labels.*.name, 'drama-report')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Update catalog
+        run: python tools/drama_intake.py "$GITHUB_EVENT_PATH" site/config/dramas.json "$RUNNER_TEMP/comment.md"
+      - name: Commit and republish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "hikaya-bot"
+          git config user.email "hikaya-bot@users.noreply.github.com"
+          git add site/config/dramas.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Hikaya catalog: issue #${{ github.event.issue.number }}"
+            for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
+            gh workflow run site.yml
+          fi
+      - name: Reply on the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ github.event.issue.number }}
+        run: |
+          if [ -s "$RUNNER_TEMP/comment.md" ]; then
+            gh issue comment "$NUMBER" --repo "$GITHUB_REPOSITORY" --body-file "$RUNNER_TEMP/comment.md"
+          fi

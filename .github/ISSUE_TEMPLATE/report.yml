@@ -1,0 +1,24 @@
+name: Report a drama in Hikaya
+description: Report a series for copyright, a real person shown without consent, or harmful content.
+title: "Report: "
+labels: ["drama-report"]
+body:
+  - type: input
+    id: series
+    attributes: {label: Series id (filled in by the app), placeholder: "gh12"}
+    validations: {required: true}
+  - type: dropdown
+    id: reason
+    attributes:
+      label: Reason
+      options:
+        - Copyright (it uses my work)
+        - A real person is shown without consent
+        - Sexual content involving minors
+        - Illegal, hateful or violent content
+        - Broken link or wrong price
+        - Other
+    validations: {required: true}
+  - type: textarea
+    id: details
+    attributes: {label: Details (for copyright, link to your original work)}

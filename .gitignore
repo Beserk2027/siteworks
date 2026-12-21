@@ -8,3 +8,4 @@ android/.gradle/
 *.jks
 key.properties
 dist/
+__pycache__/

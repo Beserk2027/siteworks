@@ -1,0 +1,27 @@
+{
+  "name": "DevSouq",
+  "name_ar": "ديف سوق",
+  "commission_percent": 20,
+  "featured_buy_url": "",
+  "owner_login": "Beserk2027",
+  "auto_publish_store_links": true,
+  "checkout_hosts": ["lemonsqueezy.com", "gumroad.com", "payhip.com"],
+  "store_hosts": {
+    "play": ["play.google.com"],
+    "appstore": ["apps.apple.com"],
+    "windows": ["apps.microsoft.com"]
+  },
+  "categories": [
+    ["business", "Business", "الأعمال"],
+    ["productivity", "Productivity", "الإنتاجية"],
+    ["construction", "Construction & trade", "المقاولات والتجارة"],
+    ["finance", "Finance", "المالية"],
+    ["education", "Education", "التعليم"],
+    ["health", "Health & fitness", "الصحة واللياقة"],
+    ["ai", "AI tools", "أدوات الذكاء الاصطناعي"],
+    ["lifestyle", "Lifestyle", "أسلوب الحياة"],
+    ["games", "Games", "الألعاب"],
+    ["developer", "Developer tools", "أدوات المطورين"],
+    ["other", "Other", "أخرى"]
+  ]
+}

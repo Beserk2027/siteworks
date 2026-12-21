@@ -15,6 +15,11 @@
     "secret": "",
     "buy_url": ""
   },
+  "globeline_pro": {
+    "provider": "payhip",
+    "secret": "",
+    "buy_url": ""
+  },
   "sitebook_pro": {
     "provider": "payhip",
     "secret": "",
@@ -25,5 +30,11 @@
     "provider": "payhip",
     "secret": "",
     "buy_url": ""
+  },
+  "siteask_pro": {
+    "provider": "payhip",
+    "secret": "",
+    "buy_url": "",
+    "valid_days": 365
   }
 }
