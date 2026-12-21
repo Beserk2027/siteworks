@@ -1,0 +1,18 @@
+import 'package:site_core/site_core.dart';
+
+import 'ai.dart';
+import 'home.dart';
+
+const config = AppConfig(
+  appName: 'SiteAsk AI',
+  appNameAr: 'سايت آسك للذكاء الاصطناعي',
+  seedColor: 0xFF5E35B1,
+  adsEnabled: true,
+  proProductId: 'siteask_pro',
+  privacyPolicyUrl: 'privacy/siteask.html',
+);
+
+void main() => runSiteApp(config, (_) {
+      remote.refresh();
+      return const HomePage();
+    });

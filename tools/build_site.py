@@ -68,8 +68,12 @@ NETWORK = {
     'pricewatch': ['the monthly price file and supplier list from this website'],
     'tradedocs': ['a small file from this website with partner links; partner sites have their own privacy policies'],
     'sitebook': ['licence key check with Payhip for your subscription, about once a week'],
+    'siteask': ['sending the messages you type to an AI service to get the answer (see "AI answers" below)', 'advertising (Google AdMob, Android app only)', 'licence key check with Payhip if you buy Pro', 'a small settings file from this website with expert packs and partner suggestions'],
     'hikaya': ['the drama catalog file from this website', 'poster pictures from YouTube (i.ytimg.com), which receives your IP address like any website',
                'opening an episode, a store or a submission form takes you to YouTube, Gumroad, Payhip or GitHub, which have their own privacy policies'],
+}
+AI_NOTE = {
+    'siteask': '<h3>AI answers</h3><p>When you send a message, the conversation of that chat (your messages, earlier answers and the selected expert\'s instructions) is sent to an AI service to write the answer. By default it goes through our relay on Cloudflare Workers to one of these services: Google Gemini API, Groq, Cerebras, OpenRouter or Cloudflare Workers AI. Our relay does not store your messages. Those services process them under their own terms; free AI services may keep messages and use them to improve their products, and staff may review them. <b>Do not type passwords, bank details, ID numbers or other sensitive personal information.</b> If you add your own key, messages go straight from your device to the service you chose, under your own account. Your chats are saved only on your device.</p>',
 }
 AUDIENCE = {'hikaya': 'Hikaya is meant for viewers aged 13 and over. Series marked 18+ are hidden unless you turn them on. It is not directed at children under 13.'}
 for a in apps:
@@ -81,6 +85,7 @@ for a in apps:
 <h3>What the app stores</h3><p>Everything you enter or save (for example projects, quotes, workers, photos, notes or your saved dramas) is saved only on your device or in your browser's storage. If you uninstall the app or clear browser data, it is deleted. Files you share (PDF or spreadsheet) go only where you send them.</p>
 {'' if i == 'hikaya' else '<h3>Camera and photos</h3><p>If you add photos, the app uses the camera or gallery only when you tap the button, and keeps the photos on your device.</p>'}
 <h3>Internet use</h3><p>The app connects to the internet only for:</p><ul>{net}</ul>
+{AI_NOTE.get(i, '')}
 {'<h3>Advertising</h3><p>The free Android app shows ads from Google AdMob. Google may use your device advertising ID to show and measure ads. You can reset or limit this in your phone settings. See <a href="https://policies.google.com/technologies/ads">how Google uses data in ads</a>. The web version shows no ads.</p>' if ads else ''}
 <h3>Children</h3><p>{html.escape(AUDIENCE.get(i, 'The app is meant for adults working in construction and trade. It is not directed at children.'))}</p>
 <h3>Contact</h3><p>Questions: <a href="mailto:{html.escape(email)}">{html.escape(email)}</a></p>

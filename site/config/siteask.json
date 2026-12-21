@@ -1,0 +1,26 @@
+{
+  "_help": "SiteAsk AI settings. relay: the Cloudflare Worker address (https://siteask.<your-subdomain>.workers.dev). free_daily / pro_daily: messages a day. experts: extra or sponsored expert packs (same fields as the built-in ones, plus sponsor and sponsor_url). sponsors: cards shown under an answer when a keyword matches; url may be a full link or a page on this website.",
+  "relay": "",
+  "free_daily": 20,
+  "pro_daily": 200,
+  "reward_bonus": 10,
+  "rewarded_unit": "ca-app-pub-3940256099942544/5224354917",
+  "providers": [
+    {"id": "gemini", "name": "Google Gemini", "base": "https://generativelanguage.googleapis.com/v1beta/openai", "model": "gemini-flash-latest", "key_url": "https://aistudio.google.com/apikey"},
+    {"id": "groq", "name": "Groq", "base": "https://api.groq.com/openai/v1", "model": "openai/gpt-oss-120b", "key_url": "https://console.groq.com/keys"},
+    {"id": "openrouter", "name": "OpenRouter (free models)", "base": "https://openrouter.ai/api/v1", "model": "openrouter/free", "key_url": "https://openrouter.ai/keys"}
+  ],
+  "experts": [],
+  "sponsors": [
+    {"keywords": ["quotation", "quote", "عرض سعر"], "title_en": "Turn this into a PDF quote in a minute", "title_ar": "حوّلها إلى عرض سعر PDF في دقيقة", "text_en": "SiteQuote: your item library, bilingual PDF, send on WhatsApp.", "text_ar": "سايت كوت: مكتبة بنودك وملف PDF ثنائي اللغة للإرسال عبر واتساب.", "url": "sitequote/"},
+    {"keywords": ["snag", "punch list", "handover", "ملاحظات", "تسليم"], "title_en": "Track snags with photos on the plan", "title_ar": "تابع الملاحظات بالصور على المخطط", "text_en": "PunchPro: signed handover reports.", "text_ar": "بانش برو: تقارير تسليم موقّعة.", "url": "punchpro/"},
+    {"keywords": ["attendance", "overtime", "wages", "salary", "حضور", "رواتب", "أجور"], "title_en": "Attendance and wage sheets in seconds", "title_ar": "كشوف الحضور والأجور في ثوانٍ", "text_en": "CrewClock works offline.", "text_ar": "كرو كلوك يعمل دون إنترنت.", "url": "crewclock/"},
+    {"keywords": ["incoterm", "hs code", "proforma", "packing list", "landed cost", "شروط التسليم", "فاتورة مبدئية"], "title_en": "Make the trade documents now", "title_ar": "أنشئ المستندات التجارية الآن", "text_en": "TradeDocs: proforma, commercial invoice, packing list in English and Arabic.", "text_ar": "تريد دوكس: فاتورة مبدئية وتجارية وقائمة تعبئة بالعربية والإنجليزية.", "url": "tradedocs/"},
+    {"keywords": ["concrete", "blocks", "rebar", "tiles", "paint", "خرسانة", "بلوك", "حديد", "بلاط", "دهان"], "title_en": "Check the quantities with 26 free calculators", "title_ar": "تحقق من الكميات بـ 26 حاسبة مجانية", "text_en": "BuildCalc Suite.", "text_ar": "حاسبة البناء.", "url": "buildcalc/"},
+    {"keywords": ["drill", "grinder", "generator", "welder", "laser level", "مثقاب", "جلاخة", "مولد", "لحام"], "title_en": "Which tool should you buy?", "title_ar": "أي عدة تشتري؟", "text_en": "ToolPick buying guides and rent-or-buy calculator.", "text_ar": "أدلة تول بيك وحاسبة الاستئجار أو الشراء.", "url": "toolpick/"},
+    {"keywords": ["toolbox talk", "risk assessment", "scaffold", "safety", "سلامة", "سقالة"], "title_en": "Daily safety checklists and toolbox talks", "title_ar": "قوائم سلامة يومية وأحاديث السلامة", "text_en": "SiteSafe Toolbox.", "text_ar": "صندوق السلامة للموقع.", "url": "sitesafe/"},
+    {"keywords": ["site diary", "daily report", "progress report", "تقرير يومي", "تقرير التقدم"], "title_en": "Daily site diary in two minutes", "title_ar": "يومية الموقع في دقيقتين", "text_en": "SiteBook builds the weekly client report for you.", "text_ar": "سايت بوك يبني تقرير العميل الأسبوعي.", "url": "sitebook/"}
+  ],
+  "disclosure": "Suggested · SiteWorks app or partner",
+  "disclosure_ar": "اقتراح · تطبيق من سايت ووركس أو شريك"
+}
