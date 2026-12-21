@@ -7,6 +7,7 @@ base="${1:-/}"; email="${2:-contact@example.com}"; apk="${3-}"
 out="$root/dist/site"
 rm -rf "$out" && mkdir -p "$out"
 python3 "$root/tools/build_site.py" "$out" "$email" "$apk"
+python3 "$root/tools/build_market.py" "$out" "$email" "${GITHUB_REPOSITORY:-Beserk2027/siteworks}"
 for app in $(ls "$root/apps"); do
   (cd "$root/apps/$app" && flutter build web --release --no-web-resources-cdn --no-wasm-dry-run --base-href "${base}${app}/" >/dev/null)
   cp -r "$root/apps/$app/build/web" "$out/$app"

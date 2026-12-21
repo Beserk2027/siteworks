@@ -1,0 +1,86 @@
+name: Submit an AI drama to Hikaya
+description: List your AI-made short drama in the Hikaya app. Checks run automatically and it goes live in about 15 minutes.
+title: "Drama: "
+labels: ["drama-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Before you start**
+        1. Upload a trailer and at least one free episode to YouTube (public or unlisted, with embedding allowed).
+        2. To sell the full series, create a video product on Gumroad or Payhip and add Hikaya as your affiliate (Gumroad: add **siteworks.apps@gmail.com** under Affiliates; Payhip: email us for our affiliate sign-up). The current share is shown in the app's Creators tab and on the [creator terms](https://beserk2027.github.io/siteworks/creators.html).
+        3. Paste the affiliate product link below (Gumroad links contain `?a=` or `/a/`, Payhip links end in `/b/CODE/NUMBER`).
+
+        Leave the store link empty to list a free series.
+  - type: input
+    id: title
+    attributes: {label: Series title, placeholder: "The Last Heir"}
+    validations: {required: true}
+  - type: input
+    id: title_ar
+    attributes: {label: Arabic title (optional)}
+  - type: input
+    id: creator
+    attributes: {label: Creator or studio name}
+    validations: {required: true}
+  - type: input
+    id: creator_url
+    attributes: {label: Your channel or website (optional), placeholder: "https://www.youtube.com/@yourchannel"}
+  - type: textarea
+    id: synopsis
+    attributes: {label: Synopsis in English (up to 600 characters)}
+    validations: {required: true}
+  - type: textarea
+    id: synopsis_ar
+    attributes: {label: Arabic synopsis (optional)}
+  - type: dropdown
+    id: genres
+    attributes:
+      label: Genres (up to 3)
+      multiple: true
+      options: [Romance, Revenge, Fantasy, Thriller, Mystery, Comedy, Family, Sci-fi, Horror, Historical, Action, Kids]
+    validations: {required: true}
+  - type: dropdown
+    id: language
+    attributes: {label: Spoken language, options: [English, Arabic, Other]}
+    validations: {required: true}
+  - type: dropdown
+    id: mature
+    attributes: {label: Is it for adults only (18+)?, options: ["No", "Yes"]}
+    validations: {required: true}
+  - type: input
+    id: trailer
+    attributes: {label: Trailer YouTube link}
+    validations: {required: true}
+  - type: textarea
+    id: free
+    attributes:
+      label: Free episodes on YouTube (one per line, "Title | link")
+      placeholder: |
+        Episode 1: The Contract | https://youtu.be/xxxxxxxxxxx
+        Episode 2: The Secret | https://youtu.be/yyyyyyyyyyy
+    validations: {required: true}
+  - type: input
+    id: episodes
+    attributes: {label: Total number of episodes (free and paid), placeholder: "40"}
+    validations: {required: true}
+  - type: input
+    id: price
+    attributes: {label: Price of the full series (optional), placeholder: "$4.99"}
+  - type: input
+    id: store_url
+    attributes: {label: Affiliate product link on Gumroad or Payhip (optional)}
+  - type: input
+    id: tools
+    attributes: {label: AI tools used (optional), placeholder: "Kling, ElevenLabs, Suno"}
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Creator promises
+      options:
+        - label: I own or have licensed everything in this series (story, images, voices, music and likenesses).
+          required: true
+        - label: It shows no real person without their consent, no hate, and no sexual content involving minors.
+          required: true
+        - label: I accept the Hikaya creator terms, including the affiliate share on sales made through Hikaya.
+          required: true

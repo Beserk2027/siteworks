@@ -151,6 +151,7 @@ class _SettingsPageState extends State<SettingsPage> {
                 onSelectionChanged: (v) => s.languageCode = v.first,
               ),
             ),
+            if (c.showUnits)
             ListTile(
               leading: const Icon(Icons.straighten),
               title: Text(tr('units')),
