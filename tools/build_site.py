@@ -71,6 +71,9 @@ NETWORK = {
     'siteask': ['sending the messages you type to an AI service to get the answer (see "AI answers" below)', 'advertising (Google AdMob, Android app only)', 'licence key check with Payhip if you buy Pro', 'a small settings file from this website with expert packs and partner suggestions'],
     'hikaya': ['the drama catalog file from this website', 'poster pictures from YouTube (i.ytimg.com), which receives your IP address like any website',
                'opening an episode, a store or a submission form takes you to YouTube, Gumroad, Payhip or GitHub, which have their own privacy policies'],
+    'globeline': ['advertising (Google AdMob, Android app only)',
+               'news headlines from this website and from the news sites, YouTube channels and social accounts you choose to follow; opening a story takes you to the publisher, which has its own privacy policy',
+               'licence key check with Payhip when you buy Pro'],
 }
 AI_NOTE = {
     'siteask': '<h3>AI answers</h3><p>When you send a message, the conversation of that chat (your messages, earlier answers and the selected expert\'s instructions) is sent to an AI service to write the answer. By default it goes through our relay on Cloudflare Workers to one of these services: Google Gemini API, Groq, Cerebras, OpenRouter or Cloudflare Workers AI. Our relay does not store your messages. Those services process them under their own terms; free AI services may keep messages and use them to improve their products, and staff may review them. <b>Do not type passwords, bank details, ID numbers or other sensitive personal information.</b> If you add your own key, messages go straight from your device to the service you chose, under your own account. Your chats are saved only on your device.</p>',
