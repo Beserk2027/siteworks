@@ -1,6 +1,7 @@
 # Deploys the SiteAsk AI relay to Cloudflare Workers (free plan).
 # Needs repository secrets: CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID and at
 # least one AI key: GEMINI_KEY, GROQ_KEY, OPENROUTER_KEY or CEREBRAS_KEY.
+# Keys that are not set are skipped.
 name: SiteAsk relay
 on:
   workflow_dispatch:
@@ -10,21 +11,32 @@ on:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: relay
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
     steps:
       - uses: actions/checkout@v4
-      - uses: cloudflare/wrangler-action@v3
+      - uses: actions/setup-node@v4
         with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          workingDirectory: relay
-          command: deploy
-          secrets: |
-            GEMINI_KEY
-            GROQ_KEY
-            OPENROUTER_KEY
-            CEREBRAS_KEY
+          node-version: "22"
+      - name: Deploy
+        run: npx --yes wrangler@4 deploy
+      - name: Upload AI keys
         env:
           GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
           GROQ_KEY: ${{ secrets.GROQ_KEY }}
           OPENROUTER_KEY: ${{ secrets.OPENROUTER_KEY }}
           CEREBRAS_KEY: ${{ secrets.CEREBRAS_KEY }}
+        run: |
+          for name in GEMINI_KEY GROQ_KEY OPENROUTER_KEY CEREBRAS_KEY; do
+            value="${!name}"
+            if [ -n "$value" ]; then
+              printf '%s' "$value" | npx --yes wrangler@4 secret put "$name"
+              echo "set $name"
+            else
+              echo "skip $name (not set)"
+            fi
+          done
