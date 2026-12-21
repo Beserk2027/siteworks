@@ -40,3 +40,10 @@ jobs:
               echo "skip $name (not set)"
             fi
           done
+      - name: Check the relay answers
+        run: |
+          url="https://siteask.siteworks-apps.workers.dev"
+          sleep 5
+          curl -sS -m 90 -X POST "$url/v1/chat/completions" -H 'Content-Type: application/json' -H 'X-SiteAsk: 1' \
+            -d '{"messages":[{"role":"user","content":"Reply in one short sentence in English and one in Arabic: hello contractor."}]}' | tee /tmp/answer.json
+          grep -q '"provider"' /tmp/answer.json
