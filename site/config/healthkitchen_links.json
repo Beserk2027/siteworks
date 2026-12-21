@@ -1,0 +1,16 @@
+{
+  "_help": "Partner shop links shown under each recipe. Add affiliate links (for example Amazon.ae Associates or iHerb) as {\"en\":..., \"ar\":..., \"url\":...}. Entries with an empty url are hidden.",
+  "shop": [
+    {
+      "en": "Healthy pantry staples (oats, lentils, olive oil, nuts)",
+      "ar": "منتجات صحية أساسية (شوفان، عدس، زيت زيتون، مكسرات)",
+      "url": ""
+    },
+    {
+      "en": "Kitchen scales and measuring tools",
+      "ar": "موازين المطبخ وأدوات القياس",
+      "url": ""
+    }
+  ],
+  "disclosure": "Some links are partner links. We may earn a fee at no extra cost to you."
+}

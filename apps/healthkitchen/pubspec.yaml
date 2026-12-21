@@ -1,0 +1,27 @@
+name: healthkitchen
+description: "Health Kitchen: recipes that fit health conditions, in English and Arabic."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.14.3
+
+dependencies:
+  flutter:
+    sdk: flutter
+  site_core:
+    path: ../../packages/site_core
+  material_ui: ^1.1.0
+  share_plus: ^13.3.1
+  url_launcher: ^6.3.3
+  shared_preferences: ^2.5.6
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/content.json
