@@ -1,0 +1,51 @@
+# DevSouq robot: checks app listings, handles owner commands and reports,
+# and re-checks every link once a month. See tools/market_bot.py.
+name: DevSouq
+on:
+  issues:
+    types: [opened, edited]
+  issue_comment:
+    types: [created]
+  schedule:
+    - cron: "17 5 1 * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+  actions: write
+concurrency:
+  group: devsouq
+  cancel-in-progress: false
+jobs:
+  robot:
+    # Only listing and report issues, and comments that are commands.
+    if: >-
+      github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'issues' && (startsWith(github.event.issue.title, 'Listing:') || startsWith(github.event.issue.title, 'Report:'))) ||
+      (github.event_name == 'issue_comment' && startsWith(github.event.comment.body, '/'))
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run robot
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = schedule ] || [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
+            python3 tools/market_bot.py sweep
+          else
+            python3 tools/market_bot.py event
+          fi
+      - name: Save and rebuild the website
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add site/market
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git -c user.name="devsouq-bot" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "DevSouq: update listings"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
+          gh workflow run site.yml --ref main
