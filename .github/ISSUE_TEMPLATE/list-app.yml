@@ -1,0 +1,79 @@
+name: List my app on DevSouq
+description: Free listing. Paid apps share a commission only on sales we send you.
+title: "Listing: "
+labels: [listing]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Fill this in and our robot checks it within minutes. Apps on Google Play, the App Store or the Microsoft Store go live straight away.
+        املأ النموذج وسيفحصه الروبوت خلال دقائق. تُنشر تطبيقات جوجل بلاي وآب ستور ومتجر مايكروسوفت فوراً.
+        This issue is public: do not put private details here.
+  - type: input
+    id: name
+    attributes: {label: App name, placeholder: "e.g. Pocket Budget"}
+    validations: {required: true}
+  - type: input
+    id: name_ar
+    attributes: {label: App name in Arabic (optional)}
+  - type: input
+    id: developer
+    attributes: {label: Developer or company name}
+    validations: {required: true}
+  - type: input
+    id: developer_url
+    attributes: {label: Developer website (optional), placeholder: "https://"}
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options: [Business, Productivity, Construction & trade, Finance, Education, Health & fitness, AI tools, Lifestyle, Games, Developer tools, Other]
+    validations: {required: true}
+  - type: dropdown
+    id: price
+    attributes:
+      label: Price
+      options: [Free, Free + upgrades, Paid]
+    validations: {required: true}
+  - type: input
+    id: price_text
+    attributes: {label: Price details (optional), placeholder: "e.g. 9.99 USD once, or 3 USD a month"}
+  - type: textarea
+    id: desc
+    attributes: {label: Description in English, description: "What it does and who it is for. Up to 1200 characters."}
+    validations: {required: true}
+  - type: textarea
+    id: desc_ar
+    attributes: {label: Description in Arabic (optional)}
+  - type: input
+    id: play
+    attributes: {label: Google Play link, placeholder: "https://play.google.com/store/apps/details?id=..."}
+  - type: input
+    id: appstore
+    attributes: {label: App Store link, placeholder: "https://apps.apple.com/app/..."}
+  - type: input
+    id: windows
+    attributes: {label: Microsoft Store link, placeholder: "https://apps.microsoft.com/detail/..."}
+  - type: input
+    id: web
+    attributes: {label: Web app link, placeholder: "https://"}
+  - type: input
+    id: buy
+    attributes:
+      label: Checkout link (Lemon Squeezy, Gumroad or Payhip)
+      description: Required if the app is Paid and not on an official store. Turn on the platform's affiliate programme at 20% or more.
+  - type: input
+    id: affiliate
+    attributes: {label: Affiliate programme signup link (if you gave a checkout link)}
+  - type: input
+    id: icon
+    attributes: {label: Icon image link (optional), description: "Square PNG or JPG, up to 1 MB, https link."}
+  - type: checkboxes
+    id: agree
+    attributes:
+      label: Confirmation
+      options:
+        - label: I own this app and its name, icon and text, and it contains no malware or hidden tracking.
+          required: true
+        - label: I agree to the DevSouq developer terms, including the commission on sales made through a checkout link.
+          required: true

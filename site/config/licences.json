@@ -25,5 +25,11 @@
     "secret": "",
     "buy_url": "",
     "valid_days": 365
+  },
+  "siteask_pro": {
+    "provider": "payhip",
+    "secret": "",
+    "buy_url": "",
+    "valid_days": 365
   }
 }

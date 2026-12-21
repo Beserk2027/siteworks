@@ -1,0 +1,18 @@
+name: Report an app
+description: Malware, scam, copied app, broken link or wrong information.
+title: "Report: "
+labels: [report]
+body:
+  - type: input
+    id: app
+    attributes: {label: App page link or app id, placeholder: "https://.../market/app/....html"}
+    validations: {required: true}
+  - type: dropdown
+    id: reason
+    attributes:
+      label: Reason
+      options: [Malware or scam, Copies someone else's app, Broken link, Wrong information, Other]
+    validations: {required: true}
+  - type: textarea
+    id: details
+    attributes: {label: Details}
