@@ -52,7 +52,7 @@ for a in apps:
 {f'<a class="btn alt" href="{apk_base}/{i}.apk">Android APK</a>' if apk_base else ''}
 <a class="btn alt" href="privacy/{i}.html">Privacy</a></div></div>""")
 open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(page('SiteWorks apps for contractors and traders', f"""
-<header><h1>SiteWorks apps</h1><p>Practical tools for contracting and trading companies · أدوات عملية لشركات المقاولات والتجارة</p></header>
+<header><h1>SiteWorks apps</h1><p>Practical tools for contracting and trading companies · أدوات عملية لشركات المقاولات والتجارة</p><p style="margin-top:14px"><a href="market/" style="color:#fff">DevSouq: apps from independent developers · ديف سوق: تطبيقات من مطورين مستقلين</a></p></header>
 <main><div class="grid">{''.join(cards)}</div>
 <p style="font-size:14px;color:#556;margin-top:24px">Open any app in your browser, then choose "Install" or "Add to Home screen" to use it like a phone app, even offline.
 افتح أي تطبيق في المتصفح ثم اختر «تثبيت» أو «إضافة إلى الشاشة الرئيسية» لاستخدامه كتطبيق، حتى دون إنترنت.</p></main>"""))
