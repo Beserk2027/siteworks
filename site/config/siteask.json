@@ -1,6 +1,6 @@
 {
   "_help": "SiteAsk AI settings. relay: the Cloudflare Worker address (https://siteask.<your-subdomain>.workers.dev). free_daily / pro_daily: messages a day. experts: extra or sponsored expert packs (same fields as the built-in ones, plus sponsor and sponsor_url). sponsors: cards shown under an answer when a keyword matches; url may be a full link or a page on this website.",
-  "relay": "",
+  "relay": "https://siteask.siteworks-apps.workers.dev",
   "free_daily": 20,
   "pro_daily": 200,
   "reward_bonus": 10,
