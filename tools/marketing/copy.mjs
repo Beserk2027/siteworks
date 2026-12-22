@@ -1,6 +1,7 @@
 // Words and colours for the store pictures and promo videos. Every claim must
 // be something the app does today. No prices, ratings or user numbers.
 // shots: [raw picture, caption]; the first is also used on the cover.
+// photo: a picture for the dark block, from the top of the repository.
 export const apps = {
   sitequote: { name: 'SiteQuote', bg: '#123a75', deep: '#0b2650', tint: '#dbe6f7', accent: '#ffb545',
     head: 'Send the quote before you leave the site', sub: 'Quotations and invoices in English and Arabic, ready as a PDF.', ar: 'أرسل عرض السعر قبل أن تغادر الموقع',
@@ -35,7 +36,9 @@ export const apps = {
   healthkitchen: { name: 'Health Kitchen', bg: '#2c5a1e', deep: '#1b3a11', tint: '#e6f3dc', accent: '#ffb03b',
     head: 'Cook food that suits your health', sub: 'Recipes checked against 11 health conditions, with a weekly plan and shopping list.', ar: 'اطبخ ما يناسب صحتك',
     hook: ['The doctor said watch what you eat.', 'So what is for dinner?'],
-    shots: [], end: 'General information, not medical advice.' },
+    photo: 'apps/healthkitchen/assets/photos/salmon_sweet_potato.jpg', second: 'plan', // Pexels License
+    shots: [['recipe', 'See if a dish suits you, and why'], ['video', 'Watch how to cook it, or read the steps'], ['plan', 'A week of meals, planned for you'], ['list', 'Recipes that fit your health'], ['ar', 'Works fully in Arabic', 1], ['shopping', 'Your shopping list, ready to go']],
+    end: 'General information, not medical advice.' },
   buildcalc: { name: 'BuildCalc Suite', bg: '#b4530d', deep: '#7a3504', tint: '#fdebdc', accent: '#ffe08a',
     head: 'Know how much to order', sub: '26 calculators for concrete, blocks, steel, tiles, paint and more.', ar: 'اعرف الكمية قبل أن تطلب',
     hook: ['Too little, and the work stops.', 'Too much, and you pay for waste.'],

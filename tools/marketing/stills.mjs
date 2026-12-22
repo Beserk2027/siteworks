@@ -31,12 +31,13 @@ for (const [id, a] of Object.entries(apps)) {
   if (!a.shots.length) continue;
   const ink = a.ink || '#fff', icon = url(path.join(here, `../../store/icons/${id}-icon-512.png`));
   const img = s => url(path.join(raw, s === '@paper' ? `${id}-paper.png` : `${id}-${s}.png`));
-  const first = a.shots[0][0], second = a.paper ? '@paper' : a.shots[1][0];
+  const first = a.shots[0][0], second = a.paper ? '@paper' : a.second || a.shots[1][0];
   const paper = !!a.paper;
+  const bg = a.photo ? `url(${url(path.join(here, '../..', a.photo))}) center/cover` : a.deep;
   const look = (w, h, u) => `
 <style>
 body{width:${w}px;height:${h}px;background:${a.bg};color:${ink};position:relative}
-.block{position:absolute;right:0;top:0;width:${u.block}px;height:100%;background:${a.deep}}
+.block{position:absolute;right:0;top:0;width:${u.block}px;height:100%;background:${bg}}
 .t{position:absolute;left:${u.x}px;top:${u.y}px;width:${u.tw}px}
 .brand{display:flex;align-items:center;gap:${u.g}px;font-weight:700;font-size:${u.bs}px}.brand img{width:${u.ic}px;border-radius:22%;box-shadow:0 0 0 ${u.g / 5}px #ffffff2e}
 h1{font-size:${u.h1}px;line-height:1.02;font-weight:800;font-stretch:112%;letter-spacing:-.02em;margin-top:${u.mt}px;text-wrap:balance}
@@ -52,7 +53,7 @@ h1{font-size:${u.h1}px;line-height:1.02;font-weight:800;font-stretch:112%;letter
     p: paper ? { x: 880, y: 90, w: 660, h: 930 } : { x: 1130, y: 90, w: 410, h: 757 }, q: { x: paper ? 800 : 830, y: 330, w: 420, h: 775 } }), 1600, 1200, `${id}-cover.png`);
   // Store banner (Google Play feature graphic, AppGallery and Uptodown header).
   await draw(look(1024, 500, { block: 350, x: 48, y: 44, tw: 480, bs: 23, ic: 52, g: 13, h1: 50, mt: 28, s: 20, ar: 22, r: 16,
-    p: paper ? { x: 660, y: 34, w: 330, h: 520 } : { x: 780, y: 34, w: 214, h: 520 }, q: { x: paper ? 560 : 556, y: 90, w: 214, h: 470 } }), 1024, 500, `${id}-banner.png`);
+    p: paper ? { x: 660, y: 34, w: 330, h: 520 } : { x: 780, y: 34, w: 214, h: 395 }, q: { x: paper ? 560 : 556, y: 82, w: 214, h: 395 } }), 1024, 500, `${id}-banner.png`);
   // Captioned screenshots.
   let n = 0;
   for (const [s, cap, ar] of a.shots) {

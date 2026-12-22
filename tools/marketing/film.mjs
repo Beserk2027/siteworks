@@ -109,7 +109,7 @@ for (const [id, a] of Object.entries(apps)) {
 @font-face{font-family:A;src:url(${url(path.join(here, 'fonts/Archivo-latin.woff2'))});font-weight:400 900;font-stretch:100% 125%}
 @font-face{font-family:R;src:url(${url(path.join(here, 'fonts/Alexandria-arabic.woff2'))});font-weight:400 800;unicode-range:U+0600-06FF,U+200C-200F}
 *{box-sizing:border-box;margin:0}body{width:${W}px;height:${H}px;overflow:hidden;font-family:R,A,sans-serif;background:${a.bg};color:${ink};position:relative}
-.block{position:absolute;background:${a.deep};${how ? 'left:0;right:0;bottom:0;height:640px' : tall ? 'left:0;right:0;bottom:0;height:900px' : 'right:0;top:0;width:660px;height:100%'}}
+.block{position:absolute;background:${a.photo ? `url(${url(path.join(here, '../..', a.photo))}) center/cover` : a.deep};${how ? 'left:0;right:0;bottom:0;height:640px' : tall ? 'left:0;right:0;bottom:0;height:900px' : 'right:0;top:0;width:660px;height:100%'}}
 .phone{position:absolute;left:${ph.x}px;top:${ph.y}px;width:${ph.w}px;height:${ph.w * ratio}px;border-radius:${ph.w * .06}px;overflow:hidden;background:#fff;box-shadow:0 20px 60px #0006}
 .phone.paper{border-radius:8px}
 .f{position:absolute;left:0;top:0;width:100%}
@@ -120,6 +120,7 @@ for (const [id, a] of Object.entries(apps)) {
 .cap div{flex:1}.en{font-size:33px;line-height:1.2;font-weight:700}.arb{font-size:29px;line-height:1.5;font-weight:500;direction:rtl;text-align:right;margin-top:12px}
 .big{position:absolute;inset:0;padding:${tall ? '0 90px' : '0 180px'};display:flex;flex-direction:column;justify-content:center;gap:${tall ? 50 : 36}px}
 h1,h2{font-weight:800;font-stretch:112%;letter-spacing:-.02em;line-height:1.05;text-wrap:balance}
+${a.photo ? (tall ? '.big{justify-content:flex-start;padding-top:260px}' : '.big{padding:0 720px 0 120px}') : ''}
 .big h2{font-size:${tall ? 104 : 118}px}.hi{color:${a.ink ? '#8a1c00' : a.accent}}
 .side{position:absolute;${tall ? 'left:80px;right:80px;top:70px' : 'left:120px;width:1010px;top:0;height:100%;display:flex;flex-direction:column;justify-content:center'}}
 .brand{display:flex;align-items:center;gap:22px;font-weight:700;font-size:${tall ? 40 : 40}px}.brand img{width:${tall ? 80 : 84}px;border-radius:22%;box-shadow:0 0 0 4px #ffffff2e}

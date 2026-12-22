@@ -38,6 +38,7 @@
  "healthkitchen": [
   ["Open My health and tick your conditions", "افتح «صحتي» وحدد حالاتك"],
   ["Recipes now show which dishes fit you, and why", "تعرض الوصفات الآن ما يناسبك ولماذا"],
+  ["Open a recipe to watch the cooking video or read the steps", "افتح الوصفة لمشاهدة فيديو الطبخ أو قراءة الخطوات"],
   ["Tap Plan my week to fill your meal plan", "اضغط «خطط أسبوعي» لتعبئة خطة الوجبات"],
   ["Open Shopping for the ingredients you need to buy", "افتح التسوق لمعرفة المكونات التي تحتاج شراءها"]
  ],

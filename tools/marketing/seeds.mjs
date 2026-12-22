@@ -96,5 +96,7 @@ export const seeds = (img, skip = 0) => ({
       { id: 'e', t: 'proforma', n: 'PI-2026-0006', d: iso(9), f: { buyer: 'Oasis Paints', currency: 'USD' }, l: [{ d: 'Emulsion paint 18 L', h: '3209', q: 400, u: 'pcs', p: 21, n: 9600, g: 10000, k: 10 }] },
     ]),
   },
-  buildcalc: {}, converter: {}, sitesafe: { ss_site: 'Tower B', ss_presenter: 'Site engineer', ss_names: 'Ahmed Karim\nRavi Kumar\nJoseph Mensah\nImran Ali' }, toolpick: {}, hikaya: {}, healthkitchen: {},
+  buildcalc: {}, converter: {}, sitesafe: { ss_site: 'Tower B', ss_presenter: 'Site engineer', ss_names: 'Ahmed Karim\nRavi Kumar\nJoseph Mensah\nImran Ali' }, toolpick: {}, hikaya: {}, 
+    // This plan leaves out the two dishes whose photos need a credit line.
+    healthkitchen: { welcome: 'yes', people: 2, conditions: JSON.stringify(['diabetes', 'bp']), plan: JSON.stringify({ '0_b': 'overnight_oats', '0_l': 'lentil_soup', '0_d': 'salmon_sweet_potato', '1_b': 'egg_white_omelette', '1_l': 'fattoush', '1_d': 'lemon_chicken_quinoa', '2_b': 'yogurt_bowl', '2_l': 'greek_chickpea_salad', '2_d': 'turkey_kofta' }) },
 });

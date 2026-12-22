@@ -124,7 +124,20 @@ export const shots = {
     } },
   ],
   healthkitchen: [
-    { id: 'home' },
+    { id: 'recipe', do: async u => { await u.tap(/Search/); await u.type('salmon'); await u.tap(/^Baked salmon/); } },
+    { id: 'list', do: async u => { await u.tap(/^Main meals/); } },
+    { id: 'video', do: async u => { await u.tap(/Search/); await u.type('salmon'); await u.tap(/^Baked salmon/); await u.scroll(2600); } },
+    { id: 'plan', do: async u => { await u.tap(/^Meal plan/); } },
+    { id: 'shopping', do: async u => { await u.tap(/^Shopping/); } },
+    { id: 'health', do: async u => { await u.tap(/^My health/); } },
+    { id: 'ar', lang: 'ar', do: async u => { await u.tap(/^الأطباق الرئيسية/); } },
+    { id: 'how', how: true, clear: ['conditions', 'plan'], do: async u => {
+      await u.tap(/^My health/); await u.tap(/^Type 2 diabetes/); await u.tap(/^High blood pressure/); await u.next();
+      await u.tap(/^Recipes/); await u.tap(/^Main meals/); await u.next();
+      await u.tap(/^Baked salmon/); await u.scroll(2600); await u.next();
+      await u.xy(28, 28); await u.tap(/^Meal plan/); await u.tap(/^Plan my week/); await u.next();
+      await u.tap(/^Shopping/);
+    } },
   ],
   buildcalc: [
     { id: 'home' },

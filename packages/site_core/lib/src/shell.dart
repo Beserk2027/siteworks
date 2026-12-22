@@ -78,14 +78,16 @@ class SiteScaffold extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Pages opened from the home screen can have long titles and need the room.
+    final home = showSettings && !(ModalRoute.of(context)?.canPop ?? false);
     return Scaffold(
       appBar: AppBar(
-        title: showSettings
+        title: home
             ? FittedBox(fit: BoxFit.scaleDown, child: Text(title ?? appTitle(config)))
             : Text(title ?? appTitle(config)),
         actions: [
           ...actions,
-          if (showSettings)
+          if (home)
             IconButton(
               tooltip: tr('how_to'),
               icon: const Icon(Icons.help_outline),
