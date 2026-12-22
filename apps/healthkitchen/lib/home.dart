@@ -415,7 +415,9 @@ class PlannerTab extends StatelessWidget {
                     ListTile(
                       dense: true,
                       contentPadding: EdgeInsets.zero,
-                      leading: Icon(catIcons[m == 'b' ? 'breakfast' : 'main']),
+                      leading: plan['${d}_$m'] != null && c.recipe(plan['${d}_$m']!) != null
+                          ? RecipePhoto(recipe: c.recipe(plan['${d}_$m']!)!, width: 56, height: 42, radius: 6)
+                          : Icon(catIcons[m == 'b' ? 'breakfast' : 'main']),
                       title: Text(tr('meal_$m')),
                       subtitle: Text(plan['${d}_$m'] == null
                           ? tr('empty_slot')

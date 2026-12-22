@@ -59,6 +59,73 @@ String lineAmount(Line l, double factor) {
   return '${fmtQty(q)} $name';
 }
 
+/// The recipe's photo, or its category icon when there is no photo.
+class RecipePhoto extends StatelessWidget {
+  const RecipePhoto({super.key, required this.recipe, this.width, this.height, this.radius = 10});
+  final Recipe recipe;
+  final double? width, height;
+  final double radius;
+
+  @override
+  Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
+    final fallback = Container(
+      width: width,
+      height: height,
+      color: cs.primaryContainer,
+      alignment: Alignment.center,
+      child: Icon(catIcons[recipe.cat] ?? Icons.restaurant, color: cs.onPrimaryContainer),
+    );
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(radius),
+      child: Content.photoCredits.containsKey(recipe.id)
+          ? Image.asset(recipe.photo,
+              width: width, height: height, fit: BoxFit.cover, errorBuilder: (_, _, _) => fallback)
+          : fallback,
+    );
+  }
+}
+
+/// Opens how-to-cook videos for the recipe, with a note that the written
+/// amounts are the ones the health check is for.
+class VideoCard extends StatelessWidget {
+  const VideoCard({super.key, required this.recipe});
+  final Recipe recipe;
+
+  @override
+  Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
+    return Card(
+      color: cs.primaryContainer,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(12),
+        onTap: () => launchUrl(Uri.parse(recipe.videoUrl), mode: LaunchMode.externalApplication),
+        child: Padding(
+          padding: const EdgeInsets.all(12),
+          child: Row(children: [
+            const CircleAvatar(
+              radius: 24,
+              backgroundColor: Colors.red,
+              child: Icon(Icons.play_arrow_rounded, color: Colors.white, size: 32),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text(tr('watch_video'), style: Theme.of(context).textTheme.titleMedium),
+                Text(recipe.video == null ? tr('video_choose') : 'YouTube',
+                    style: Theme.of(context).textTheme.bodySmall),
+                const SizedBox(height: 4),
+                Text(tr('video_note'), style: Theme.of(context).textTheme.bodySmall),
+              ]),
+            ),
+            const Icon(Icons.open_in_new, size: 18),
+          ]),
+        ),
+      ),
+    );
+  }
+}
+
 /// A small coloured line saying whether the recipe fits the user's profile.
 class FitBadge extends StatelessWidget {
   const FitBadge({super.key, required this.recipe});
@@ -103,10 +170,7 @@ class RecipeCard extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.all(12),
           child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            CircleAvatar(
-              backgroundColor: Theme.of(context).colorScheme.primaryContainer,
-              child: Icon(catIcons[recipe.cat] ?? Icons.restaurant),
-            ),
+            RecipePhoto(recipe: recipe, width: 96, height: 72),
             const SizedBox(width: 12),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -182,6 +246,19 @@ class _RecipePageState extends State<RecipePage> {
         IconButton(tooltip: tr('share_recipe'), icon: const Icon(Icons.share_outlined), onPressed: _share),
       ],
       body: ListView(padding: const EdgeInsets.all(16), children: [
+        if (Content.photoCredits[r.id] case final Map credit) ...[
+          AspectRatio(aspectRatio: 4 / 3, child: RecipePhoto(recipe: r, radius: 14)),
+          Padding(
+            padding: const EdgeInsets.only(top: 4, bottom: 8),
+            child: InkWell(
+              onTap: credit['page'] == null
+                  ? null
+                  : () => launchUrl(Uri.parse(credit['page'] as String), mode: LaunchMode.externalApplication),
+              child: Text('${tr('photo')}: ${credit['artist']} · ${credit['licence']} · Wikimedia Commons. ${tr('photo_note')}',
+                  style: t.labelSmall),
+            ),
+          ),
+        ],
         Text(r.name, style: t.headlineSmall),
         const SizedBox(height: 4),
         Row(children: [
@@ -231,6 +308,8 @@ class _RecipePageState extends State<RecipePage> {
           ),
         const SizedBox(height: 12),
         Text(tr('method'), style: t.titleMedium),
+        const SizedBox(height: 4),
+        VideoCard(recipe: r),
         const SizedBox(height: 4),
         for (var i = 0; i < r.steps.length; i++)
           Padding(

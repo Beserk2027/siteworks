@@ -32,6 +32,9 @@ const _t = {
     'share_list': 'Share list', 'uncheck_all': 'Untick all',
     'shop_partners': 'Shop healthy staples', 'day_total': 'Day total',
     'pro_name': 'Health Kitchen Pro', 'sponsored': 'Sponsored',
+    'watch_video': 'Watch how to cook it', 'video_choose': 'Cooking videos on YouTube',
+    'video_note': 'A video cook may use different amounts, or more salt, oil or sugar. The health check and nutrition are for the written recipe, so follow the amounts written here.',
+    'photo': 'Photo', 'photo_note': 'Serving suggestion. The photo may differ slightly from this recipe.',
   },
   'ar': {
     'recipes': 'الوصفات', 'my_health': 'صحتي', 'planner': 'خطة الوجبات', 'shopping': 'التسوق',
@@ -64,6 +67,9 @@ const _t = {
     'share_list': 'مشاركة القائمة', 'uncheck_all': 'إلغاء كل العلامات',
     'shop_partners': 'تسوّق المنتجات الصحية', 'day_total': 'إجمالي اليوم',
     'pro_name': 'مطبخ الصحة برو', 'sponsored': 'برعاية',
+    'watch_video': 'شاهد طريقة التحضير', 'video_choose': 'فيديوهات الطبخ على يوتيوب',
+    'video_note': 'قد يستخدم الطاهي في الفيديو كميات مختلفة أو ملحاً أو زيتاً أو سكراً أكثر. الفحص الصحي والقيم الغذائية خاصة بالوصفة المكتوبة، لذا اتبع الكميات المكتوبة هنا.',
+    'photo': 'صورة', 'photo_note': 'اقتراح للتقديم. قد تختلف الصورة قليلاً عن هذه الوصفة.',
   },
 };
 
