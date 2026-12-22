@@ -7,6 +7,7 @@ import 'unlock.dart';
 import 'ads.dart';
 import 'app_config.dart';
 import 'billing.dart';
+import 'how_to.dart';
 import 'license.dart';
 import 'remote_config.dart';
 import 'settings.dart';
@@ -79,9 +80,18 @@ class SiteScaffold extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(title ?? appTitle(config)),
+        title: showSettings
+            ? FittedBox(fit: BoxFit.scaleDown, child: Text(title ?? appTitle(config)))
+            : Text(title ?? appTitle(config)),
         actions: [
           ...actions,
+          if (showSettings)
+            IconButton(
+              tooltip: tr('how_to'),
+              icon: const Icon(Icons.help_outline),
+              onPressed: () => Navigator.of(context).push(MaterialPageRoute(
+                  builder: (_) => HowToPage(config: config))),
+            ),
           if (showSettings)
             IconButton(
               tooltip: tr('settings'),

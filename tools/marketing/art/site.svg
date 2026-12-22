@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+<defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fb4d6"/><stop offset="1" stop-color="#f3dfbf"/></linearGradient></defs>
+<rect width="800" height="800" fill="url(#s)"/><circle cx="640" cy="230" r="54" fill="#fff3cf"/>
+<path d="M0 560h90v-90h70v60h80v-120h60v150h500v240H0z" fill="#a9b7bd" opacity=".55"/>
+<g fill="#c9c3b6"><path d="M250 250h390v24H250zM250 370h390v24H250zM250 490h390v24H250zM250 610h390v24H250z"/><path d="M262 274h22v430h-22zM382 274h22v430h-22zM502 274h22v430h-22zM612 274h22v430h-22z" fill="#aaa294"/></g>
+<g fill="#b9764c"><path d="M284 514h98v96h-98zM404 514h98v96h-98zM284 634h98v70h-98zM404 634h98v70h-98zM524 634h88v70h-88z"/></g>
+<g stroke="#8e5735" stroke-width="3"><path d="M284 538h218M284 562h218M284 586h218M284 658h328M284 682h328"/></g>
+<g stroke="#6c6459" stroke-width="5"><path d="M270 250v-50M300 250v-50M390 250v-50M420 250v-50M510 250v-50M540 250v-50M622 250v-50"/></g>
+<g stroke="#e0a020" stroke-width="9" fill="none"><path d="M150 720V110M182 720V110M150 700l32-50-32-50 32-50-32-50 32-50-32-50 32-50-32-50 32-50-32-50M60 110H560M60 110L166 50L560 110M100 110l20-16M440 110v170"/></g><rect x="60" y="112" width="56" height="42" fill="#7d7466"/><rect x="412" y="268" width="58" height="26" fill="#b9764c"/>
+<g stroke="#38628a" stroke-width="6" fill="none"><path d="M650 250v460M700 250v460M650 370h50M650 490h50M650 610h50M650 370l50 120M650 490l50 120"/></g>
+<path d="M0 704h800v96H0z" fill="#b99c74"/><path d="M560 704c30-60 90-60 130 0z" fill="#d8bf93"/><path d="M40 730h170v22H40zM50 712h150v18H50z" fill="#8a6b48"/>
+<g><circle cx="330" cy="668" r="0"/><path d="M232 660h26v50h-26z" fill="#f07a2a"/><circle cx="245" cy="647" r="12" fill="#c68a62"/><path d="M231 645a14 14 0 0 1 28 0z" fill="#ffd23c"/><path d="M234 710h9v28h-9zM247 710h9v28h-9z" fill="#2f4358"/></g>
+<g transform="translate(330 -122)"><path d="M232 660h26v50h-26z" fill="#c9e23a"/><circle cx="245" cy="647" r="12" fill="#8d5b3c"/><path d="M231 645a14 14 0 0 1 28 0z" fill="#fff"/></g></svg>

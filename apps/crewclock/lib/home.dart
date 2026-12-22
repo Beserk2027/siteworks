@@ -361,8 +361,8 @@ class _ReportsViewState extends State<ReportsView> {
           onPressed: () async {
             final doc = pw.Document(theme: await PdfFonts.theme());
             doc.addPage(pw.MultiPage(build: (_) => [
-                  pw.Header(text: 'Attendance and wages  ·  الحضور والأجور  ·  $title'),
-                  pw.TableHelper.fromTextArray(headers: header, data: rows, cellStyle: const pw.TextStyle(fontSize: 9)),
+                  pw.Header(text: pdfLine('Attendance and wages  ·  الحضور والأجور  ·  $title')),
+                  pw.TableHelper.fromTextArray(headers: header, data: [for (final row in rows) [for (final c in row) pdfLine(c)]], cellStyle: const pw.TextStyle(fontSize: 9)),
                   pw.SizedBox(height: 8),
                   pw.Text('Total: ${r.currency} ${NumberFormat('#,##0.00').format(total)}', style: pw.TextStyle(fontWeight: pw.FontWeight.bold)),
                   pw.Text('Rules: ${_n(r.hoursPerDay)} h/day, overtime ×${_n(r.otMultiplier)}, day off ×${_n(r.offDayMultiplier)}', style: const pw.TextStyle(fontSize: 8)),

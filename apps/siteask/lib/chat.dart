@@ -85,14 +85,14 @@ class _ChatPageState extends State<ChatPage> {
     doc.addPage(pw.MultiPage(
       textDirection: ar ? pw.TextDirection.rtl : pw.TextDirection.ltr,
       build: (_) => [
-        pw.Header(level: 0, text: '${widget.expert.name(ar)}: ${_chat.title}'),
+        pw.Header(level: 0, text: ar ? '${widget.expert.name(ar)}: ${_chat.title}' : pdfLine('${widget.expert.name(ar)}: ${_chat.title}')),
         for (final m in _chat.messages)
           pw.Padding(
             padding: const pw.EdgeInsets.only(bottom: 10),
             child: pw.Column(crossAxisAlignment: pw.CrossAxisAlignment.start, children: [
               pw.Text(m.role == 'user' ? (ar ? 'السؤال' : 'Question') : 'SiteAsk',
                   style: pw.TextStyle(fontWeight: pw.FontWeight.bold)),
-              pw.Text(m.text, textDirection: _rtl(m.text) ? pw.TextDirection.rtl : pw.TextDirection.ltr),
+              pw.Text(_rtl(m.text) ? m.text : pdfLine(m.text), textDirection: _rtl(m.text) ? pw.TextDirection.rtl : pw.TextDirection.ltr),
             ]),
           ),
       ],

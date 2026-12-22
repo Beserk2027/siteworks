@@ -42,6 +42,12 @@ class Strings {
       'free_limit': 'You have reached the free limit. Unlock the full version to continue.',
       'full_version': 'Full version',
       'unlocked': 'Unlocked',
+      'how_to': 'How to use',
+      'read_steps': 'Or read the steps',
+      'video_offline': 'The video needs an internet connection. You can read the steps below.',
+      'try_again': 'Try again',
+      'play': 'Play video',
+      'pause': 'Pause video',
     },
     'ar': {
       'settings': 'الإعدادات',
@@ -79,6 +85,12 @@ class Strings {
       'free_limit': 'وصلت إلى الحد المجاني. افتح النسخة الكاملة للمتابعة.',
       'full_version': 'النسخة الكاملة',
       'unlocked': 'مفعّلة',
+      'how_to': 'طريقة الاستخدام',
+      'read_steps': 'أو اقرأ الخطوات',
+      'video_offline': 'يحتاج الفيديو إلى الإنترنت. يمكنك قراءة الخطوات أدناه.',
+      'try_again': 'حاول مرة أخرى',
+      'play': 'تشغيل الفيديو',
+      'pause': 'إيقاف الفيديو',
     },
   };
 

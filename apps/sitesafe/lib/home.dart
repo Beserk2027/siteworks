@@ -39,19 +39,19 @@ Future<void> _saveRecord(String kind, String title, List<String> lines) async {
 Future<void> _pdf(String title, List<String> lines, {List<String> photos = const [], List<String> signNames = const []}) async {
   final doc = pw.Document(theme: await PdfFonts.theme());
   doc.addPage(pw.MultiPage(build: (_) => [
-        pw.Header(text: title),
-        for (final l in lines) pw.Text(l),
+        pw.Header(text: pdfLine(title)),
+        for (final l in lines) pdfText(l),
         for (final p in photos) pw.Padding(padding: const pw.EdgeInsets.only(top: 8), child: pw.Image(pw.MemoryImage(base64Decode(p)), height: 200)),
         if (signNames.isNotEmpty) ...[
           pw.SizedBox(height: 12),
           pw.TableHelper.fromTextArray(
-            headers: ['#', 'Name / الاسم', 'Signature / التوقيع'],
-            data: [for (var i = 0; i < signNames.length; i++) ['${i + 1}', signNames[i], '']],
+            headers: ['#', pdfLine('Name / الاسم'), pdfLine('Signature / التوقيع')],
+            data: [for (var i = 0; i < signNames.length; i++) ['${i + 1}', pdfLine(signNames[i]), '']],
             cellHeight: 22,
           ),
         ],
         pw.SizedBox(height: 16),
-        pw.Text(tr('disclaimer'), style: const pw.TextStyle(fontSize: 8)),
+        pdfText(tr('disclaimer'), style: const pw.TextStyle(fontSize: 8)),
       ]));
   await sharePdf(await doc.save(), '${title.replaceAll(RegExp(r'[^A-Za-z0-9]+'), '-')}.pdf');
 }

@@ -18,39 +18,40 @@ Future<Uint8List> buildSiteReport(Site s, List<DiaryEntry> entries, DateTime fro
       : pw.Padding(
           padding: const pw.EdgeInsets.only(top: 4),
           child: pw.Column(crossAxisAlignment: pw.CrossAxisAlignment.start, children: [
-            pw.Text('$en / $ar', style: pw.TextStyle(fontSize: 8, fontWeight: pw.FontWeight.bold, color: PdfColors.grey700)),
-            pw.Text(text, style: const pw.TextStyle(fontSize: 9)),
+            pdfText('$en / $ar', style: pw.TextStyle(fontSize: 8, fontWeight: pw.FontWeight.bold, color: PdfColors.grey700)),
+            pdfText(text, style: const pw.TextStyle(fontSize: 9)),
           ]),
         );
   doc.addPage(pw.MultiPage(
     margin: const pw.EdgeInsets.all(28),
     footer: (c) => pw.Row(mainAxisAlignment: pw.MainAxisAlignment.spaceBetween, children: [
-      pw.Text(watermark ? 'Made with SiteBook · free plan' : '', style: const pw.TextStyle(fontSize: 7, color: PdfColors.grey)),
-      pw.Text('${c.pageNumber} / ${c.pagesCount}', style: const pw.TextStyle(fontSize: 8)),
+      pdfText(watermark ? 'Made with SiteBook · free plan' : '', style: const pw.TextStyle(fontSize: 7, color: PdfColors.grey)),
+      pdfText('${c.pageNumber} / ${c.pagesCount}', style: const pw.TextStyle(fontSize: 8)),
     ]),
     build: (_) => [
-      pw.Text('Site progress report  ·  تقرير تقدم الموقع', style: pw.TextStyle(fontSize: 16, fontWeight: pw.FontWeight.bold)),
-      pw.Text([company, s.name, s.client].where((x) => x.isNotEmpty).join('  ·  ')),
-      pw.Text('${DateFormat('dd/MM/yyyy').format(from)} – ${DateFormat('dd/MM/yyyy').format(to)}', style: const pw.TextStyle(fontSize: 9)),
+      pdfText('Site progress report  ·  تقرير تقدم الموقع', style: pw.TextStyle(fontSize: 16, fontWeight: pw.FontWeight.bold)),
+      pdfText([company, s.name, s.client].where((x) => x.isNotEmpty).join('  ·  ')),
+      pdfText('${DateFormat('dd/MM/yyyy').format(from)} – ${DateFormat('dd/MM/yyyy').format(to)}', style: const pw.TextStyle(fontSize: 9)),
       pw.SizedBox(height: 8),
       pw.Row(children: [
-        pw.Expanded(child: pw.Text('Progress / نسبة الإنجاز: ${lastProgress.toStringAsFixed(0)}%', style: pw.TextStyle(fontWeight: pw.FontWeight.bold))),
-        pw.Expanded(child: pw.Text('Days logged / الأيام المسجلة: ${entries.length}')),
-        pw.Expanded(child: pw.Text('Average crew / متوسط العمالة: ${avg.toStringAsFixed(1)}')),
+        pw.Expanded(child: pdfText('Progress / نسبة الإنجاز: ${lastProgress.toStringAsFixed(0)}%', style: pw.TextStyle(fontSize: 9, fontWeight: pw.FontWeight.bold))),
+        pw.Expanded(child: pdfText('Days logged / الأيام المسجلة: ${entries.length}', style: const pw.TextStyle(fontSize: 9))),
+        pw.Expanded(child: pdfText('Average crew / متوسط العمالة: ${avg.toStringAsFixed(1)}', style: const pw.TextStyle(fontSize: 9))),
       ]),
       pw.SizedBox(height: 4),
       pw.LinearProgressIndicator(value: (lastProgress / 100).clamp(0, 1)),
       pw.SizedBox(height: 12),
       for (final e in entries)
         pw.Container(
+          width: double.infinity,
           margin: const pw.EdgeInsets.only(bottom: 8),
           padding: const pw.EdgeInsets.all(6),
           decoration: pw.BoxDecoration(border: pw.Border.all(color: PdfColors.grey400, width: 0.5)),
           child: pw.Column(crossAxisAlignment: pw.CrossAxisAlignment.start, children: [
-            pw.Text('${df.format(e.date)}  ·  ${weathers[e.weather].$1} / ${weathers[e.weather].$2}  ·  Crew / العمالة: ${e.headcount}',
+            pdfText('${df.format(e.date)}  ·  ${weathers[e.weather].$1} / ${weathers[e.weather].$2}  ·  Crew / العمالة: ${e.headcount}',
                 style: pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 10)),
             if (e.headcount > 0)
-              pw.Text([for (var i = 0; i < crewTrades.length; i++) if (e.crew[i] > 0) '${crewTrades[i].$1} ${e.crew[i]}'].join(', '), style: const pw.TextStyle(fontSize: 8)),
+              pdfText([for (var i = 0; i < crewTrades.length; i++) if (e.crew[i] > 0) '${crewTrades[i].$1} ${e.crew[i]}'].join(', '), style: const pw.TextStyle(fontSize: 8)),
             section('Work done', 'الأعمال المنجزة', e.work),
             section('Issues and delays', 'المشاكل والتأخير', e.issues),
             section('Materials needed', 'المواد المطلوبة', e.materials),

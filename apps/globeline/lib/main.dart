@@ -3,6 +3,7 @@ import 'package:site_core/site_core.dart';
 import 'home.dart';
 
 const config = AppConfig(
+  appId: 'globeline',
   appName: 'Globeline',
   appNameAr: 'غلوب لاين',
   seedColor: 0xFF00796B,

@@ -3,6 +3,7 @@ import 'package:site_core/site_core.dart';
 import 'home.dart';
 
 const config = AppConfig(
+  appId: 'buildcalc',
   appName: 'BuildCalc Suite',
   appNameAr: 'حاسبة البناء',
   seedColor: 0xFFE07A1F,

@@ -23,21 +23,21 @@ Future<Uint8List> buildPdf(QuoteDoc d, Company c, {bool watermark = false}) asyn
       logo = pw.MemoryImage(base64Decode(c.logoB64!));
     } catch (_) {}
   }
-  pw.Widget label(String en, String ar) => pw.Text('$en / $ar',
+  pw.Widget label(String en, String ar) => pdfText('$en / $ar',
       style: const pw.TextStyle(fontSize: 8, color: PdfColors.grey700));
   pw.Widget cell(String t, {bool right = false, bool bold = false}) => pw.Padding(
         padding: const pw.EdgeInsets.all(4),
-        child: pw.Text(t,
+        child: pdfText(t,
             textAlign: right ? pw.TextAlign.right : pw.TextAlign.left,
             style: pw.TextStyle(fontSize: 9, fontWeight: bold ? pw.FontWeight.bold : null)),
       );
   pw.Widget totalRow(String en, String ar, double v, {bool bold = false}) => pw.Row(
         mainAxisAlignment: pw.MainAxisAlignment.end,
         children: [
-          pw.SizedBox(width: 160, child: pw.Text('$en / $ar', style: pw.TextStyle(fontSize: 9, fontWeight: bold ? pw.FontWeight.bold : null))),
+          pw.SizedBox(width: 160, child: pdfText('$en / $ar', style: pw.TextStyle(fontSize: 9, fontWeight: bold ? pw.FontWeight.bold : null))),
           pw.SizedBox(
               width: 90,
-              child: pw.Text('${c.currency} ${money(v)}',
+              child: pdfText('${c.currency} ${money(v)}',
                   textAlign: pw.TextAlign.right,
                   style: pw.TextStyle(fontSize: bold ? 11 : 9, fontWeight: bold ? pw.FontWeight.bold : null))),
         ],
@@ -48,8 +48,8 @@ Future<Uint8List> buildPdf(QuoteDoc d, Company c, {bool watermark = false}) asyn
     margin: const pw.EdgeInsets.all(32),
     footer: (ctx) => pw.Column(children: [
       if (watermark)
-        pw.Text('Made with SiteQuote · free version', style: const pw.TextStyle(fontSize: 7, color: PdfColors.grey)),
-      pw.Text('${ctx.pageNumber} / ${ctx.pagesCount}', style: const pw.TextStyle(fontSize: 8)),
+        pdfText('Made with SiteQuote · free version', style: const pw.TextStyle(fontSize: 7, color: PdfColors.grey)),
+      pdfText('${ctx.pageNumber} / ${ctx.pagesCount}', style: const pw.TextStyle(fontSize: 8)),
     ]),
     build: (ctx) => [
       pw.Row(crossAxisAlignment: pw.CrossAxisAlignment.start, children: [
@@ -57,18 +57,18 @@ Future<Uint8List> buildPdf(QuoteDoc d, Company c, {bool watermark = false}) asyn
         if (logo != null) pw.SizedBox(width: 12),
         pw.Expanded(
           child: pw.Column(crossAxisAlignment: pw.CrossAxisAlignment.start, children: [
-            pw.Text(c.name.isEmpty ? 'Your Company' : c.name, style: pw.TextStyle(fontSize: 16, fontWeight: pw.FontWeight.bold)),
-            if (c.address.isNotEmpty) pw.Text(c.address, style: const pw.TextStyle(fontSize: 9)),
-            pw.Text([c.phone, c.email].where((s) => s.isNotEmpty).join('  ·  '), style: const pw.TextStyle(fontSize: 9)),
-            if (c.taxNo.isNotEmpty) pw.Text('Tax no. / الرقم الضريبي: ${c.taxNo}', style: const pw.TextStyle(fontSize: 9)),
+            pdfText(c.name.isEmpty ? 'Your Company' : c.name, style: pw.TextStyle(fontSize: 16, fontWeight: pw.FontWeight.bold)),
+            if (c.address.isNotEmpty) pdfText(c.address, style: const pw.TextStyle(fontSize: 9)),
+            pdfText([c.phone, c.email].where((s) => s.isNotEmpty).join('  ·  '), style: const pw.TextStyle(fontSize: 9)),
+            if (c.taxNo.isNotEmpty) pdfText('Tax no. / الرقم الضريبي: ${c.taxNo}', style: const pw.TextStyle(fontSize: 9)),
           ]),
         ),
         pw.Column(crossAxisAlignment: pw.CrossAxisAlignment.end, children: [
-          pw.Text(title, style: pw.TextStyle(fontSize: 14, color: accent, fontWeight: pw.FontWeight.bold)),
-          pw.Text('No. / الرقم: ${d.number}', style: const pw.TextStyle(fontSize: 9)),
-          pw.Text('Date / التاريخ: ${DateFormat('dd/MM/yyyy').format(d.date)}', style: const pw.TextStyle(fontSize: 9)),
+          pdfText(title, style: pw.TextStyle(fontSize: 14, color: accent, fontWeight: pw.FontWeight.bold)),
+          pdfText('No. / الرقم: ${d.number}', style: const pw.TextStyle(fontSize: 9)),
+          pdfText('Date / التاريخ: ${DateFormat('dd/MM/yyyy').format(d.date)}', style: const pw.TextStyle(fontSize: 9)),
           if (isQuote)
-            pw.Text('Valid until / صالح حتى: ${DateFormat('dd/MM/yyyy').format(d.date.add(Duration(days: d.validDays)))}',
+            pdfText('Valid until / صالح حتى: ${DateFormat('dd/MM/yyyy').format(d.date.add(Duration(days: d.validDays)))}',
                 style: const pw.TextStyle(fontSize: 9)),
         ]),
       ]),
@@ -78,9 +78,9 @@ Future<Uint8List> buildPdf(QuoteDoc d, Company c, {bool watermark = false}) asyn
         decoration: pw.BoxDecoration(border: pw.Border.all(color: PdfColors.grey400)),
         child: pw.Column(crossAxisAlignment: pw.CrossAxisAlignment.start, children: [
           label('To', 'إلى'),
-          pw.Text(d.client.isEmpty ? '-' : d.client, style: pw.TextStyle(fontWeight: pw.FontWeight.bold)),
-          if (d.clientPhone.isNotEmpty) pw.Text(d.clientPhone, style: const pw.TextStyle(fontSize: 9)),
-          if (d.project.isNotEmpty) ...[pw.SizedBox(height: 4), label('Project', 'المشروع'), pw.Text(d.project)],
+          pdfText(d.client.isEmpty ? '-' : d.client, style: pw.TextStyle(fontWeight: pw.FontWeight.bold)),
+          if (d.clientPhone.isNotEmpty) pdfText(d.clientPhone, style: const pw.TextStyle(fontSize: 9)),
+          if (d.project.isNotEmpty) ...[pw.SizedBox(height: 4), label('Project', 'المشروع'), pdfText(d.project)],
         ]),
       ),
       pw.SizedBox(height: 12),
@@ -119,8 +119,8 @@ Future<Uint8List> buildPdf(QuoteDoc d, Company c, {bool watermark = false}) asyn
       if (d.notes.isNotEmpty || c.terms.isNotEmpty) ...[
         pw.SizedBox(height: 16),
         label('Notes and terms', 'ملاحظات وشروط'),
-        if (d.notes.isNotEmpty) pw.Text(d.notes, style: const pw.TextStyle(fontSize: 9)),
-        if (c.terms.isNotEmpty) pw.Text(c.terms, style: const pw.TextStyle(fontSize: 9)),
+        if (d.notes.isNotEmpty) pdfText(d.notes, style: const pw.TextStyle(fontSize: 9)),
+        if (c.terms.isNotEmpty) pdfText(c.terms, style: const pw.TextStyle(fontSize: 9)),
       ],
       pw.SizedBox(height: 36),
       pw.Row(mainAxisAlignment: pw.MainAxisAlignment.spaceBetween, children: [

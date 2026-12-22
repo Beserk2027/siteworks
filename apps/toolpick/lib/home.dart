@@ -49,7 +49,8 @@ class _HomePageState extends State<HomePage> {
           : ListView(children: [
               for (final g in guides)
                 ListTile(
-                  leading: const Icon(Icons.handyman_outlined),
+                  leading: ToolPicture(g.id, width: 76, height: 58),
+                  contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
                   title: Text(ar ? g.ar : g.en),
                   subtitle: Text(ar ? g.useAr : g.useEn),
                   trailing: const Icon(Icons.chevron_right),
@@ -66,6 +67,24 @@ class _HomePageState extends State<HomePage> {
       ),
     );
   }
+}
+
+/// Our own drawing of the tool on a tinted card.
+class ToolPicture extends StatelessWidget {
+  const ToolPicture(this.id, {super.key, this.width, required this.height});
+  final String id;
+  final double? width;
+  final double height;
+
+  @override
+  Widget build(BuildContext context) => Container(
+        width: width,
+        height: height,
+        padding: EdgeInsets.all(height * .06),
+        // Light in dark mode too, because the drawings have dark parts.
+        decoration: BoxDecoration(color: const Color(0xFFDFF1EC), borderRadius: BorderRadius.circular(12)),
+        child: Image.asset('assets/tools/$id.png', fit: BoxFit.contain, excludeFromSemantics: true),
+      );
 }
 
 class GuidePage extends StatefulWidget {
@@ -92,6 +111,8 @@ class _GuidePageState extends State<GuidePage> {
       showSettings: false,
       title: ar ? g.ar : g.en,
       body: ListView(padding: const EdgeInsets.all(16), children: [
+        ToolPicture(g.id, height: 170),
+        const SizedBox(height: 12),
         Text('${tr('for_what')}: ${ar ? g.useAr : g.useEn}'),
         const SizedBox(height: 16),
         Text(tr('how_often'), style: t.titleSmall),

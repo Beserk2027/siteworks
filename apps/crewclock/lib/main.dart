@@ -3,6 +3,7 @@ import 'package:site_core/site_core.dart';
 import 'home.dart';
 
 const config = AppConfig(
+  appId: 'crewclock',
   appName: 'CrewClock',
   appNameAr: 'كرو كلوك للحضور',
   seedColor: 0xFF2E7D32,

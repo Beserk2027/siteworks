@@ -30,13 +30,13 @@ Future<Uint8List> buildReport(Project p, {bool openOnly = false}) async {
   doc.addPage(pw.MultiPage(
     pageFormat: PdfPageFormat.a4,
     margin: const pw.EdgeInsets.all(28),
-    footer: (c) => pw.Align(alignment: pw.Alignment.centerRight, child: pw.Text('${c.pageNumber} / ${c.pagesCount}', style: const pw.TextStyle(fontSize: 8))),
+    footer: (c) => pw.Align(alignment: pw.Alignment.centerRight, child: pdfText('${c.pageNumber} / ${c.pagesCount}', style: const pw.TextStyle(fontSize: 8))),
     build: (c) => [
-      pw.Text('Snag & handover report  ·  تقرير الملاحظات والتسليم', style: pw.TextStyle(fontSize: 16, fontWeight: pw.FontWeight.bold)),
-      pw.Text('${p.name}${p.client.isEmpty ? '' : '  ·  ${p.client}'}'),
-      pw.Text(DateFormat('dd/MM/yyyy').format(DateTime.now()), style: const pw.TextStyle(fontSize: 9)),
+      pdfText('Snag & handover report  ·  تقرير الملاحظات والتسليم', style: pw.TextStyle(fontSize: 16, fontWeight: pw.FontWeight.bold)),
+      pdfText('${p.name}${p.client.isEmpty ? '' : '  ·  ${p.client}'}'),
+      pdfText(DateFormat('dd/MM/yyyy').format(DateTime.now()), style: const pw.TextStyle(fontSize: 9)),
       pw.SizedBox(height: 8),
-      pw.Text('Open ${p.count(Status.open)}  ·  In progress ${p.count(Status.progress)}  ·  Closed ${p.count(Status.closed)}  ·  Total ${p.defects.length}'),
+      pdfText('Open ${p.count(Status.open)}  ·  In progress ${p.count(Status.progress)}  ·  Closed ${p.count(Status.closed)}  ·  Total ${p.defects.length}'),
       if (plan != null) ...[
         pw.SizedBox(height: 10),
         pw.SizedBox(
@@ -52,7 +52,7 @@ Future<Uint8List> buildReport(Project p, {bool openOnly = false}) async {
                     child: pw.Container(
                       width: 14, height: 14,
                       decoration: pw.BoxDecoration(color: p.defects[i].status == Status.closed ? PdfColors.green : PdfColors.red, shape: pw.BoxShape.circle),
-                      child: pw.Center(child: pw.Text('${i + 1}', style: const pw.TextStyle(fontSize: 7, color: PdfColors.white))),
+                      child: pw.Center(child: pdfText('${i + 1}', style: const pw.TextStyle(fontSize: 7, color: PdfColors.white))),
                     ),
                   ),
             ]);
@@ -68,11 +68,11 @@ Future<Uint8List> buildReport(Project p, {bool openOnly = false}) async {
           child: pw.Row(crossAxisAlignment: pw.CrossAxisAlignment.start, children: [
             pw.Expanded(
               child: pw.Column(crossAxisAlignment: pw.CrossAxisAlignment.start, children: [
-                pw.Text('#${p.defects.indexOf(d) + 1}  ${d.title}', style: pw.TextStyle(fontWeight: pw.FontWeight.bold)),
-                pw.Text('${d.location}  ·  ${trades[d.trade].$1} / ${trades[d.trade].$2}', style: const pw.TextStyle(fontSize: 9)),
-                pw.Text('${statusEn[d.status]} / ${statusAr[d.status]}  ·  ${prioEn[d.priority]} / ${prioAr[d.priority]}${d.due == null ? '' : '  ·  Due ${DateFormat('dd/MM/yyyy').format(d.due!)}'}',
+                pdfText('#${p.defects.indexOf(d) + 1}  ${d.title}', style: pw.TextStyle(fontWeight: pw.FontWeight.bold)),
+                pdfText('${d.location}  ·  ${trades[d.trade].$1} / ${trades[d.trade].$2}', style: const pw.TextStyle(fontSize: 9)),
+                pdfText('${statusEn[d.status]} / ${statusAr[d.status]}  ·  ${prioEn[d.priority]} / ${prioAr[d.priority]}${d.due == null ? '' : '  ·  Due ${DateFormat('dd/MM/yyyy').format(d.due!)}'}',
                     style: const pw.TextStyle(fontSize: 9)),
-                if (d.notes.isNotEmpty) pw.Text(d.notes, style: const pw.TextStyle(fontSize: 9)),
+                if (d.notes.isNotEmpty) pdfText(d.notes, style: const pw.TextStyle(fontSize: 9)),
               ]),
             ),
             for (final ph in d.photos.take(2))
@@ -82,8 +82,8 @@ Future<Uint8List> buildReport(Project p, {bool openOnly = false}) async {
         ),
       pw.SizedBox(height: 30),
       pw.Row(mainAxisAlignment: pw.MainAxisAlignment.spaceBetween, children: [
-        pw.Column(children: [pw.SizedBox(width: 160, child: pw.Divider()), pw.Text('Contractor  ·  المقاول', style: const pw.TextStyle(fontSize: 9))]),
-        pw.Column(children: [pw.SizedBox(width: 160, child: pw.Divider()), pw.Text('Client / consultant  ·  العميل / الاستشاري', style: const pw.TextStyle(fontSize: 9))]),
+        pw.Column(children: [pw.SizedBox(width: 160, child: pw.Divider()), pdfText('Contractor  ·  المقاول', style: const pw.TextStyle(fontSize: 9))]),
+        pw.Column(children: [pw.SizedBox(width: 160, child: pw.Divider()), pdfText('Client / consultant  ·  العميل / الاستشاري', style: const pw.TextStyle(fontSize: 9))]),
       ]),
     ],
   ));

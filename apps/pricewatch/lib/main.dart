@@ -3,6 +3,7 @@ import 'package:site_core/site_core.dart';
 import 'home.dart';
 
 const config = AppConfig(
+  appId: 'pricewatch',
   appName: 'MaterialPrice Watch',
   appNameAr: 'مراقب أسعار المواد',
   seedColor: 0xFF6A1B9A,

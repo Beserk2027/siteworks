@@ -3,6 +3,7 @@ import 'package:site_core/site_core.dart';
 import 'home.dart';
 
 const config = AppConfig(
+  appId: 'sitebook',
   appName: 'SiteBook',
   appNameAr: 'سايت بوك لليومية',
   seedColor: 0xFF37474F,
