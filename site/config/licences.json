@@ -2,8 +2,8 @@
   "_help": "Payhip: set secret (product secret key from the product's licence key settings) and buy_url. valid_days makes a key expire, e.g. 365 for a yearly plan.",
   "sitequote_full": {
     "provider": "payhip",
-    "secret": "",
-    "buy_url": ""
+    "secret": "prod_sk_GmC0b_d153434be060eee470b5102f6c1d1027b3272066",
+    "buy_url": "https://payhip.com/b/GmC0b"
   },
   "punchpro_full": {
     "provider": "payhip",
