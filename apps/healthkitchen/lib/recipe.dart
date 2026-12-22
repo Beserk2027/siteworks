@@ -254,7 +254,8 @@ class _RecipePageState extends State<RecipePage> {
               onTap: credit['page'] == null
                   ? null
                   : () => launchUrl(Uri.parse(credit['page'] as String), mode: LaunchMode.externalApplication),
-              child: Text('${tr('photo')}: ${credit['artist']} · ${credit['licence']} · Wikimedia Commons. ${tr('photo_note')}',
+              child: Text(
+                  '${tr('photo')}: ${(credit['file'] as String? ?? '').startsWith('pexels:') ? 'Pexels' : '${credit['artist']} · ${credit['licence']} · Wikimedia Commons'}. ${tr('photo_note')}',
                   style: t.labelSmall),
             ),
           ),

@@ -51,6 +51,15 @@ void main() {
     expect(n['carb']!, closeTo(51.9, 0.5));
   });
 
+  test('every recipe has a photo with a credit and a video link', () {
+    final credits = jsonDecode(File('assets/photos/credits.json').readAsStringSync()) as Map<String, dynamic>;
+    for (final r in Content.instance.recipes) {
+      expect(File(r.photo).existsSync(), isTrue, reason: r.id);
+      expect(credits[r.id]?['licence'], isNotNull, reason: r.id);
+      expect(r.videoUrl, startsWith('https://www.youtube.com/'));
+    }
+  });
+
   test('auto plan fills a week with suitable recipes and builds a shopping list', () async {
     await Profile.setConditions(['diabetes', 'bp']);
     final plan = autoPlan({}, rnd: Random(1));
