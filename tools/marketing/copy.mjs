@@ -30,7 +30,7 @@ export const apps = {
   globeline: { name: 'Globeline', bg: '#00594f', deep: '#003a34', tint: '#d5f1ec', accent: '#ff9b6a',
     head: 'The world’s news in one feed', sub: 'Follow news sites, YouTube channels and social accounts together.', ar: 'أخبار العالم في صفحة واحدة',
     hook: ['Five news apps.', 'The same story, five times.'],
-    shots: [['feed', 'News from every region in one feed'], ['top', 'Compare how outlets tell one story'], ['social', 'Your social follows, one tap away'], ['ar', 'Use it in Arabic or English', 1]],
+    shots: [['feed', 'News from every region in one feed'], ['top', 'Compare how outlets tell one story'], ['social', 'Your social follows, one tap away'], ['how-1', 'Pick a topic to filter the news'], ['ar', 'Use it in Arabic or English', 1]],
     end: 'No account needed. English and Arabic.' },
   healthkitchen: { name: 'Health Kitchen', bg: '#2c5a1e', deep: '#1b3a11', tint: '#e6f3dc', accent: '#ffb03b',
     head: 'Cook food that suits your health', sub: 'Recipes checked against 11 health conditions, with a weekly plan and shopping list.', ar: 'اطبخ ما يناسب صحتك',
