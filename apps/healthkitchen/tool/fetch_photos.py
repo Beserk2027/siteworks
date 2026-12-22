@@ -14,6 +14,7 @@ import re
 import sys
 import time
 import urllib.parse
+import urllib.error
 import urllib.request
 
 from PIL import Image
@@ -33,14 +34,21 @@ OK_LICENCE = re.compile(r'^(public domain|pd|cc0|cc[- ]by(-sa)?( \d\.\d)?)', re.
 
 
 def get(url):
-    for attempt in range(4):
+    for attempt in range(6):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r:
-                return r.read()
-        except Exception as e:  # noqa: BLE001
-            if attempt == 3:
+                data = r.read()
+            time.sleep(1.5)  # stay well under Wikimedia's rate limits
+            return data
+        except urllib.error.HTTPError as e:
+            if attempt == 5:
                 raise
-            time.sleep(3 * (attempt + 1))
+            wait = int(e.headers.get('Retry-After') or 0) if e.code == 429 else 0
+            time.sleep(max(wait, 10 * (attempt + 1)))
+        except Exception:  # noqa: BLE001
+            if attempt == 5:
+                raise
+            time.sleep(5 * (attempt + 1))
 
 
 def strip(html):
@@ -56,18 +64,24 @@ def candidates(q):
         params.update(generator='search', gsrnamespace='6', gsrlimit='20', gsrsearch=f'{q} filetype:bitmap')
     data = json.loads(get(API + urllib.parse.urlencode(params)))
     pages = sorted((data.get('query') or {}).get('pages', {}).values(), key=lambda p: p.get('index', 0))
+    reasons = []
     for p in pages:
         ii = (p.get('imageinfo') or [{}])[0]
         meta = ii.get('extmetadata') or {}
         lic = strip(meta.get('LicenseShortName', {}).get('value', ''))
         if not OK_LICENCE.match(lic) or 'nc' in lic.lower() or 'nd' in lic.lower().split('-'):
+            reasons.append(f'licence {lic!r}')
             continue
         if ii.get('mime') not in ('image/jpeg', 'image/png', 'image/webp'):
+            reasons.append(f'mime {ii.get("mime")}')
             continue
         if ii.get('width', 0) < 600 or ii.get('height', 0) < 400:
+            reasons.append('small')
             continue
+        reasons.append('ok')
         yield dict(file=p['title'], thumb=ii.get('thumburl') or ii['url'], page=ii.get('descriptionurl'),
                    artist=strip(meta.get('Artist', {}).get('value', ''))[:120] or 'Unknown', licence=lic)
+    print(f'  {q!r}: {len(pages)} results; {reasons[:12]}')
 
 
 def save(rid, c):
@@ -84,8 +98,11 @@ if '--review' in sys.argv:
     # Saves up to 4 small candidates per recipe in tool/review/ to choose from.
     rev = os.path.join(here, 'review')
     os.makedirs(rev, exist_ok=True)
-    found = {}
+    rj = os.path.join(rev, 'review.json')
+    found = json.load(open(rj)) if os.path.exists(rj) else {}
     for rid, q in queries.items():
+        if len(found.get(rid, [])) >= 2 and '--all' not in sys.argv:
+            continue
         found[rid] = []
         try:
             for n, c in enumerate(candidates(q)):
