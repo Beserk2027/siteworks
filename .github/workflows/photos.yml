@@ -1,0 +1,32 @@
+# Downloads recipe photos for Health Kitchen from Wikimedia Commons (only
+# licences that allow commercial use) and commits them to the branch.
+# Runs when the photo list changes, or by hand.
+name: Recipe photos
+on:
+  push:
+    paths:
+      - apps/healthkitchen/tool/photo_queries.json
+      - apps/healthkitchen/tool/photo_request.txt
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  photos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow
+      - name: Fetch
+        working-directory: apps/healthkitchen
+        run: |
+          args="$(head -n 1 tool/photo_request.txt 2>/dev/null || true)"
+          python -u tool/fetch_photos.py $args
+      - name: Commit if changed
+        run: |
+          git config user.name "photo-bot"
+          git config user.email "photo-bot@users.noreply.github.com"
+          git add -A apps/healthkitchen/assets/photos apps/healthkitchen/tool
+          git diff --cached --quiet || (git commit -m "Update recipe photos" && git push)
