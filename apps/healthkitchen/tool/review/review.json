@@ -86,15 +86,7 @@
    "licence": "CC BY 2.0"
   }
  ],
- "lemon_chicken_quinoa": [
-  {
-   "file": "File:\"Pilaf\" of brown rice, quinoa, and vegetables, grilled chicken thigh meat, and sautéed broccoli sprouts 長粒玄米とキヌアのピラフもどき、鶏モモのグリル、芽キャベツのソテー.jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/%22Pilaf%22_of_brown_rice%2C_quinoa%2C_and_vegetables%2C_grilled_chicken_thigh_meat%2C_and_saut%C3%A9ed_broccoli_sprouts_%E9%95%B7%E7%B2%92%E7%8E%84%E7%B1%B3%E3%81%A8%E3%82%AD%E3%83%8C%E3%82%A2%E3%81%AE%E3%83%94%E3%83%A9%E3%83%95%E3%82%82%E3%81%A9%E3%81%8D%E3%80%81%E9%B6%8F%E3%83%A2%E3%83%A2%E3%81%AE%E3%82%B0%E3%83%AA%E3%83%AB%E3%80%81%E8%8A%BD%E3%82%AD%E3%83%A3%E3%83%99%E3%83%84%E3%81%AE%E3%82%BD%E3%83%86%E3%83%BC.jpg/960px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:%22Pilaf%22_of_brown_rice,_quinoa,_and_vegetables,_grilled_chicken_thigh_meat,_and_saut%C3%A9ed_broccoli_sprouts_%E9%95%B7%E7%B2%92%E7%8E%84%E7%B1%B3%E3%81%A8%E3%82%AD%E3%83%8C%E3%82%A2%E3%81%AE%E3%83%94%E3%83%A9%E3%83%95%E3%82%82%E3%81%A9%E3%81%8D%E3%80%81%E9%B6%8F%E3%83%A2%E3%83%A2%E3%81%AE%E3%82%B0%E3%83%AA%E3%83%AB%E3%80%81%E8%8A%BD%E3%82%AD%E3%83%A3%E3%83%99%E3%83%84%E3%81%AE%E3%82%BD%E3%83%86%E3%83%BC.jpg",
-   "artist": "naotakem",
-   "licence": "CC BY 2.0"
-  }
- ],
+ "lemon_chicken_quinoa": [],
  "salmon_sweet_potato": [],
  "mujaddara": [],
  "chicken_freekeh": [],
@@ -219,7 +211,36 @@
  "tofu_stirfry": [],
  "liver_onions": [],
  "bean_chili": [],
- "cauliflower_traybake": [],
+ "cauliflower_traybake": [
+  {
+   "file": "File:Roasted Cauliflower in Indian style.JPG",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Roasted_Cauliflower_in_Indian_style.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Roasted_Cauliflower_in_Indian_style.JPG",
+   "artist": "KoyeliC",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "file": "File:Vegetarian Moussaka and Roasted Cauliflower - Foodilic 2025-10-13.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Vegetarian_Moussaka_and_Roasted_Cauliflower_-_Foodilic_2025-10-13.jpg/960px-Vegetarian_Moussaka_and_Roasted_Cauliflower_-_Foodilic_2025-10-13.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Vegetarian_Moussaka_and_Roasted_Cauliflower_-_Foodilic_2025-10-13.jpg",
+   "artist": "Andy Li",
+   "licence": "CC0"
+  },
+  {
+   "file": "File:Liat Portal for Foodie Disorder – Whole roasted cauliflower.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Liat_Portal_for_Foodie_Disorder_%E2%80%93_Whole_roasted_cauliflower.jpg/960px-Liat_Portal_for_Foodie_Disorder_%E2%80%93_Whole_roasted_cauliflower.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Liat_Portal_for_Foodie_Disorder_%E2%80%93_Whole_roasted_cauliflower.jpg",
+   "artist": "HaJunkiyada",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "file": "File:Plated roasted cauliflower 10.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Plated_roasted_cauliflower_10.jpg/960px-Plated_roasted_cauliflower_10.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Plated_roasted_cauliflower_10.jpg",
+   "artist": "Wheeler Cowperthwaite",
+   "licence": "CC BY 2.0"
+  }
+ ],
  "shawarma_bowl": [
   {
    "file": "File:Chicken Shawarma (94298).jpg",
@@ -405,15 +426,7 @@
  "fattoush": [],
  "quinoa_black_bean_salad": [],
  "greek_chickpea_salad": [],
- "lentil_beet_salad": [
-  {
-   "file": "File:Traditional South Indian Rice and Curry Meal Plate.jpg",
-   "thumb": "https://upload.wikimedia.org/wikipedia/commons/a/a7/Traditional_South_Indian_Rice_and_Curry_Meal_Plate.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-   "page": "https://commons.wikimedia.org/wiki/File:Traditional_South_Indian_Rice_and_Curry_Meal_Plate.jpg",
-   "artist": "Sannidhishetty",
-   "licence": "CC BY-SA 4.0"
-  }
- ],
+ "lentil_beet_salad": [],
  "tuna_nicoise": [
   {
    "file": "File:Tuna salade niçoise.jpg",
@@ -504,7 +517,36 @@
    "licence": "CC BY-SA 4.0"
   }
  ],
- "roasted_chickpeas": [],
+ "roasted_chickpeas": [
+  {
+   "file": "File:Leblebi.jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/4/40/Leblebi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Leblebi.jpg",
+   "artist": "Physicistjedi",
+   "licence": "Public domain"
+  },
+  {
+   "file": "File:Roasted chickpeas.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Roasted_chickpeas.jpg/960px-Roasted_chickpeas.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Roasted_chickpeas.jpg",
+   "artist": "Fumikas Sagisavas",
+   "licence": "CC0"
+  },
+  {
+   "file": "File:Roasted Chickpea.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Roasted_Chickpea.jpg/960px-Roasted_Chickpea.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Roasted_Chickpea.jpg",
+   "artist": "Thamizhpparithi Maari",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "file": "File:Traditional craft of roasted chickpeas.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Traditional_craft_of_roasted_chickpeas.jpg/960px-Traditional_craft_of_roasted_chickpeas.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Traditional_craft_of_roasted_chickpeas.jpg",
+   "artist": "Orce Wiki",
+   "licence": "CC BY-SA 4.0"
+  }
+ ],
  "apple_pb": [],
  "date_bites": [],
  "cucumber_yogurt": [
@@ -537,9 +579,89 @@
    "licence": "CC BY-SA 3.0"
   }
  ],
- "baked_apples": [],
+ "baked_apples": [
+  {
+   "file": "File:Baked apple 02.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Baked_apple_02.JPG/960px-Baked_apple_02.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Baked_apple_02.JPG",
+   "artist": "Andrey Korzun",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "file": "File:Food in Catalonia 05.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Food_in_Catalonia_05.jpg/960px-Food_in_Catalonia_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Food_in_Catalonia_05.jpg",
+   "artist": "Kritzolina",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "file": "File:Hot and Sweet Baked Apples - 50495578482.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Hot_and_Sweet_Baked_Apples_-_50495578482.jpg/960px-Hot_and_Sweet_Baked_Apples_-_50495578482.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Hot_and_Sweet_Baked_Apples_-_50495578482.jpg",
+   "artist": "Alabama Extension",
+   "licence": "CC0"
+  },
+  {
+   "file": "File:Hot and Sweet Baked Apples - 50495420941.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Hot_and_Sweet_Baked_Apples_-_50495420941.jpg/960px-Hot_and_Sweet_Baked_Apples_-_50495420941.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Hot_and_Sweet_Baked_Apples_-_50495420941.jpg",
+   "artist": "Alabama Extension",
+   "licence": "CC0"
+  }
+ ],
  "chia_pudding": [],
- "choc_strawberries": [],
- "yogurt_bark": [],
+ "choc_strawberries": [
+  {
+   "file": "File:Cupcakes, chocolate and strawberry flavour.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Cupcakes%2C_chocolate_and_strawberry_flavour.jpg/960px-Cupcakes%2C_chocolate_and_strawberry_flavour.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Cupcakes,_chocolate_and_strawberry_flavour.jpg",
+   "artist": "Marc-Lautenbacher",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "file": "File:Chocolate-dipped strawberries for Mother's Day at Wegmans.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Chocolate-dipped_strawberries_for_Mother%27s_Day_at_Wegmans.jpg/960px-Chocolate-dipped_strawberries_for_Mother%27s_Day_at_Wegmans.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Chocolate-dipped_strawberries_for_Mother%27s_Day_at_Wegmans.jpg",
+   "artist": "Ser Amantio di Nicolao",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "file": "File:Strawberry Chocolate Cake.webp",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/4/47/Strawberry_Chocolate_Cake.webp?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Strawberry_Chocolate_Cake.webp",
+   "artist": "Stevele998",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "file": "File:Chocolate covered strawberries (13498474903).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Chocolate_covered_strawberries_%2813498474903%29.jpg/960px-Chocolate_covered_strawberries_%2813498474903%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Chocolate_covered_strawberries_(13498474903).jpg",
+   "artist": "James Petts from London, England",
+   "licence": "CC BY-SA 2.0"
+  }
+ ],
+ "yogurt_bark": [
+  {
+   "file": "File:Yogurt Bark.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Yogurt_Bark.jpg/960px-Yogurt_Bark.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Yogurt_Bark.jpg",
+   "artist": "Oatmealover",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "file": "File:Greek Yogurt Fruit Bark - Lansing Farmers Market at the Capitol (28915624870).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Greek_Yogurt_Fruit_Bark_-_Lansing_Farmers_Market_at_the_Capitol_%2828915624870%29.jpg/960px-Greek_Yogurt_Fruit_Bark_-_Lansing_Farmers_Market_at_the_Capitol_%2828915624870%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Greek_Yogurt_Fruit_Bark_-_Lansing_Farmers_Market_at_the_Capitol_(28915624870).jpg",
+   "artist": "A Healthier Michigan from Detroit, United States",
+   "licence": "CC BY-SA 2.0"
+  },
+  {
+   "file": "File:Catherine McCord.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Catherine_McCord.jpg/960px-Catherine_McCord.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Catherine_McCord.jpg",
+   "artist": "The More You Know",
+   "licence": "CC BY 3.0"
+  }
+ ],
  "oat_banana_cookies": []
 }
