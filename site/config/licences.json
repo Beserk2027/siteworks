@@ -12,8 +12,8 @@
   },
   "crewclock_full": {
     "provider": "payhip",
-    "secret": "",
-    "buy_url": ""
+    "secret": "prod_sk_mr78g_4590629b5d8190e363e77b85a89b8517d4f3ab1f",
+    "buy_url": "https://payhip.com/b/mr78g"
   },
   "globeline_pro": {
     "provider": "payhip",
@@ -22,8 +22,8 @@
   },
   "sitebook_pro": {
     "provider": "payhip",
-    "secret": "",
-    "buy_url": "",
+    "secret": "prod_sk_SjoGi_fe57a26de1ec61fbf00664796b75ad9cb9f39d7a",
+    "buy_url": "https://payhip.com/b/SjoGi",
     "valid_days": 365
   },
   "healthkitchen_pro": {
