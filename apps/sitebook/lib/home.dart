@@ -20,7 +20,7 @@ const _s = {
   },
   'ar': {
     'sites': 'المواقع', 'new_site': 'موقع جديد', 'site_name': 'اسم الموقع / المشروع', 'client': 'العميل', 'no_sites': 'أضف موقعاً ثم اكتب يومية قصيرة كل يوم. التقرير الأسبوعي للعميل يُبنى تلقائياً.',
-    'today': 'اليوم', 'new_entry': 'يومية', 'weather': 'الطقس', 'crew': 'العمالة في الموقع', 'work': 'الأعمال المنجزة اليوم', 'issues': 'المشاكل والتأخير',
+    'today': 'اليوم', 'new_entry': 'يومية جديدة', 'weather': 'الطقس', 'crew': 'العمالة في الموقع', 'work': 'الأعمال المنجزة اليوم', 'issues': 'المشاكل والتأخير',
     'materials': 'المواد المطلوبة', 'visitors': 'الزوار والتفتيش', 'progress': 'نسبة الإنجاز الكلية %', 'photos': 'الصور', 'add_photo': 'إضافة صورة',
     'report': 'تقرير العميل', 'this_week': 'آخر 7 أيام', 'this_month': 'هذا الشهر', 'custom': 'اختر التواريخ', 'no_entries': 'لا توجد يوميات بعد.',
     'dictate': 'نصيحة: اضغط على الميكروفون في لوحة المفاتيح للإملاء.', 'company_name': 'اسم شركتك (في التقارير)', 'plan': 'سايت بوك برو',
@@ -123,8 +123,8 @@ class _SitePageState extends State<SitePage> {
       context: context,
       builder: (c) => SimpleDialog(title: Text(tr('report')), children: [
         SimpleDialogOption(onPressed: () => Navigator.pop(c, 0), child: Text(tr('this_week'))),
-        SimpleDialogOption(onPressed: () => Navigator.pop(c, 1), child: Text('${tr('this_month')}${pro ? '' : ' (Pro)'}')),
-        SimpleDialogOption(onPressed: () => Navigator.pop(c, 2), child: Text('${tr('custom')}${pro ? '' : ' (Pro)'}')),
+        SimpleDialogOption(onPressed: () => Navigator.pop(c, 1), child: Text('${tr('this_month')}${pro ? '' : ' (${tr('full_version')})'}')),
+        SimpleDialogOption(onPressed: () => Navigator.pop(c, 2), child: Text('${tr('custom')}${pro ? '' : ' (${tr('full_version')})'}')),
       ]),
     );
     if (choice == null || !mounted) return;
@@ -167,7 +167,7 @@ class _SitePageState extends State<SitePage> {
             leading: e.photos.isEmpty
                 ? const Icon(Icons.event_note_outlined)
                 : ClipRRect(borderRadius: BorderRadius.circular(4), child: Image.memory(base64Decode(e.photos.first), width: 48, height: 48, fit: BoxFit.cover)),
-            title: Text(DateFormat.yMMMEd().format(e.date)),
+            title: Text(DateFormat.yMMMEd(dateLang).format(e.date)),
             subtitle: Text(e.work.isEmpty ? '—' : e.work, maxLines: 2, overflow: TextOverflow.ellipsis),
             trailing: Row(mainAxisSize: MainAxisSize.min, children: [const Icon(Icons.engineering_outlined, size: 18), Text(' ${e.headcount}')]),
             onTap: () => _entry(e),
@@ -220,7 +220,7 @@ class _EntryPageState extends State<EntryPage> {
     return SiteScaffold(
       config: config,
       showSettings: false,
-      title: DateFormat.yMMMEd().format(e.date),
+      title: DateFormat.yMMMEd(dateLang).format(e.date),
       actions: [
         IconButton(
           icon: const Icon(Icons.event),
@@ -235,6 +235,7 @@ class _EntryPageState extends State<EntryPage> {
         IconButton(
           icon: const Icon(Icons.delete_outline),
           onPressed: () async {
+            if (!await confirmDelete(context)) return;
             await Repo.deleteEntry(e.id);
             if (context.mounted) Navigator.pop(context);
           },
@@ -296,7 +297,8 @@ class _EntryPageState extends State<EntryPage> {
         Wrap(spacing: 8, runSpacing: 8, children: [
           for (var i = 0; i < e.photos.length; i++)
             GestureDetector(
-              onLongPress: () {
+              onLongPress: () async {
+                if (!await confirmDelete(context)) return;
                 setState(() => e.photos.removeAt(i));
                 _save();
               },

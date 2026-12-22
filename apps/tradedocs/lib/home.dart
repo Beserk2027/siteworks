@@ -1,4 +1,4 @@
-import 'package:intl/intl.dart';
+import 'package:intl/intl.dart' hide TextDirection;
 import 'package:material_ui/material_ui.dart';
 import 'package:site_core/site_core.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -9,7 +9,7 @@ import 'main.dart';
 
 const _s = {
   'en': {
-    'docs': 'Documents', 'hs': 'HS codes', 'landed': 'Landed cost', 'partners': 'Partners', 'new_doc': 'New document', 'profile': 'My company',
+    'docs': 'Documents', 'pkg': 'pkg', 'kg': 'kg', 'hs': 'HS codes', 'landed': 'Landed cost', 'partners': 'Partners', 'new_doc': 'New document', 'profile': 'My company',
     'no_docs': 'Make a proforma invoice, then turn it into a commercial invoice and packing list with one tap.', 'lines': 'Goods',
     'add_line': 'Add goods line', 'desc': 'Description', 'qty': 'Quantity', 'unit': 'Unit', 'price': 'Unit price', 'net': 'Net weight (kg)',
     'gross': 'Gross weight (kg)', 'packages': 'Packages', 'make_as': 'Create', 'hs_hint': 'Describe the product: rebar, ceramic tiles, cable…',
@@ -21,13 +21,13 @@ const _s = {
     'hs_code': 'HS code', 'use': 'Use',
   },
   'ar': {
-    'docs': 'المستندات', 'hs': 'رموز HS', 'landed': 'التكلفة الواصلة', 'partners': 'الشركاء', 'new_doc': 'مستند جديد', 'profile': 'شركتي',
+    'docs': 'المستندات', 'pkg': 'طرد', 'kg': 'كجم', 'hs': 'رموز HS', 'landed': 'التكلفة عند الوصول', 'partners': 'الشركاء', 'new_doc': 'مستند جديد', 'profile': 'شركتي',
     'no_docs': 'أنشئ فاتورة مبدئية ثم حوّلها إلى فاتورة تجارية وقائمة تعبئة بضغطة واحدة.', 'lines': 'البضائع',
     'add_line': 'إضافة بند', 'desc': 'الوصف', 'qty': 'الكمية', 'unit': 'الوحدة', 'price': 'سعر الوحدة', 'net': 'الوزن الصافي (كغ)',
     'gross': 'الوزن القائم (كغ)', 'packages': 'عدد الطرود', 'make_as': 'إنشاء', 'hs_hint': 'صف المنتج: حديد تسليح، بلاط، كابلات…',
     'hs_note': 'للإرشاد فقط. تأكد من الرمز الكامل في التعرفة الوطنية أو مع مخلص جمركي.', 'goods': 'قيمة البضاعة',
     'freight': 'الشحن', 'insurance': 'التأمين (% من البضاعة والشحن)', 'duty': 'الرسوم الجمركية %', 'vat': 'الضريبة %', 'fees': 'رسوم أخرى (تخليص، ميناء)',
-    'units': 'عدد الوحدات في الشحنة', 'margin': 'هامش الربح %', 'cif': 'قيمة CIF', 'duty_amt': 'الرسوم', 'vat_amt': 'الضريبة', 'landed_total': 'التكلفة الواصلة',
+    'units': 'عدد الوحدات في الشحنة', 'margin': 'هامش الربح %', 'cif': 'قيمة CIF', 'duty_amt': 'الرسوم', 'vat_amt': 'الضريبة', 'landed_total': 'التكلفة عند الوصول',
     'unit_cost': 'تكلفة الوحدة', 'sell': 'سعر البيع للوحدة', 'no_partners': 'ستظهر عروض الشركاء هنا.',
     'name': 'اسم الشركة', 'address': 'العنوان', 'phone': 'الهاتف', 'email': 'البريد الإلكتروني', 'tax': 'الرقم الضريبي', 'bank': 'البيانات البنكية (IBAN، SWIFT)',
     'hs_code': 'رمز HS', 'use': 'استخدم',
@@ -119,8 +119,8 @@ class _DocsViewState extends State<DocsView> {
                 ListTile(
                   leading: CircleAvatar(child: Text(d.type.prefix, style: const TextStyle(fontSize: 11))),
                   title: Text('${d.number} · ${d.f['buyer']?.split('\n').first ?? ''}'),
-                  subtitle: Text('${ar ? d.type.ar : d.type.en} · ${DateFormat.yMMMd().format(d.date)}'),
-                  trailing: d.type == DocType.packing ? null : Text('${d.f['currency']} ${NumberFormat('#,##0').format(d.total)}'),
+                  subtitle: Text('${ar ? d.type.ar : d.type.en} · ${DateFormat.yMMMd(dateLang).format(d.date)}'),
+                  trailing: d.type == DocType.packing ? null : Text(ltr('${d.f['currency']} ${NumberFormat('#,##0').format(d.total)}')),
                   onTap: () => _open(d),
                 ),
             ]),
@@ -165,6 +165,7 @@ class _DocPageState extends State<DocPage> {
                 child: TextField(
                   controller: c[k],
                   keyboardType: ['desc', 'unit', 'hs_code'].contains(k) ? null : const TextInputType.numberWithOptions(decimal: true),
+                  inputFormatters: ['desc', 'unit', 'hs_code'].contains(k) ? null : numberInput,
                   decoration: InputDecoration(
                     labelText: tr(k),
                     suffixIcon: k == 'hs_code'
@@ -224,6 +225,7 @@ class _DocPageState extends State<DocPage> {
         IconButton(
           icon: const Icon(Icons.delete_outline),
           onPressed: () async {
+            if (!await confirmDelete(context)) return;
             await _docs.save(_loadDocs().where((x) => x.id != d.id).map((e) => e.toJson()).toList());
             if (context.mounted) Navigator.pop(context);
           },
@@ -269,15 +271,15 @@ class _DocPageState extends State<DocPage> {
             child: Card(
               child: ListTile(
                 title: Text(d.lines[i].desc),
-                subtitle: Text('HS ${d.lines[i].hs} · ${d.lines[i].qty} ${d.lines[i].unit} · ${d.lines[i].packages} pkg · ${d.lines[i].grossKg} kg'),
+                subtitle: Text('${ltr('HS ${d.lines[i].hs}')} · ${ltr('${d.lines[i].qty} ${d.lines[i].unit}')} · ${d.lines[i].packages} ${tr('pkg')} · ${d.lines[i].grossKg} ${tr('kg')}'),
                 trailing: Text(money.format(d.lines[i].amount)),
                 onTap: () => _line(d.lines[i]),
               ),
             ),
           ),
         ListTile(
-          title: Text('${d.f['currency'] ?? ''} ${money.format(d.total)}', style: Theme.of(context).textTheme.titleMedium),
-          subtitle: Text('${d.packages} pkg · ${d.net} / ${d.gross} kg'),
+          title: Text(ltr('${d.f['currency'] ?? ''} ${money.format(d.total)}'), style: Theme.of(context).textTheme.titleMedium),
+          subtitle: Text('${d.packages} ${tr('pkg')} · ${d.net} / ${d.gross} ${tr('kg')}'),
         ),
       ]),
     );
@@ -338,6 +340,7 @@ class _LandedViewState extends State<LandedView> {
           child: TextFormField(
             initialValue: NumberFormat('0.##').format(_v[k]),
             keyboardType: const TextInputType.numberWithOptions(decimal: true),
+            inputFormatters: numberInput,
             decoration: InputDecoration(labelText: tr(k)),
             onChanged: (s) => setState(() => _v[k] = double.tryParse(s) ?? 0),
           ),
@@ -371,7 +374,7 @@ class PartnersView extends StatelessWidget {
           ),
         ),
       if ((partners.data['disclosure'] as String? ?? '').isNotEmpty)
-        Padding(padding: const EdgeInsets.all(16), child: Text(partners.data['disclosure'] as String, style: Theme.of(context).textTheme.bodySmall)),
+        Padding(padding: const EdgeInsets.all(16), child: Text((ar ? partners.data['disclosure_ar'] ?? partners.data['disclosure'] : partners.data['disclosure']) as String, style: Theme.of(context).textTheme.bodySmall)),
     ]);
   }
 }
@@ -396,6 +399,7 @@ class _ProfilePageState extends State<ProfilePage> {
             padding: const EdgeInsets.only(bottom: 10),
             child: TextFormField(
               initialValue: _d[k] ?? '',
+              textDirection: k == 'phone' || k == 'email' ? TextDirection.ltr : null,
               maxLines: k == 'address' || k == 'bank' ? 3 : 1,
               minLines: 1,
               decoration: InputDecoration(labelText: tr(k)),

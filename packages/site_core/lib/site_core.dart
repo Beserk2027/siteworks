@@ -15,3 +15,4 @@ export 'src/unlock.dart';
 export 'src/pdf_export.dart';
 export 'src/shell.dart';
 export 'src/how_to.dart';
+export 'src/input.dart';

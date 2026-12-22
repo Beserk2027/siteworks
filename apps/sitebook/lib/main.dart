@@ -5,7 +5,7 @@ import 'home.dart';
 const config = AppConfig(
   appId: 'sitebook',
   appName: 'SiteBook',
-  appNameAr: 'سايت بوك لليومية',
+  appNameAr: 'سايت بوك ليوميات الموقع',
   seedColor: 0xFF37474F,
   proProductId: 'sitebook_pro',
   privacyPolicyUrl: 'privacy/sitebook.html',

@@ -22,7 +22,10 @@ void main() {
   test('every quick estimate builds items', () {
     for (final b in builders) {
       final v = {for (final i in b.inputs) i.$1: i.$4};
-      expect(b.build(v), isNotEmpty, reason: b.en);
+      expect(b.build(v, false), isNotEmpty, reason: b.en);
+      for (final i in b.build(v, true)) {
+        expect('${i.desc} ${i.unit}', isNot(matches(RegExp('[A-Za-z]'))));
+      }
     }
   });
   test('library rates are applied by description', () {

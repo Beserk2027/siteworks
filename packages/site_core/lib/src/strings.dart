@@ -48,6 +48,8 @@ class Strings {
       'try_again': 'Try again',
       'play': 'Play video',
       'pause': 'Pause video',
+      'delete_ask': 'Delete this?',
+      'delete_note': 'It cannot be brought back.',
     },
     'ar': {
       'settings': 'الإعدادات',
@@ -91,6 +93,8 @@ class Strings {
       'try_again': 'حاول مرة أخرى',
       'play': 'تشغيل الفيديو',
       'pause': 'إيقاف الفيديو',
+      'delete_ask': 'هل تريد الحذف؟',
+      'delete_note': 'لا يمكن استرجاعه بعد الحذف.',
     },
   };
 
@@ -108,6 +112,13 @@ class Strings {
   static TextDirection get direction =>
       isArabic ? TextDirection.rtl : TextDirection.ltr;
 }
+
+/// Locale for dates shown on screen, for example `DateFormat.yMMMd(dateLang)`.
+String get dateLang => Settings.instance.languageCode;
+
+/// Keeps a value and its Latin unit in reading order inside Arabic text:
+/// without it "12 kg" is shown as "kg 12".
+String ltr(String text) => Strings.isArabic ? '\u2066$text\u2069' : text;
 
 /// Short alias used throughout the apps.
 String tr(String key) => Strings.get(key);

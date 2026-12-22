@@ -16,7 +16,7 @@ const _s = {
   'ar': {
     'market': 'السوق', 'mine': 'أسعاري', 'suppliers': 'الموردون', 'no_market': 'ستظهر أسعار السوق هنا عند نشر ملف الأسعار الشهري.',
     'm1': 'شهر', 'y1': '12 شهراً', 'add_price': 'تسجيل سعر', 'material': 'المادة', 'supplier': 'المورد', 'price': 'السعر', 'unit': 'الوحدة',
-    'no_mine': 'سجّل الأسعار التي يعرضها عليك الموردون لترى تغير كل مادة ومن الأرخص.', 'cheapest': 'الأرخص مؤخراً',
+    'no_mine': 'سجّل الأسعار التي يعرضها عليك الموردون لترى تغيّر سعر كل مادة ومَن الأرخص.', 'cheapest': 'الأرخص مؤخراً',
     'no_suppliers': 'لا يوجد موردون بعد.', 'advertise': 'أضف نشاطك التجاري هنا', 'featured': 'مميز', 'call': 'اتصال', 'source': 'المصدر',
   },
 };
@@ -60,7 +60,7 @@ class _HomePageState extends State<HomePage> {
   }
 }
 
-String _pct(double? v) => v == null ? '—' : '${v >= 0 ? '+' : ''}${v.toStringAsFixed(1)}%';
+String _pct(double? v) => v == null ? '—' : '\u200E${v >= 0 ? '+' : ''}${v.toStringAsFixed(1)}%';
 Color? _pctColor(double? v) => v == null ? null : (v >= 0 ? Colors.red.shade700 : Colors.green.shade700);
 
 class MarketView extends StatelessWidget {
@@ -76,7 +76,7 @@ class MarketView extends StatelessWidget {
           title: Text(ar && s.ar.isNotEmpty ? s.ar : s.en),
           subtitle: SizedBox(height: 32, child: Sparkline(values: [for (final p in s.points.skip(s.points.length > 24 ? s.points.length - 24 : 0)) p.$2])),
           trailing: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.end, children: [
-            Text('${_nf.format(s.latest ?? 0)} ${s.unit}'),
+            Text(ltr('${_nf.format(s.latest ?? 0)} ${s.unit}')),
             Text('${tr('m1')} ${_pct(s.change(1))}', style: TextStyle(fontSize: 12, color: _pctColor(s.change(1)))),
             Text('${tr('y1')} ${_pct(s.change(12))}', style: TextStyle(fontSize: 12, color: _pctColor(s.change(12)))),
           ]),
@@ -145,6 +145,7 @@ class _MineViewState extends State<MineView> {
                 child: TextField(
                   controller: f[k],
                   keyboardType: k == 'price' ? const TextInputType.numberWithOptions(decimal: true) : null,
+                  inputFormatters: k == 'price' ? numberInput : null,
                   decoration: InputDecoration(labelText: tr(k)),
                 ),
               ),
@@ -174,7 +175,7 @@ class _MineViewState extends State<MineView> {
                     subtitle: Builder(builder: (context) {
                       final recent = e.value.where((x) => DateTime.now().difference(x.date).inDays < 90).toList()..sort((a, b) => a.price.compareTo(b.price));
                       final best = recent.isEmpty ? e.value.first : recent.first;
-                      return Text('${tr('cheapest')}: ${_nf.format(best.price)} ${best.unit} · ${best.supplier}');
+                      return Text('${tr('cheapest')}: ${ltr('${_nf.format(best.price)} ${best.unit}')} · ${best.supplier}');
                     }),
                     children: [
                       if (e.value.length > 1)
@@ -185,11 +186,12 @@ class _MineViewState extends State<MineView> {
                       for (final x in e.value)
                         ListTile(
                           dense: true,
-                          title: Text('${_nf.format(x.price)} ${x.unit}'),
-                          subtitle: Text('${x.supplier} · ${DateFormat.yMMMd().format(x.date)}'),
+                          title: Text(ltr('${_nf.format(x.price)} ${x.unit}')),
+                          subtitle: Text('${x.supplier} · ${DateFormat.yMMMd(dateLang).format(x.date)}'),
                           trailing: IconButton(
                             icon: const Icon(Icons.delete_outline),
                             onPressed: () async {
+                              if (!await confirmDelete(context)) return;
                               _all.remove(x);
                               await _log.save(_all.map((e) => e.toJson()).toList());
                               setState(() {});

@@ -136,7 +136,7 @@ class _GuidePageState extends State<GuidePage> {
           ListTile(
             contentPadding: EdgeInsets.zero,
             title: Text(ar ? s.$2 : s.$1),
-            trailing: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 200), child: Text(_pro ? s.$4 : s.$3, textAlign: TextAlign.end)),
+            trailing: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 200), child: Text(specValue(_pro ? s.$4 : s.$3, ar), textAlign: TextAlign.end)),
           ),
         const SizedBox(height: 16),
         Text(tr('shop'), style: t.titleMedium),
@@ -178,6 +178,7 @@ class _RentViewState extends State<RentView> {
           child: TextFormField(
             initialValue: f.format(_v[k]).replaceAll(',', ''),
             keyboardType: const TextInputType.numberWithOptions(decimal: true),
+            inputFormatters: numberInput,
             decoration: InputDecoration(labelText: tr(k)),
             onChanged: (s) => setState(() => _v[k] = double.tryParse(s) ?? 0),
           ),

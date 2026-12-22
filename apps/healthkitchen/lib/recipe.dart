@@ -39,10 +39,10 @@ String fmtNutrient(String k, double v) {
 
 /// Grams shown in the user's units.
 String fmtGrams(double g) {
-  if (g > 0 && g < 1) return Settings.instance.metric ? '<1 ${unitName('g')}' : '<0.1 oz';
+  if (g > 0 && g < 1) return Settings.instance.metric ? '<1 ${unitName('g')}' : ltr('<0.1 oz');
   if (Settings.instance.metric) return '${g.round()} ${unitName('g')}';
   final oz = g / 28.35;
-  return '${oz < 10 ? oz.toStringAsFixed(1) : oz.round()} oz';
+  return ltr('${oz < 10 ? oz.toStringAsFixed(1) : oz.round()} oz');
 }
 
 String lineAmount(Line l, double factor) {
@@ -358,7 +358,7 @@ class _RecipePageState extends State<RecipePage> {
               onTap: () => launchUrl(Uri.parse(s['url'] as String), mode: LaunchMode.externalApplication),
             ),
           if ((links.data['disclosure'] as String? ?? '').isNotEmpty)
-            Text(links.data['disclosure'] as String, style: t.bodySmall),
+            Text((Strings.isArabic ? links.data['disclosure_ar'] ?? links.data['disclosure'] : links.data['disclosure']) as String, style: t.bodySmall),
         ],
         const SizedBox(height: 16),
         Text(tr('disclaimer'), style: t.bodySmall),

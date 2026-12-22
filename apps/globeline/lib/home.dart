@@ -72,9 +72,9 @@ String timeAgo(DateTime? t) {
   if (t == null) return '';
   final d = DateTime.now().toUtc().difference(t);
   if (d.inMinutes < 1) return tr('just_now');
-  if (d.inHours < 1) return '${d.inMinutes}${tr('m_ago')}';
-  if (d.inDays < 1) return '${d.inHours}${tr('h_ago')}';
-  return '${d.inDays}${tr('d_ago')}';
+  if (d.inHours < 1) return '${tr('ago')}${d.inMinutes}${tr('m_ago')}';
+  if (d.inDays < 1) return '${tr('ago')}${d.inHours}${tr('h_ago')}';
+  return '${tr('ago')}${d.inDays}${tr('d_ago')}';
 }
 
 Future<void> openLink(String url) async {

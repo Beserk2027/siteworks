@@ -12,7 +12,7 @@
   ["Tap the PDF button to share the handover report", "اضغط زر PDF لمشاركة تقرير التسليم"]
  ],
  "crewclock": [
-  ["Choose the site and tap Mark all present", "اختر الموقع واضغط «تحضير الجميع»"],
+  ["Choose the site and tap Mark all present", "اختر الموقع واضغط «تسجيل حضور الجميع»"],
   ["Tap a name to change it to absent. Use the dots for half day, leave or overtime", "اضغط الاسم لتغييره إلى غائب، والنقاط لنصف يوم أو إجازة أو إضافي"],
   ["Add workers with their trade and daily wage", "أضف العمال مع المهنة والأجر اليومي"],
   ["Open Reports for the month's days, overtime and pay, then share it", "افتح التقارير لأيام الشهر والإضافي والأجور ثم شاركها"]
@@ -75,12 +75,12 @@
   ["Tap New document and choose the type", "اضغط «مستند جديد» واختر النوع"],
   ["Fill in the buyer, ports and goods", "عبئ المشتري والموانئ والبضائع"],
   ["Use the copy button to turn an invoice into a packing list", "استخدم زر النسخ لتحويل الفاتورة إلى قائمة تعبئة"],
-  ["Tap PDF to share it. HS codes and Landed cost have their own tabs", "اضغط PDF للمشاركة، ولرموز HS والتكلفة الواصلة تبويبات خاصة"]
+  ["Tap PDF to share it. HS codes and Landed cost have their own tabs", "اضغط PDF للمشاركة، ولرموز HS والتكلفة عند الوصول تبويبات خاصة"]
  ],
  "hikaya": [
   ["Browse the dramas or pick a genre", "تصفح المسلسلات أو اختر النوع"],
   ["Open a series to watch its trailer and free episodes", "افتح المسلسل لمشاهدة الإعلان والحلقات المجانية"],
   ["Tap the bookmark to keep it in My list", "اضغط العلامة لحفظه في قائمتي"],
-  ["Are you a creator? Open Creators to publish your own series", "هل أنت مبدع؟ افتح المبدعون لنشر مسلسلك"]
+  ["Are you a creator? Open Creators to publish your own series", "هل أنت مبدع؟ افتح «للمبدعين» لنشر مسلسلك"]
  ]
 }

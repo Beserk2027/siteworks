@@ -1,4 +1,3 @@
-import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pdf/widgets.dart' as pw;
 import 'package:site_core/site_core.dart';
@@ -29,7 +28,7 @@ Map<String, Map<String, String>> _strings = {
     'my_list': 'قائمتي',
     'add_to_list': 'أضف إلى القائمة',
     'added': 'تمت الإضافة إلى قائمتك',
-    'empty_list': 'الحسابات التي تضيفها تظهر هنا وجاهزة للمشاركة كقائمة كميات.',
+    'empty_list': 'تظهر هنا الحسابات التي تضيفها، جاهزة للمشاركة كقائمة كميات.',
     'share_text': 'مشاركة كنص',
     'export_pdf': 'تصدير PDF',
     'clear': 'مسح القائمة',
@@ -236,7 +235,7 @@ class _CalcPageState extends State<CalcPage> {
               TextField(
                 controller: _ctrls[f.key],
                 keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9.]'))],
+                inputFormatters: numberInput,
                 decoration: InputDecoration(labelText: fieldLabel(f, _metric)),
                 onChanged: (t) {
                   final v = double.tryParse(t);
@@ -259,7 +258,7 @@ class _CalcPageState extends State<CalcPage> {
                       child: Row(
                         children: [
                           Expanded(child: Text(outName(o))),
-                          Text(outText(o, _metric),
+                          Text(ltr(outText(o, _metric)),
                               style: const TextStyle(fontWeight: FontWeight.bold)),
                         ],
                       ),

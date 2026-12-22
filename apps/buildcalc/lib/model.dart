@@ -67,7 +67,7 @@ enum Category {
   masonry('Masonry & plaster', 'البناء واللياسة'),
   steel('Steel', 'الحديد'),
   finishes('Finishes', 'التشطيبات'),
-  earthwork('Earthwork', 'أعمال الحفر'),
+  earthwork('Earthwork', 'أعمال التربة'),
   geometry('Roof, stairs & slopes', 'الأسقف والسلالم والميول'),
   mep('Electrical & plumbing', 'الكهرباء والسباكة'),
   cost('Cost', 'التكلفة');

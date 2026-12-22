@@ -109,6 +109,7 @@ class _HomePageState extends State<HomePage> {
                     setState(() {});
                   },
                   onLongPress: () async {
+                    if (!await confirmDelete(context)) return;
                     await Repo.delete(p.id);
                     setState(() {});
                   },
@@ -314,7 +315,7 @@ class _DefectPageState extends State<DefectPage> {
             contentPadding: EdgeInsets.zero,
             leading: const Icon(Icons.event_outlined),
             title: Text(tr('due')),
-            trailing: Text(d.due == null ? '—' : DateFormat.yMMMd().format(d.due!)),
+            trailing: Text(d.due == null ? '—' : DateFormat.yMMMd(dateLang).format(d.due!)),
             onTap: () async {
               final v = await showDatePicker(context: context, firstDate: DateTime(2020), lastDate: DateTime(2100), initialDate: d.due ?? DateTime.now());
               if (v != null) setState(() => d.due = v);
@@ -325,7 +326,9 @@ class _DefectPageState extends State<DefectPage> {
           Wrap(spacing: 8, runSpacing: 8, children: [
             for (var i = 0; i < d.photos.length; i++)
               GestureDetector(
-                onLongPress: () => setState(() => d.photos.removeAt(i)),
+                onLongPress: () async {
+                  if (await confirmDelete(context)) setState(() => d.photos.removeAt(i));
+                },
                 child: Image.memory(base64Decode(d.photos[i]), width: 96, height: 96, fit: BoxFit.cover),
               ),
             if (d.photos.length < 4)
