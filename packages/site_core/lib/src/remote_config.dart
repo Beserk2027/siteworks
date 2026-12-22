@@ -27,6 +27,10 @@ class RemoteConfig {
     return defaults;
   }
 
+  /// Forgets the in-memory copy so the next read uses the stored one.
+  @visibleForTesting
+  void reset() => _data = null;
+
   /// Refreshes in the background; safe to call on every start.
   Future<void> refresh() async {
     if (url == null) return;

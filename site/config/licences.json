@@ -7,8 +7,8 @@
   },
   "punchpro_full": {
     "provider": "payhip",
-    "secret": "",
-    "buy_url": ""
+    "secret": "prod_sk_QqleV_c74ba3387b6ac1b35430f41615bdc4512b0ea9c4",
+    "buy_url": "https://payhip.com/b/QqleV"
   },
   "crewclock_full": {
     "provider": "payhip",

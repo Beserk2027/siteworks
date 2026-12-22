@@ -52,8 +52,10 @@ class License {
           .timeout(const Duration(seconds: 20));
       if (res.statusCode >= 500) throw Exception('server');
       if (res.body.trim().isEmpty) return false;
-      final data = ((jsonDecode(res.body) as Map)['data'] as Map?) ?? {};
-      if (data['enabled'] != true) return false;
+      // A wrong key comes back as 400 {"data":[],"error":true}.
+      final body = jsonDecode(res.body);
+      final data = body is Map ? body['data'] : null;
+      if (data is! Map || data['enabled'] != true) return false;
       return _withinDays(e, data['date']);
     }
     final res = await http.post(
