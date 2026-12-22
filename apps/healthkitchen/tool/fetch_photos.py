@@ -55,7 +55,19 @@ def strip(html):
     return re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', html or '')).strip()
 
 
-def candidates(q):
+def candidates(spec):
+    for part in spec.split('|'):
+        part = part.strip()
+        if part.startswith('pexels:'):
+            for pid in part[7:].split(','):
+                pid = pid.strip()
+                yield dict(file=f'pexels:{pid}', thumb=f'https://images.pexels.com/photos/{pid}/pexels-photo-{pid}.jpeg?auto=compress&cs=tinysrgb&w=960',
+                           page=f'https://www.pexels.com/photo/{pid}/', artist='Pexels', licence='Pexels License')
+        elif part:
+            yield from commons(part)
+
+
+def commons(q):
     params = dict(action='query', format='json', prop='imageinfo', iiprop='url|extmetadata|size|mime',
                   iiurlwidth='960', iiextmetadatafilter='LicenseShortName|Artist|UsageTerms')
     if q.startswith('File:'):
@@ -111,7 +123,7 @@ if '--review' in sys.argv:
         found[rid] = []
         try:
             for n, c in enumerate(candidates(q)):
-                if n >= 4:
+                if n >= 6:
                     break
                 try:
                     im = Image.open(io.BytesIO(get(c['thumb']))).convert('RGB')
