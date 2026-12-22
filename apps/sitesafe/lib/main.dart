@@ -4,6 +4,7 @@ import 'home.dart';
 
 const config = AppConfig(
   appId: 'sitesafe',
+  showUnits: false,
   appName: 'SiteSafe Toolbox',
   appNameAr: 'صندوق السلامة للموقع',
   seedColor: 0xFFF2A900,

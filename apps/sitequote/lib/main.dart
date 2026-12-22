@@ -4,6 +4,7 @@ import 'home.dart';
 
 const config = AppConfig(
   appId: 'sitequote',
+  showUnits: false,
   appName: 'SiteQuote',
   appNameAr: 'سايت كوت للعروض',
   seedColor: 0xFF1E5AA8,

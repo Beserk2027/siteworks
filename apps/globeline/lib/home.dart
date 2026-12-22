@@ -304,7 +304,7 @@ class TopView extends StatelessWidget {
                     shape: const Border(),
                     leading: CircleAvatar(child: Text('${s.outlets}')),
                     title: Text(s.lead.title, maxLines: 3, overflow: TextOverflow.ellipsis),
-                    subtitle: Text('${s.outlets} ${tr('outlets')} · ${timeAgo(s.lead.published)}'),
+                    subtitle: Text('${Strings.isArabic ? arabicCount(s.outlets, one: 'مصدر واحد', two: 'مصدران', few: 'مصادر', many: 'مصدراً') : '${s.outlets} ${tr('outlets')}'} · ${timeAgo(s.lead.published)}'),
                     children: [for (final it in s.items) StoryCard(item: it, dense: true)],
                   ),
                 );

@@ -42,6 +42,10 @@ LINKS = [  # key, English label, Arabic label, primary?
 ]
 
 
+# SiteWorks apps that are not construction tools.
+CATEGORY = {'healthkitchen': 'health', 'hikaya': 'lifestyle', 'globeline': 'lifestyle', 'siteask': 'ai'}
+
+
 def house_listing(a):
     model = a['model'].lower()
     price = 'paid' if model.startswith('paid') or 'subscription' in model else 'free'
@@ -49,7 +53,7 @@ def house_listing(a):
         price = 'freemium'
     return {
         'id': 'siteworks-' + a['id'], 'name': a['name'], 'name_ar': a['ar'], 'developer': 'SiteWorks',
-        'developer_url': '../../', 'category': 'construction', 'price': price, 'price_text': a['model'],
+        'developer_url': '../../', 'category': CATEGORY.get(a['id'], 'construction'), 'price': price, 'price_text': a['model'], 'price_text_ar': a.get('model_ar'),
         'desc': a['en_desc'], 'desc_ar': a['ar_desc'], 'links': {'web': f"../../{a['id']}/"},
         'icon': f"../icons/{a['id']}.png", 'featured': False, 'house': True, 'about': a['id'],
     }
@@ -217,7 +221,7 @@ for a in apps:
 <div class="dev">{dev}</div><span class="pill">{t(E(cat_en), E(cat_ar))}</span> <span class="pill">{price_label(a)}</span></div></div>
 <div class="btns">{''.join(btns)}</div></div>{media}
 <div class="panel"><h2>{t('About this app', 'عن التطبيق')}</h2><p style="white-space:pre-line">{t(E(a['desc']), E(a.get('desc_ar') or a['desc']))}</p>
-{f'<p class="small">{E(a["price_text"])}</p>' if a.get('price_text') else ''}{note}</div>
+{f'<p class="small">{t(E(a["price_text"]), E(a.get("price_text_ar") or a["price_text"]))}</p>' if a.get('price_text') else ''}{note}</div>
 <p><a href="../">{t('← All apps', 'كل التطبيقات →')}</a></p>"""
     hero = '<div class="hero" style="padding:6px"></div>'
     html_ = page(f"{a['name']} · {NAME}", (hero, body), '../', a['desc'][:160])

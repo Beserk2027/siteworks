@@ -4,6 +4,7 @@ import 'home.dart';
 
 const config = AppConfig(
   appId: 'converter',
+  showUnits: false,
   appName: 'Unit & Trade Converter',
   appNameAr: 'محوّل الوحدات والتجارة',
   seedColor: 0xFF1F6FE0,

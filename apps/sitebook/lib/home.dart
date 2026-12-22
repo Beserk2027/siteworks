@@ -55,11 +55,11 @@ class _HomePageState extends State<HomePage> {
           const SizedBox(height: 8),
           TextField(controller: c, decoration: InputDecoration(labelText: tr('client'))),
         ]),
-        actions: [FilledButton(onPressed: () => Navigator.pop(x, true), child: Text(tr('save')))],
+        actions: [SaveButton(field: n, onPressed: () => Navigator.pop(x, true))],
       ),
     );
     if (ok != true) return;
-    await Repo.saveSites([...sites, Site(id: newId(), name: n.text, client: c.text)]);
+    await Repo.saveSites([...sites, Site(id: newId(), name: n.text.trim(), client: c.text.trim())]);
     setState(() {});
   }
 
@@ -167,7 +167,7 @@ class _SitePageState extends State<SitePage> {
             leading: e.photos.isEmpty
                 ? const Icon(Icons.event_note_outlined)
                 : ClipRRect(borderRadius: BorderRadius.circular(4), child: Image.memory(base64Decode(e.photos.first), width: 48, height: 48, fit: BoxFit.cover)),
-            title: Text(DateFormat.yMMMEd(dateLang).format(e.date)),
+            title: Text(localDate(DateFormat.yMMMEd, e.date)),
             subtitle: Text(e.work.isEmpty ? '—' : e.work, maxLines: 2, overflow: TextOverflow.ellipsis),
             trailing: Row(mainAxisSize: MainAxisSize.min, children: [const Icon(Icons.engineering_outlined, size: 18), Text(' ${e.headcount}')]),
             onTap: () => _entry(e),
@@ -220,7 +220,7 @@ class _EntryPageState extends State<EntryPage> {
     return SiteScaffold(
       config: config,
       showSettings: false,
-      title: DateFormat.yMMMEd(dateLang).format(e.date),
+      title: localDate(DateFormat.yMMMEd, e.date),
       actions: [
         IconButton(
           icon: const Icon(Icons.event),

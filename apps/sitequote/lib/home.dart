@@ -110,7 +110,7 @@ class _HomePageState extends State<HomePage> {
                       final d = docs[i];
                       return ListTile(
                         title: Text(d.client.isEmpty ? d.number : '${d.client} · ${d.number}'),
-                        subtitle: Text('${DateFormat.yMMMd(dateLang).format(d.date)}${d.project.isEmpty ? '' : ' · ${d.project}'}'),
+                        subtitle: Text('${localDate(DateFormat.yMMMd, d.date)}${d.project.isEmpty ? '' : ' · ${d.project}'}'),
                         trailing: Text(ltr('$cur ${money(d.total)}')),
                         onTap: () async {
                           await Navigator.of(context).push(MaterialPageRoute(builder: (_) => EditorPage(doc: d)));
@@ -169,7 +169,7 @@ class _EditorPageState extends State<EditorPage> {
     await freeDocs.use();
     await Repo.saveDoc(inv);
     if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(tr('converted'))));
+    showNote(context, tr('converted'));
     Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (_) => EditorPage(doc: inv)));
   }
 
@@ -354,7 +354,7 @@ class _ItemDialogState extends State<ItemDialog> {
 
   void _apply() {
     widget.item
-      ..desc = _desc.text
+      ..desc = _desc.text.trim()
       ..unit = _unit.text
       ..qty = double.tryParse(_qty.text) ?? 0
       ..rate = double.tryParse(_rate.text) ?? 0;
@@ -379,20 +379,21 @@ class _ItemDialogState extends State<ItemDialog> {
       actions: [
         TextButton(
           onPressed: () async {
+            if (_desc.text.trim().isEmpty) return;
             _apply();
             final lib = Repo.library()..removeWhere((l) => l.desc == widget.item.desc);
             lib.add(LibItem(widget.item.desc, widget.item.unit, widget.item.rate));
             await Repo.saveLibrary(lib);
-            if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(tr('saved'))));
+            if (context.mounted) showNote(context, tr('saved'));
           },
           child: Text(tr('save_to_library')),
         ),
-        FilledButton(
+        SaveButton(
+          field: _desc,
           onPressed: () {
             _apply();
             Navigator.pop(context, widget.item);
           },
-          child: Text(tr('save')),
         ),
       ],
     );

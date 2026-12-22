@@ -56,3 +56,28 @@ Future<bool> confirmDelete(BuildContext context) async =>
       ),
     ) ??
     false;
+
+/// A short message at the bottom. It replaces the one before it and leaves
+/// quickly, so it never blocks the buttons under it for long.
+void showNote(BuildContext context, String text) {
+  ScaffoldMessenger.of(context)
+    ..clearSnackBars()
+    ..showSnackBar(SnackBar(content: Text(text), duration: const Duration(seconds: 2)));
+}
+
+/// A Save button that stays off until [field] has some text in it, so nothing
+/// is saved without a name.
+class SaveButton extends StatelessWidget {
+  const SaveButton({super.key, required this.field, required this.onPressed});
+  final TextEditingController field;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) => ValueListenableBuilder(
+        valueListenable: field,
+        builder: (_, value, _) => FilledButton(
+          onPressed: value.text.trim().isEmpty ? null : onPressed,
+          child: Text(tr('save')),
+        ),
+      );
+}

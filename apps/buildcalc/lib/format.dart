@@ -9,14 +9,14 @@ String fmt(double v, int decimals) {
 }
 
 String outText(Out o, bool metric) {
-  final unit = o.kind.label(metric);
+  final unit = o.kind.label(metric, arabic: Strings.isArabic);
   final value = fmt(o.kind.fromSi(o.value, metric), o.decimals);
   return unit.isEmpty ? value : '$value $unit';
 }
 
 String fieldLabel(Field f, bool metric) {
   final name = Strings.isArabic ? f.ar : f.en;
-  final unit = f.kind.label(metric);
+  final unit = f.kind.label(metric, arabic: Strings.isArabic);
   return unit.isEmpty ? name : '$name ($unit)';
 }
 

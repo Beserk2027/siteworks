@@ -282,7 +282,7 @@ class SeriesCard extends StatelessWidget {
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(s.titleIn(ar), maxLines: 1, overflow: TextOverflow.ellipsis, style: t.titleSmall),
               Text(
-                [if (s.creator.isNotEmpty) s.creator, if (s.episodes > 0) '${s.episodes} ${tr('episodes')}'].join(' · '),
+                [if (s.creator.isNotEmpty) ltr(s.creator), if (s.episodes > 0) Strings.isArabic ? arabicCount(s.episodes, one: 'حلقة واحدة', two: 'حلقتان', few: 'حلقات', many: 'حلقة') : '${s.episodes} ${tr('episodes')}'].join(' · '),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: t.bodySmall,

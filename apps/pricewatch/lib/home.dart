@@ -151,7 +151,7 @@ class _MineViewState extends State<MineView> {
               ),
           ]),
         ),
-        actions: [FilledButton(onPressed: () => Navigator.pop(c, true), child: Text(tr('save')))],
+        actions: [SaveButton(field: f['material']!, onPressed: () => Navigator.pop(c, true))],
       ),
     );
     if (ok != true || f['material']!.text.trim().isEmpty) return;
@@ -187,7 +187,7 @@ class _MineViewState extends State<MineView> {
                         ListTile(
                           dense: true,
                           title: Text(ltr('${_nf.format(x.price)} ${x.unit}')),
-                          subtitle: Text('${x.supplier} · ${DateFormat.yMMMd(dateLang).format(x.date)}'),
+                          subtitle: Text('${x.supplier} · ${localDate(DateFormat.yMMMd, x.date)}'),
                           trailing: IconButton(
                             icon: const Icon(Icons.delete_outline),
                             onPressed: () async {

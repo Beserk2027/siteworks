@@ -4,6 +4,7 @@ import 'home.dart';
 
 const config = AppConfig(
   appId: 'punchpro',
+  showUnits: false,
   appName: 'PunchPro',
   appNameAr: 'بانش برو للملاحظات',
   seedColor: 0xFFC0392B,

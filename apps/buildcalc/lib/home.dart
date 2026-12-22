@@ -61,7 +61,10 @@ class _HomePageState extends State<HomePage> {
       body: _tab == 0 ? const CatalogView() : const SavedListView(),
       bottom: NavigationBar(
         selectedIndex: _tab,
-        onDestinationSelected: (i) => setState(() => _tab = i),
+        onDestinationSelected: (i) {
+          ScaffoldMessenger.of(context).clearSnackBars(); // it would cover the list buttons
+          setState(() => _tab = i);
+        },
         destinations: [
           NavigationDestination(icon: const Icon(Icons.calculate_outlined), label: tr('calculators')),
           NavigationDestination(icon: const Icon(Icons.list_alt), label: tr('my_list')),
@@ -258,7 +261,7 @@ class _CalcPageState extends State<CalcPage> {
                       child: Row(
                         children: [
                           Expanded(child: Text(outName(o))),
-                          Text(ltr(outText(o, _metric)),
+                          Text(outText(o, _metric),
                               style: const TextStyle(fontWeight: FontWeight.bold)),
                         ],
                       ),
@@ -274,7 +277,7 @@ class _CalcPageState extends State<CalcPage> {
             onPressed: () async {
               await SavedList.add(SavedItem(nameOf(widget.calc), _lines(), DateTime.now()));
               if (!context.mounted) return;
-              ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(tr('added'))));
+              showNote(context, tr('added'));
             },
           ),
           const SizedBox(height: 12),
@@ -353,7 +356,8 @@ class _SavedListViewState extends State<SavedListView> {
             TextButton.icon(
               icon: const Icon(Icons.delete_outline),
               label: Text(tr('clear')),
-              onPressed: () {
+              onPressed: () async {
+                if (!await confirmDelete(context)) return;
                 setState(() => _items = []);
                 SavedList.save(_items);
               },

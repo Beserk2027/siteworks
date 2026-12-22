@@ -239,7 +239,7 @@ class _Bubble extends StatelessWidget {
                   icon: const Icon(Icons.copy, size: 18),
                   onPressed: () {
                     Clipboard.setData(ClipboardData(text: _plain(message.text)));
-                    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(tr('copied'))));
+                    showNote(context, tr('copied'));
                   },
                 ),
                 IconButton(

@@ -78,14 +78,14 @@ class _HomePageState extends State<HomePage> {
         ]),
         actions: [
           TextButton(onPressed: () => Navigator.pop(c, false), child: Text(tr('cancel'))),
-          FilledButton(onPressed: () => Navigator.pop(c, true), child: Text(tr('save'))),
+          SaveButton(field: name, onPressed: () => Navigator.pop(c, true)),
         ],
       ),
     );
     if (ok != true) return;
     p
-      ..name = name.text
-      ..client = client.text;
+      ..name = name.text.trim()
+      ..client = client.text.trim();
     await Repo.save(p);
     setState(() {});
   }
@@ -315,7 +315,7 @@ class _DefectPageState extends State<DefectPage> {
             contentPadding: EdgeInsets.zero,
             leading: const Icon(Icons.event_outlined),
             title: Text(tr('due')),
-            trailing: Text(d.due == null ? '—' : DateFormat.yMMMd(dateLang).format(d.due!)),
+            trailing: Text(d.due == null ? '—' : localDate(DateFormat.yMMMd, d.due!)),
             onTap: () async {
               final v = await showDatePicker(context: context, firstDate: DateTime(2020), lastDate: DateTime(2100), initialDate: d.due ?? DateTime.now());
               if (v != null) setState(() => d.due = v);

@@ -21,7 +21,7 @@ const _s = {
     'hs_code': 'HS code', 'use': 'Use',
   },
   'ar': {
-    'docs': 'المستندات', 'pkg': 'طرد', 'kg': 'كجم', 'hs': 'رموز HS', 'landed': 'التكلفة عند الوصول', 'partners': 'الشركاء', 'new_doc': 'مستند جديد', 'profile': 'شركتي',
+    'docs': 'المستندات', 'pkg': 'طرد', 'kg': 'كغ', 'hs': 'رموز HS', 'landed': 'التكلفة عند الوصول', 'partners': 'الشركاء', 'new_doc': 'مستند جديد', 'profile': 'شركتي',
     'no_docs': 'أنشئ فاتورة مبدئية ثم حوّلها إلى فاتورة تجارية وقائمة تعبئة بضغطة واحدة.', 'lines': 'البضائع',
     'add_line': 'إضافة بند', 'desc': 'الوصف', 'qty': 'الكمية', 'unit': 'الوحدة', 'price': 'سعر الوحدة', 'net': 'الوزن الصافي (كغ)',
     'gross': 'الوزن القائم (كغ)', 'packages': 'عدد الطرود', 'make_as': 'إنشاء', 'hs_hint': 'صف المنتج: حديد تسليح، بلاط، كابلات…',
@@ -119,7 +119,7 @@ class _DocsViewState extends State<DocsView> {
                 ListTile(
                   leading: CircleAvatar(child: Text(d.type.prefix, style: const TextStyle(fontSize: 11))),
                   title: Text('${d.number} · ${d.f['buyer']?.split('\n').first ?? ''}'),
-                  subtitle: Text('${ar ? d.type.ar : d.type.en} · ${DateFormat.yMMMd(dateLang).format(d.date)}'),
+                  subtitle: Text('${ar ? d.type.ar : d.type.en} · ${localDate(DateFormat.yMMMd, d.date)}'),
                   trailing: d.type == DocType.packing ? null : Text(ltr('${d.f['currency']} ${NumberFormat('#,##0').format(d.total)}')),
                   onTap: () => _open(d),
                 ),
@@ -182,7 +182,7 @@ class _DocPageState extends State<DocPage> {
               ),
           ]),
         ),
-        actions: [FilledButton(onPressed: () => Navigator.pop(x, true), child: Text(tr('save')))],
+        actions: [SaveButton(field: c['desc']!, onPressed: () => Navigator.pop(x, true))],
       ),
     );
     if (ok != true) return;

@@ -132,7 +132,7 @@ class _AttendanceViewState extends State<AttendanceView> {
               final d = await showDatePicker(context: context, firstDate: DateTime(2020), lastDate: DateTime(2100), initialDate: _day);
               if (d != null) setState(() => _day = d);
             },
-            child: Text(DateFormat.yMMMEd(dateLang).format(_day)),
+            child: Text(localDate(DateFormat.yMMMEd, _day)),
           ),
         ),
         IconButton(icon: const Icon(Icons.chevron_right), onPressed: () => setState(() => _day = _day.add(const Duration(days: 1)))),
@@ -261,13 +261,13 @@ class _WorkersViewState extends State<WorkersView> {
                 SwitchListTile(value: !active, title: Text(tr('inactive')), onChanged: (v) => set(() => active = !v)),
             ]),
           ),
-          actions: [FilledButton(onPressed: () => Navigator.pop(c, true), child: Text(tr('save')))],
+          actions: [SaveButton(field: f['name']!, onPressed: () => Navigator.pop(c, true))],
         ),
       ),
     );
     if (ok != true) return;
     x
-      ..name = f['name']!.text
+      ..name = f['name']!.text.trim()
       ..badge = f['badge']!.text
       ..trade = f['trade']!.text
       ..dailyWage = double.tryParse(f['wage']!.text) ?? 0
@@ -328,11 +328,11 @@ class _ReportsViewState extends State<ReportsView> {
     final total = sum.values.fold<double>(0, (a, b) => a + b.pay);
     final rows = _rows(sum, ws);
     final header = [for (final k in ['name', 'id', 'days', 'absent', 'leave', 'ot_h', 'pay']) k == 'pay' ? '${tr(k)} (${r.currency})' : tr(k)];
-    final title = '${DateFormat.yMMMM(dateLang).format(_month)}${_site == null ? '' : ' · $_site'}';
+    final title = '${localDate(DateFormat.yMMMM, _month)}${_site == null ? '' : ' · $_site'}';
     return ListView(padding: const EdgeInsets.all(12), children: [
       Row(children: [
         IconButton(icon: const Icon(Icons.chevron_left), onPressed: () => setState(() => _month = DateTime(_month.year, _month.month - 1))),
-        Expanded(child: Text(DateFormat.yMMMM(dateLang).format(_month), textAlign: TextAlign.center, style: Theme.of(context).textTheme.titleMedium)),
+        Expanded(child: Text(localDate(DateFormat.yMMMM, _month), textAlign: TextAlign.center, style: Theme.of(context).textTheme.titleMedium)),
         IconButton(icon: const Icon(Icons.chevron_right), onPressed: () => setState(() => _month = DateTime(_month.year, _month.month + 1))),
       ]),
       DropdownButtonFormField<String?>(
@@ -402,7 +402,7 @@ class _RulesPageState extends State<RulesPage> {
 
   @override
   Widget build(BuildContext context) {
-    final days = List.generate(7, (i) => DateFormat.EEEE(dateLang).format(DateTime(2024, 1, 1 + i)));
+    final days = List.generate(7, (i) => localDate(DateFormat.EEEE, DateTime(2024, 1, 1 + i)));
     return SiteScaffold(
       config: config,
       showSettings: false,

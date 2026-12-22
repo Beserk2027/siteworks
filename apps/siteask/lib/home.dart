@@ -117,33 +117,39 @@ class _HomePageState extends State<HomePage> {
       const SizedBox(height: 8),
       LayoutBuilder(builder: (context, box) {
         final cols = box.maxWidth > 700 ? 3 : 2;
-        final w = (box.maxWidth - (cols - 1) * 8) / cols;
-        return Wrap(spacing: 8, runSpacing: 8, children: [
-          for (final e in list)
-            SizedBox(
-              width: w,
-              height: e.sponsor != null ? 138 : 122,
-              child: Card(
-                margin: EdgeInsets.zero,
-                clipBehavior: Clip.antiAlias,
-                child: InkWell(
-                  onTap: () => _open(e),
-                  child: Padding(
-                    padding: const EdgeInsets.all(12),
-                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                      Icon(iconFor(e.icon), color: scheme.primary),
-                      const SizedBox(height: 8),
-                      Text(e.name(ar), style: const TextStyle(fontWeight: FontWeight.bold)),
-                      const SizedBox(height: 2),
-                      Text(e.desc(ar), style: TextStyle(fontSize: 12, color: scheme.onSurfaceVariant), maxLines: 2, overflow: TextOverflow.ellipsis),
-                      if (e.sponsor != null)
-                        Padding(
-                          padding: const EdgeInsets.only(top: 4),
-                          child: Text('${tr('sponsored_by')} ${e.sponsor}', style: TextStyle(fontSize: 11, color: scheme.tertiary)),
-                        ),
-                    ]),
-                  ),
-                ),
+        Widget card(Expert e) => Card(
+            margin: EdgeInsets.zero,
+            clipBehavior: Clip.antiAlias,
+            child: InkWell(
+              onTap: () => _open(e),
+              child: Padding(
+                padding: const EdgeInsets.all(12),
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Icon(iconFor(e.icon), color: scheme.primary),
+                  const SizedBox(height: 8),
+                  Text(e.name(ar), style: const TextStyle(fontWeight: FontWeight.bold)),
+                  const SizedBox(height: 2),
+                  Text(e.desc(ar), style: TextStyle(fontSize: 12, color: scheme.onSurfaceVariant), maxLines: 2, overflow: TextOverflow.ellipsis),
+                  if (e.sponsor != null)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 4),
+                      child: Text('${tr('sponsored_by')} ${e.sponsor}', style: TextStyle(fontSize: 11, color: scheme.tertiary)),
+                    ),
+                ]),
+              ),
+            ),
+          );
+        return Column(children: [
+          for (var i = 0; i < list.length; i += cols)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: IntrinsicHeight(
+                child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                  for (var c = 0; c < cols; c++) ...[
+                    if (c > 0) const SizedBox(width: 8),
+                    Expanded(child: i + c < list.length ? card(list[i + c]) : const SizedBox()),
+                  ],
+                ]),
               ),
             ),
         ]);
@@ -220,7 +226,9 @@ class _QuotaBarState extends State<QuotaBar> {
           crossAxisAlignment: WrapCrossAlignment.center,
           spacing: 8,
           children: [
-            Text('${Quota.left} ${tr('left_today')}', style: TextStyle(color: scheme.onPrimaryContainer, fontWeight: FontWeight.bold)),
+            Text(Strings.isArabic
+                    ? '${arabicCount(Quota.left, one: 'رسالة واحدة', two: 'رسالتان', few: 'رسائل', many: 'رسالة')} متبقية اليوم'
+                    : '${Quota.left} ${tr('left_today')}', style: TextStyle(color: scheme.onPrimaryContainer, fontWeight: FontWeight.bold)),
             if (!pro) MoreMessagesButtons(onChanged: () => mounted ? setState(() {}) : null),
           ],
         ),
@@ -243,7 +251,7 @@ class MoreMessagesButtons extends StatelessWidget {
           onPressed: () async {
             final ok = await Rewarded.show();
             if (ok && context.mounted) {
-              ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(tr('reward_ok'))));
+              showNote(context, tr('reward_ok'));
             }
             onChanged?.call();
           },
@@ -317,7 +325,7 @@ class _OwnKeyPageState extends State<OwnKeyPage> {
           onPressed: () async {
             await OwnKey.save(_provider, _key.text);
             if (!context.mounted) return;
-            ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(tr('saved'))));
+            showNote(context, tr('saved'));
             Navigator.pop(context);
           },
           child: Text(tr('save')),

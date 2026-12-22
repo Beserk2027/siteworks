@@ -177,7 +177,7 @@ class ChecklistsView extends StatelessWidget {
           ListTile(
             dense: true,
             title: Text(r['t'] as String),
-            subtitle: Text(DateFormat.yMMMd(dateLang).add_Hm().format(DateTime.parse(r['d'] as String))),
+            subtitle: Text(localDate(DateFormat.yMMMd, DateTime.parse(r['d'] as String), time: true)),
             onTap: () => _pdf(r['t'] as String, (r['l'] as List).cast<String>()),
           ),
       ],
@@ -262,7 +262,7 @@ class _ReportsViewState extends State<ReportsView> {
               for (final r in recs)
                 ListTile(
                   title: Text(r['t'] as String),
-                  subtitle: Text(DateFormat.yMMMd(dateLang).add_Hm().format(DateTime.parse(r['d'] as String))),
+                  subtitle: Text(localDate(DateFormat.yMMMd, DateTime.parse(r['d'] as String), time: true)),
                   onTap: () => _pdf(r['t'] as String, (r['l'] as List).cast<String>()),
                 ),
             ]),

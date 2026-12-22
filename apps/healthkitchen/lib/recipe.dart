@@ -37,6 +37,10 @@ String fmtNutrient(String k, double v) {
   return '$n ${u == 'g' ? (Strings.isArabic ? 'غ' : 'g') : (Strings.isArabic ? 'ملغ' : 'mg')}';
 }
 
+String fmtMins(int n) => Strings.isArabic
+    ? arabicCount(n, one: 'دقيقة واحدة', two: 'دقيقتان', few: 'دقائق', many: 'دقيقة')
+    : '$n ${tr('mins')}';
+
 /// Grams shown in the user's units.
 String fmtGrams(double g) {
   if (g > 0 && g < 1) return Settings.instance.metric ? '<1 ${unitName('g')}' : ltr('<0.1 oz');
@@ -176,7 +180,7 @@ class RecipeCard extends StatelessWidget {
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text(recipe.name, style: Theme.of(context).textTheme.titleMedium),
                 const SizedBox(height: 2),
-                Text('${recipe.mins} ${tr('mins')} · ${fmtNutrient('kcal', n['kcal']!)} · '
+                Text('${fmtMins(recipe.mins)} · ${fmtNutrient('kcal', n['kcal']!)} · '
                     '${tr('carb')} ${fmtNutrient('carb', n['carb']!)}',
                     style: Theme.of(context).textTheme.bodySmall),
                 if (recipe.sponsor != null)
@@ -207,7 +211,7 @@ class _RecipePageState extends State<RecipePage> {
 
   void _share() {
     final f = servings / r.serves;
-    final b = StringBuffer('${r.name}\n${tr('servings')}: $servings · ${r.mins} ${tr('mins')}\n\n${tr('ingredients')}:\n');
+    final b = StringBuffer('${r.name}\n${tr('servings')}: $servings · ${fmtMins(r.mins)}\n\n${tr('ingredients')}:\n');
     for (final l in r.lines) {
       b.writeln('• ${lineAmount(l, f)} ${Content.instance.ingredients[l.id]!.name}');
     }
@@ -265,7 +269,7 @@ class _RecipePageState extends State<RecipePage> {
         Row(children: [
           const Icon(Icons.timer_outlined, size: 18),
           const SizedBox(width: 4),
-          Text('${r.mins} ${tr('mins')}'),
+          Text(fmtMins(r.mins)),
           const Spacer(),
           Text('${tr('servings')}: '),
           IconButton(
@@ -461,6 +465,6 @@ Future<void> addToPlan(BuildContext context, Recipe r) async {
   p[slot] = r.id;
   await Profile.setPlan(p);
   if (context.mounted) {
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(tr('added'))));
+    showNote(context, tr('added'));
   }
 }

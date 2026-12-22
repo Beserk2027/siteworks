@@ -160,7 +160,7 @@ Future<void> showAddSource(BuildContext context) async {
                     if (!ctx.mounted) return;
                     if (err == null) {
                       Navigator.pop(ctx);
-                      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(tr('added'))));
+                      showNote(context, tr('added'));
                     } else {
                       set(() {
                         busy = false;

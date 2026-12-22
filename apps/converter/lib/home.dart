@@ -166,7 +166,7 @@ class _UnitsViewState extends State<UnitsView> {
               tooltip: tr('copy'),
               onPressed: () {
                 Clipboard.setData(ClipboardData(text: n(q.convert(_v, from, to), 6)));
-                ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(tr('copied'))));
+                showNote(context, tr('copied'));
               },
             ),
           ),
@@ -209,8 +209,8 @@ class SteelView extends StatelessWidget {
         DataTable(
           columns: [
             DataColumn(label: Text(tr('gauge'))),
-            const DataColumn(label: Text('mm'), numeric: true),
-            const DataColumn(label: Text('in'), numeric: true),
+            DataColumn(label: Text(Strings.isArabic ? 'مم' : 'mm'), numeric: true),
+            DataColumn(label: Text(Strings.isArabic ? 'إنش' : 'in'), numeric: true),
           ],
           rows: [
             for (final e in sheetGauges.entries)
@@ -274,7 +274,7 @@ class _CargoViewState extends State<CargoView> {
             final weightLimited = _v['kg']! > 0 && fit == (c.payloadKg / _v['kg']!).floor();
             return Card(
               child: ListTile(
-                title: Text(ltr(c.name)),
+                title: Text(Strings.isArabic ? c.ar : c.name),
                 subtitle: Text('${ltr('${n(c.cbm, 1)} m³')} · ${ltr('${n(c.payloadKg, 0)} kg')} · ${tr('limited_by')}: ${tr(weightLimited ? 'by_weight' : 'by_volume')}'),
                 trailing: Text('$fit', style: Theme.of(context).textTheme.titleLarge),
               ),
@@ -357,7 +357,7 @@ class _CurrencyViewState extends State<CurrencyView> {
           ),
         ),
         if (r.updated != null)
-          Text('${tr('rates_updated')}: ${DateFormat.yMMMd(dateLang).add_Hm().format(r.updated!.toLocal())}',
+          Text('${tr('rates_updated')}: ${localDate(DateFormat.yMMMd, r.updated!.toLocal(), time: true)}',
               style: Theme.of(context).textTheme.bodySmall),
         TextButton(
           onPressed: () => launchUrl(Uri.parse(Rates.attributionUrl), mode: LaunchMode.externalApplication),

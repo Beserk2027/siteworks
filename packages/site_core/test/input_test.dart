@@ -17,4 +17,9 @@ void main() {
     expect(type(const NumberInputFormatter(), '-12a.5'), '12.5');
     expect(type(const NumberInputFormatter(signed: true), '-١٢'), '-12');
   });
+  test('Arabic counted nouns', () {
+    String c(int n) => arabicCount(n, one: 'مصدر واحد', two: 'مصدران', few: 'مصادر', many: 'مصدراً');
+    expect([1, 2, 3, 10, 11, 100, 103].map(c),
+        ['مصدر واحد', 'مصدران', '3 مصادر', '10 مصادر', '11 مصدراً', '100 مصدراً', '103 مصادر']);
+  });
 }

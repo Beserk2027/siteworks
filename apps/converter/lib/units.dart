@@ -103,8 +103,8 @@ const sheetGauges = {
 };
 
 class ContainerType {
-  const ContainerType(this.name, this.cbm, this.payloadKg, this.l, this.w, this.h);
-  final String name;
+  const ContainerType(this.name, this.ar, this.cbm, this.payloadKg, this.l, this.w, this.h);
+  final String name, ar;
   final double cbm;
   final double payloadKg;
   final double l, w, h; // internal metres
@@ -112,9 +112,9 @@ class ContainerType {
 
 /// Typical internal sizes and payloads. Exact figures vary by owner.
 const containers = [
-  ContainerType("20' standard", 33.2, 28200, 5.90, 2.35, 2.39),
-  ContainerType("40' standard", 67.7, 26700, 12.03, 2.35, 2.39),
-  ContainerType("40' high cube", 76.4, 26500, 12.03, 2.35, 2.69),
+  ContainerType("20' standard", 'حاوية 20 قدماً عادية', 33.2, 28200, 5.90, 2.35, 2.39),
+  ContainerType("40' standard", 'حاوية 40 قدماً عادية', 67.7, 26700, 12.03, 2.35, 2.39),
+  ContainerType("40' high cube", 'حاوية 40 قدماً عالية (هاي كيوب)', 76.4, 26500, 12.03, 2.35, 2.69),
 ];
 
 class Incoterm {

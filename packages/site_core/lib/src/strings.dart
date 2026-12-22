@@ -1,5 +1,7 @@
 import 'package:flutter/widgets.dart';
+import 'package:intl/intl.dart' show DateFormat;
 
+import 'input.dart';
 import 'settings.dart';
 
 /// Minimal two-language string table. Each app registers its own strings with
@@ -113,8 +115,17 @@ class Strings {
       isArabic ? TextDirection.rtl : TextDirection.ltr;
 }
 
-/// Locale for dates shown on screen, for example `DateFormat.yMMMd(dateLang)`.
-String get dateLang => Settings.instance.languageCode;
+/// A date in the chosen language, for example `localDate(DateFormat.yMMMd, d)`.
+/// Digits stay 0-9 so they match the other numbers in the apps.
+String localDate(DateFormat Function([String?]) style, DateTime date, {bool time = false}) {
+  final f = style(Settings.instance.languageCode);
+  if (time) f.add_Hm();
+  return latinDigits(f.format(date));
+}
+
+/// A counted noun in Arabic: مصدر واحد, مصدران, 3 مصادر, 11 مصدراً.
+String arabicCount(int n, {required String one, required String two, required String few, required String many}) =>
+    switch (n) { 1 => one, 2 => two, _ => n % 100 >= 3 && n % 100 <= 10 ? '$n $few' : '$n $many' };
 
 /// Keeps a value and its Latin unit in reading order inside Arabic text:
 /// without it "12 kg" is shown as "kg 12".
