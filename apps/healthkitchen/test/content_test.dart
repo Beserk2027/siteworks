@@ -5,6 +5,7 @@ import 'dart:math';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:healthkitchen/content.dart';
 import 'package:healthkitchen/home.dart';
+import 'package:healthkitchen/recipe.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:site_core/site_core.dart';
 
@@ -13,6 +14,14 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     await Settings.load();
     Content.instance = Content(jsonDecode(File('assets/content.json').readAsStringSync()) as Map<String, dynamic>);
+  });
+
+  test('Arabic amounts use the right counted form', () {
+    Line cups(num q) => Line({'i': 'oats', 'g': 100, 'q': q, 'u': 'cup'});
+    Settings.instance.languageCode = 'ar';
+    expect([for (final n in [1, 2, 3, 0.5]) lineAmount(cups(n), 1)], ['1 كوب', 'كوبان', '3 أكواب', '½ كوب']);
+    Settings.instance.languageCode = 'en';
+    expect(lineAmount(cups(2), 1), '2 cups');
   });
 
   test('every recipe has steps in both languages and known ingredients', () {

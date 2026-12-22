@@ -57,6 +57,10 @@ String lineAmount(Line l, double factor) {
     return Settings.instance.metric ? '${ml.round()} ${unitName('ml')}' : '${(ml / 29.57).toStringAsFixed(1)} fl oz';
   }
   final q = l.qty! * factor;
+  if (Strings.isArabic && unitCounts.containsKey(u) && (q - q.round()).abs() < 0.05 && q.round() > 1) {
+    final (one, two, few) = unitCounts[u]!;
+    return arabicCount(q.round(), one: one, two: two, few: few, many: one);
+  }
   var name = unitName(u);
   if (!Strings.isArabic && q > 1.05 && const {'cup', 'clove', 'can', 'handful'}.contains(u)) name += 's';
   if (!Strings.isArabic && q > 1.05 && u == 'pinch') name = 'pinches';

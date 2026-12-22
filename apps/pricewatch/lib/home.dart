@@ -8,13 +8,13 @@ import 'main.dart';
 
 const _s = {
   'en': {
-    'market': 'Market', 'mine': 'My prices', 'suppliers': 'Suppliers', 'no_market': 'Market prices will appear here once the monthly price file is online.',
+    'market': 'Market', 'mine': 'My prices', 'suppliers': 'Suppliers', 'no_market': 'Connect to the internet to see the latest market prices.',
     'm1': '1 month', 'y1': '12 months', 'add_price': 'Log a price', 'material': 'Material', 'supplier': 'Supplier', 'price': 'Price', 'unit': 'Unit',
     'no_mine': 'Log the prices suppliers quote you. You will see how each material moves and who is cheapest.', 'cheapest': 'Cheapest recent',
     'no_suppliers': 'No suppliers listed yet.', 'advertise': 'List your business here', 'featured': 'Featured', 'call': 'Call', 'source': 'Source',
   },
   'ar': {
-    'market': 'السوق', 'mine': 'أسعاري', 'suppliers': 'الموردون', 'no_market': 'ستظهر أسعار السوق هنا عند نشر ملف الأسعار الشهري.',
+    'market': 'السوق', 'mine': 'أسعاري', 'suppliers': 'الموردون', 'no_market': 'اتصل بالإنترنت لعرض أحدث أسعار السوق.',
     'm1': 'شهر', 'y1': '12 شهراً', 'add_price': 'تسجيل سعر', 'material': 'المادة', 'supplier': 'المورد', 'price': 'السعر', 'unit': 'الوحدة',
     'no_mine': 'سجّل الأسعار التي يعرضها عليك الموردون لترى تغيّر سعر كل مادة ومَن الأرخص.', 'cheapest': 'الأرخص مؤخراً',
     'no_suppliers': 'لا يوجد موردون بعد.', 'advertise': 'أضف نشاطك التجاري هنا', 'featured': 'مميز', 'call': 'اتصال', 'source': 'المصدر',
@@ -43,7 +43,7 @@ class _HomePageState extends State<HomePage> {
 
   @override
   Widget build(BuildContext context) {
-    final pages = [const MarketView(), const MineView(), const SuppliersView()];
+    final pages = [MarketView(feed: marketFeed.data), const MineView(), SuppliersView(feed: directory.data)];
     return SiteScaffold(
       config: config,
       body: pages[_tab],
@@ -64,10 +64,12 @@ String _pct(double? v) => v == null ? '—' : '\u200E${v >= 0 ? '+' : ''}${v.toS
 Color? _pctColor(double? v) => v == null ? null : (v >= 0 ? Colors.red.shade700 : Colors.green.shade700);
 
 class MarketView extends StatelessWidget {
-  const MarketView({super.key});
+  const MarketView({super.key, required this.feed});
+  final Map<String, dynamic> feed;
+
   @override
   Widget build(BuildContext context) {
-    final list = Series.parse(marketFeed.data);
+    final list = Series.parse(feed);
     if (list.isEmpty) return Center(child: Padding(padding: const EdgeInsets.all(24), child: Text(tr('no_market'), textAlign: TextAlign.center)));
     final ar = Strings.isArabic;
     return ListView(children: [
@@ -83,7 +85,7 @@ class MarketView extends StatelessWidget {
         ),
       Padding(
         padding: const EdgeInsets.all(16),
-        child: Text('${tr('source')}: ${marketFeed.data['source']}', style: Theme.of(context).textTheme.bodySmall),
+        child: Text('${tr('source')}: ${feed['source']}', style: Theme.of(context).textTheme.bodySmall),
       ),
     ]);
   }
@@ -213,12 +215,14 @@ class _MineViewState extends State<MineView> {
 }
 
 class SuppliersView extends StatelessWidget {
-  const SuppliersView({super.key});
+  const SuppliersView({super.key, required this.feed});
+  final Map<String, dynamic> feed;
+
   @override
   Widget build(BuildContext context) {
-    final list = ((directory.data['suppliers'] as List?) ?? []).cast<Map<String, dynamic>>().toList()
+    final list = ((feed['suppliers'] as List?) ?? []).cast<Map<String, dynamic>>().toList()
       ..sort((a, b) => ((b['featured'] == true) ? 1 : 0) - ((a['featured'] == true) ? 1 : 0));
-    final adUrl = directory.data['advertise_url'] as String? ?? '';
+    final adUrl = feed['advertise_url'] as String? ?? '';
     return ListView(children: [
       if (list.isEmpty) Padding(padding: const EdgeInsets.all(24), child: Text(tr('no_suppliers'), textAlign: TextAlign.center)),
       for (final s in list)

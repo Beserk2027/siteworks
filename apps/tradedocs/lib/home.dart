@@ -70,7 +70,7 @@ class _HomePageState extends State<HomePage> {
 
   @override
   Widget build(BuildContext context) {
-    final pages = [const DocsView(), const HsView(), const LandedView(), const PartnersView()];
+    final pages = [const DocsView(), const HsView(), const LandedView(), PartnersView(feed: partners.data)];
     return SiteScaffold(
       config: config,
       actions: [
@@ -356,10 +356,12 @@ class _LandedViewState extends State<LandedView> {
 }
 
 class PartnersView extends StatelessWidget {
-  const PartnersView({super.key});
+  const PartnersView({super.key, required this.feed});
+  final Map<String, dynamic> feed;
+
   @override
   Widget build(BuildContext context) {
-    final list = ((partners.data['partners'] as List?) ?? []).cast<Map<String, dynamic>>();
+    final list = ((feed['partners'] as List?) ?? []).cast<Map<String, dynamic>>();
     final ar = Strings.isArabic;
     if (list.isEmpty) return Center(child: Text(tr('no_partners')));
     return ListView(children: [

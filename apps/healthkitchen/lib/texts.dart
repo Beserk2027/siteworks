@@ -108,4 +108,15 @@ const _units = {
          'can': 'علبة', 'handful': 'حفنة', 'g': 'غ', 'ml': 'مل'},
 };
 
+/// One, two and three to ten of each kitchen measure in Arabic.
+const unitCounts = {
+  'tsp': ('ملعقة صغيرة', 'ملعقتان صغيرتان', 'ملاعق صغيرة'),
+  'tbsp': ('ملعقة كبيرة', 'ملعقتان كبيرتان', 'ملاعق كبيرة'),
+  'cup': ('كوباً', 'كوبان', 'أكواب'),
+  'clove': ('فصاً', 'فصّان', 'فصوص'),
+  'pinch': ('رشة', 'رشتان', 'رشات'),
+  'can': ('علبة', 'علبتان', 'علب'),
+  'handful': ('حفنة', 'حفنتان', 'حفنات'),
+};
+
 String unitName(String u) => _units[Strings.isArabic ? 'ar' : 'en']![u] ?? u;
