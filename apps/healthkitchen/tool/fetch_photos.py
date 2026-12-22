@@ -62,7 +62,12 @@ def candidates(q):
         params['titles'] = q
     else:
         params.update(generator='search', gsrnamespace='6', gsrlimit='20', gsrsearch=f'{q} filetype:bitmap')
-    data = json.loads(get(API + urllib.parse.urlencode(params)))
+    for attempt in range(5):
+        data = json.loads(get(API + urllib.parse.urlencode(params)))
+        if 'error' not in data:
+            break
+        print('  api error:', data['error'].get('code'), data['error'].get('info', '')[:100])
+        time.sleep(30 * (attempt + 1))
     pages = sorted((data.get('query') or {}).get('pages', {}).values(), key=lambda p: p.get('index', 0))
     reasons = []
     for p in pages:
@@ -108,7 +113,11 @@ if '--review' in sys.argv:
             for n, c in enumerate(candidates(q)):
                 if n >= 4:
                     break
-                im = Image.open(io.BytesIO(get(c['thumb']))).convert('RGB')
+                try:
+                    im = Image.open(io.BytesIO(get(c['thumb']))).convert('RGB')
+                except Exception as e:  # noqa: BLE001
+                    print('  bad image', c['file'], e)
+                    continue
                 im.thumbnail((360, 270))
                 im.save(os.path.join(rev, f'{rid}-{n}.jpg'), quality=70)
                 found[rid].append(c)
