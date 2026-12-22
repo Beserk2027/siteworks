@@ -36,12 +36,12 @@ OK_LICENCE = re.compile(r'^(public domain|pd|cc0|cc[- ]by(-sa)?( \d\.\d)?)', re.
 def get(url):
     for attempt in range(6):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=30) as r:
                 data = r.read()
             time.sleep(1.5)  # stay well under Wikimedia's rate limits
             return data
         except urllib.error.HTTPError as e:
-            if attempt == 5:
+            if attempt == 5 or (e.code != 429 and e.code < 500):
                 raise
             wait = int(e.headers.get('Retry-After') or 0) if e.code == 429 else 0
             time.sleep(max(wait, 10 * (attempt + 1)))

@@ -23,7 +23,7 @@ jobs:
         working-directory: apps/healthkitchen
         run: |
           args="$(cat tool/photo_request.txt 2>/dev/null || true)"
-          python tool/fetch_photos.py $args
+          python -u tool/fetch_photos.py $args
       - name: Commit if changed
         run: |
           git config user.name "photo-bot"
