@@ -13,7 +13,7 @@ const _s = {
     'look_for': 'Look for', 'shop': 'Find it in a store', 'disclosure': 'We may earn a commission from qualifying purchases at no extra cost to you.',
     'price': 'Purchase price', 'resale': 'Resale value after use (%)', 'years': 'Years you will keep it', 'maint': 'Maintenance per year',
     'days': 'Days used per year', 'rent_day': 'Rental per day', 'own_year': 'Owning costs per year', 'rent_year': 'Renting costs per year',
-    'break_even': 'Buying pays off above', 'days_unit': 'days a year', 'verdict_buy': 'Buying is cheaper for you.', 'verdict_rent': 'Renting is cheaper for you.',
+    'break_even': 'Buying pays off above', 'verdict_buy': 'Buying is cheaper for you.', 'verdict_rent': 'Renting is cheaper for you.',
   },
   'ar': {
     'guides': 'دليل العدد', 'rent': 'استئجار أم شراء', 'for_what': 'مناسب لـ', 'how_often': 'كم مرة ستستخدمه؟',
@@ -21,7 +21,7 @@ const _s = {
     'look_for': 'ابحث عن', 'shop': 'ابحث في متجر', 'disclosure': 'قد نحصل على عمولة من المشتريات المؤهلة دون أي تكلفة إضافية عليك.',
     'price': 'سعر الشراء', 'resale': 'قيمة إعادة البيع (%)', 'years': 'سنوات الاستخدام', 'maint': 'الصيانة سنوياً',
     'days': 'أيام الاستخدام سنوياً', 'rent_day': 'الإيجار اليومي', 'own_year': 'تكلفة الامتلاك سنوياً', 'rent_year': 'تكلفة الاستئجار سنوياً',
-    'break_even': 'الشراء أوفر إذا زاد الاستخدام عن', 'days_unit': 'يوم سنوياً', 'verdict_buy': 'الشراء أوفر لك.', 'verdict_rent': 'الاستئجار أوفر لك.',
+    'break_even': 'الشراء أوفر إذا زاد الاستخدام عن', 'verdict_buy': 'الشراء أوفر لك.', 'verdict_rent': 'الاستئجار أوفر لك.',
   },
 };
 
@@ -163,6 +163,10 @@ class RentView extends StatefulWidget {
   State<RentView> createState() => _RentViewState();
 }
 
+String daysAYear(int n) => Strings.isArabic
+    ? '${arabicCount(n, one: 'يوم واحد', two: 'يومين', few: 'أيام', many: 'يوماً')} سنوياً'
+    : '$n ${n == 1 ? 'day' : 'days'} a year';
+
 class _RentViewState extends State<RentView> {
   final _v = {'price': 1500.0, 'resale': 30.0, 'years': 3.0, 'maint': 100.0, 'days': 20.0, 'rent_day': 40.0};
 
@@ -189,7 +193,7 @@ class _RentViewState extends State<RentView> {
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text('${tr('own_year')}: ${f.format(r.buyPerYear)}'),
             Text('${tr('rent_year')}: ${f.format(r.rentPerYear)}'),
-            Text('${tr('break_even')} ${f.format(r.breakEvenDays)} ${tr('days_unit')}'),
+            if (r.breakEvenDays.isFinite) Text('${tr('break_even')} ${daysAYear(r.breakEvenDays.round())}'),
             const SizedBox(height: 8),
             Text(tr(r.buyPerYear < r.rentPerYear ? 'verdict_buy' : 'verdict_rent'), style: t.titleMedium),
           ]),

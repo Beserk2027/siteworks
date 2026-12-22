@@ -6,9 +6,9 @@ const _waste = Field('waste', 'Waste allowance', 'نسبة الهدر', UnitKind
 const _count = Field('n', 'Quantity', 'العدد', UnitKind.count, 1);
 
 const _mixes = [
-  Choice('C15 (1:2:4)', 'C15 (1:2:4)'),
-  Choice('C20 (1:1.5:3)', 'C20 (1:1.5:3)'),
-  Choice('C25 (1:1:2)', 'C25 (1:1:2)'),
+  Choice('C15 (1:2:4)', '\u200EC15 (1:2:4)\u200E'),
+  Choice('C20 (1:1.5:3)', '\u200EC20 (1:1.5:3)\u200E'),
+  Choice('C25 (1:1:2)', '\u200EC25 (1:1:2)\u200E'),
 ];
 const _mixParts = [
   [1.0, 2.0, 4.0],

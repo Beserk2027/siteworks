@@ -304,13 +304,13 @@ class _SavedListViewState extends State<SavedListView> {
     doc.addPage(pw.MultiPage(
       textDirection: Strings.isArabic ? pw.TextDirection.rtl : pw.TextDirection.ltr,
       build: (_) => [
-        pw.Header(level: 0, text: '${appTitle(config)} · ${tr('qty_list')}'),
+        pw.Header(level: 0, child: pdfText('${appTitle(config)} · ${tr('qty_list')}', style: const pw.TextStyle(fontSize: 18))),
         for (final i in _items) ...[
-          pw.Text(i.title, style: pw.TextStyle(fontWeight: pw.FontWeight.bold)),
-          for (final l in i.lines) pw.Text(l),
+          pdfText(i.title, style: pw.TextStyle(fontWeight: pw.FontWeight.bold)),
+          for (final l in i.lines) pdfText(l),
           pw.SizedBox(height: 10),
         ],
-        pw.Text(tr('guidance'), style: const pw.TextStyle(fontSize: 9)),
+        pdfText(tr('guidance'), style: const pw.TextStyle(fontSize: 9)),
       ],
     ));
     await sharePdf(await doc.save(), 'quantity-list.pdf');

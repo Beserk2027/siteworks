@@ -89,7 +89,7 @@ Future<Uint8List> buildPdf(QuoteDoc d, Company c, {bool watermark = false}) asyn
         columnWidths: const {
           0: pw.FixedColumnWidth(24),
           1: pw.FlexColumnWidth(),
-          2: pw.FixedColumnWidth(40),
+          2: pw.FixedColumnWidth(52),
           3: pw.FixedColumnWidth(50),
           4: pw.FixedColumnWidth(65),
           5: pw.FixedColumnWidth(75),

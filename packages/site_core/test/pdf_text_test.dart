@@ -16,4 +16,29 @@ void main() {
     expect(pdfLine('Rate\nسعر'), 'Rate\n\uFEAE\uFECC\uFEB3');
   });
   test('English is left alone', () => expect(pdfLine('Rate (AED) 5%'), 'Rate (AED) 5%'));
+  test('Arabic lines keep numbers and brackets in place and break at spaces', () {
+    double width(String s) => s.length.toDouble();
+    // Shown right to left, so the last words of the sentence are on the left.
+    expect(pdfWrap('الطبقات: 2', 99, width).single, startsWith('2 :'));
+    final paint = pdfWrap('مواد (30 لتر)', 99, width).single;
+    expect(paint, startsWith('('));
+    expect(paint, contains('30)'));
+    final lines = pdfWrap('واحد اثنان ثلاثة', 11, width);
+    expect(lines.length, 2);
+    expect(lines.every((l) => l.length <= 11), isTrue);
+  });
+  test('an English line in Arabic text and the reverse both keep their side', () {
+    double width(String s) => s.length.toDouble();
+    expect(pdfWrap('Paint / دهان: 5 L', 99, width).single, startsWith('Paint / '));
+  });
+  test('square and cube signs and a bracketed grade stay as written', () {
+    double width(String s) => s.length.toDouble();
+    expect(pdfWrap('الحجم: 7.50 م³', 99, width).single, startsWith('³'));
+    expect(pdfWrap('الخلطة: \u200EC20 (1:1.5:3)\u200E', 99, width).single, startsWith('C20 (1:1.5:3) :'));
+  });
+  test('an Arabic value after an Arabic label reads right to left', () {
+    final line = pdfLine('Checklist: Ladders / قائمة فحص: السلالم');
+    expect(line.indexOf(':', 12), greaterThan(line.indexOf('/')));
+    expect(pdfLine('قائمة: سلم'), endsWith(pdfLine('قائمة')));
+  });
 }
