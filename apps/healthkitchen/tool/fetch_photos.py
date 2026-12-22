@@ -1,6 +1,6 @@
 """Downloads one food photo per recipe from Wikimedia Commons, keeping only
 pictures whose licence allows commercial use (public domain, CC0, CC BY,
-CC BY-SA). Writes assets/photos/<recipe>.jpg (640 x 480) and
+CC BY-SA). Writes assets/photos/<recipe>.jpg (960 x 720) and
 assets/photos/credits.json with the author and licence of each, which the
 app shows under the photo.
 
@@ -106,8 +106,8 @@ def save(rid, c):
     w, h = im.size
     tw, th = (w, int(w * 3 / 4)) if w * 3 / 4 <= h else (int(h * 4 / 3), h)
     left, top = (w - tw) // 2, (h - th) // 2
-    im = im.crop((left, top, left + tw, top + th)).resize((640, 480), Image.LANCZOS)
-    im.save(os.path.join(out_dir, f'{rid}.jpg'), quality=78, optimize=True, progressive=True)
+    im = im.crop((left, top, left + tw, top + th)).resize((960, 720), Image.LANCZOS)
+    im.save(os.path.join(out_dir, f'{rid}.jpg'), quality=80, optimize=True, progressive=True)
     credits[rid] = {k: c[k] for k in ('file', 'artist', 'licence', 'page')}
 
 
