@@ -136,6 +136,7 @@ if '--review' in sys.argv:
         except Exception as e:  # noqa: BLE001
             print(rid, 'failed', e)
         print(rid, len(found[rid]))
+        json.dump(found, open(rj, 'w'), indent=1, ensure_ascii=False)
         time.sleep(0.5)
     json.dump(found, open(os.path.join(rev, 'review.json'), 'w'), indent=1, ensure_ascii=False)
     sys.exit(0)
