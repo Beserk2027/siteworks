@@ -142,7 +142,7 @@ if '--review' in sys.argv:
     json.dump(found, open(os.path.join(rev, 'review.json'), 'w'), indent=1, ensure_ascii=False)
     sys.exit(0)
 
-ids = [a for a in sys.argv[1:] if not a.startswith('--') and a != qfile] or [r for r in queries if r not in credits]
+ids = [a for a in sys.argv[1:] if not a.startswith('--') and a != qfile] or [r for r in queries if r not in credits or '--refetch' in sys.argv]
 for rid in ids:
     try:
         for c in candidates(queries[rid]):

@@ -1,1 +1,1 @@
---review --all --queries tool/review_commons.json
+--refetch
