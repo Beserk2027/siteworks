@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:flutter/services.dart';
+import 'package:flutter/services.dart' show Clipboard, ClipboardData;
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:site_core/site_core.dart';
@@ -29,7 +29,7 @@ const _s = {
     'gauge_table': 'سماكة الصاج حسب القياس', 'gauge': 'القياس',
     'cargo_title': 'تقدير حمولة الحاوية', 'carton_l': 'طول الكرتونة (سم)', 'carton_w': 'عرض الكرتونة (سم)',
     'carton_h': 'ارتفاع الكرتونة (سم)', 'carton_kg': 'وزن الكرتونة (كغ)', 'cartons_fit': 'عدد الكراتين',
-    'limited_by': 'المحدِّد', 'by_volume': 'الحجم', 'by_weight': 'الوزن', 'cargo_note': 'التقديرات مبنية على المقاسات الداخلية المعتادة ورص بسيط. تأكد مع وكيل الشحن.',
+    'limited_by': 'العامل المحدِّد', 'by_volume': 'الحجم', 'by_weight': 'الوزن', 'cargo_note': 'التقديرات مبنية على المقاسات الداخلية المعتادة ورص بسيط. راجع وكيل الشحن.',
     'amount': 'المبلغ', 'rates_updated': 'آخر تحديث للأسعار', 'rates_offline': 'لا توجد أسعار بعد. اتصل بالإنترنت مرة واحدة لتنزيلها.',
     'rates_by': 'الأسعار من ExchangeRate-API', 'terms_note': 'ملخصات قصيرة للرجوع السريع. استخدم قواعد غرفة التجارة الدولية الرسمية في العقود.',
   },
@@ -42,8 +42,6 @@ String n(double v, [int d = 4]) {
   if (s.contains('.')) s = s.replaceFirst(RegExp(r'\.?0+$'), '');
   return s;
 }
-
-final _num = [FilteringTextInputFormatter.allow(RegExp(r'[0-9.\-]'))];
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -127,7 +125,7 @@ class _UnitsViewState extends State<UnitsView> {
         TextField(
           controller: _ctrl,
           keyboardType: const TextInputType.numberWithOptions(decimal: true, signed: true),
-          inputFormatters: _num,
+          inputFormatters: signedNumberInput,
           decoration: InputDecoration(labelText: tr('value')),
           onChanged: (t) => setState(() => _v = double.tryParse(t) ?? 0),
         ),
@@ -160,15 +158,15 @@ class _UnitsViewState extends State<UnitsView> {
         const SizedBox(height: 16),
         Card(
           child: ListTile(
-            title: Text('${n(q.convert(_v, from, to), 6)} ${to.symbol}',
+            title: Text(ltr('${n(q.convert(_v, from, to), 6)} ${to.symbol}'),
                 style: Theme.of(context).textTheme.headlineSmall),
-            subtitle: Text('${n(_v, 6)} ${from.symbol}'),
+            subtitle: Text(ltr('${n(_v, 6)} ${from.symbol}')),
             trailing: IconButton(
               icon: const Icon(Icons.copy),
               tooltip: tr('copy'),
               onPressed: () {
                 Clipboard.setData(ClipboardData(text: n(q.convert(_v, from, to), 6)));
-                ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(tr('copied'))));
+                showNote(context, tr('copied'));
               },
             ),
           ),
@@ -200,9 +198,9 @@ class SteelView extends StatelessWidget {
           rows: [
             for (final d in rebarSizes)
               DataRow(cells: [
-                DataCell(Text('Ø$d mm')),
+                DataCell(Text(ltr('Ø$d mm'))),
                 DataCell(Text(n(rebarKgPerM(d), 3))),
-                DataCell(Text('${n(rebarKgPerM(d) * 12, 2)} kg')),
+                DataCell(Text(ltr('${n(rebarKgPerM(d) * 12, 2)} kg'))),
               ]),
           ],
         ),
@@ -211,8 +209,8 @@ class SteelView extends StatelessWidget {
         DataTable(
           columns: [
             DataColumn(label: Text(tr('gauge'))),
-            const DataColumn(label: Text('mm'), numeric: true),
-            const DataColumn(label: Text('in'), numeric: true),
+            DataColumn(label: Text(Strings.isArabic ? 'مم' : 'mm'), numeric: true),
+            DataColumn(label: Text(Strings.isArabic ? 'إنش' : 'in'), numeric: true),
           ],
           rows: [
             for (final e in sheetGauges.entries)
@@ -253,7 +251,7 @@ class _CargoViewState extends State<CargoView> {
         child: TextFormField(
           initialValue: n(_v[key]!),
           keyboardType: const TextInputType.numberWithOptions(decimal: true),
-          inputFormatters: _num,
+          inputFormatters: numberInput,
           decoration: InputDecoration(labelText: tr(label)),
           onChanged: (t) => setState(() => _v[key] = double.tryParse(t) ?? 0),
         ),
@@ -276,8 +274,8 @@ class _CargoViewState extends State<CargoView> {
             final weightLimited = _v['kg']! > 0 && fit == (c.payloadKg / _v['kg']!).floor();
             return Card(
               child: ListTile(
-                title: Text(c.name),
-                subtitle: Text('${n(c.cbm, 1)} m³ · ${n(c.payloadKg, 0)} kg · ${tr('limited_by')}: ${tr(weightLimited ? 'by_weight' : 'by_volume')}'),
+                title: Text(Strings.isArabic ? c.ar : c.name),
+                subtitle: Text('${ltr('${n(c.cbm, 1)} m³')} · ${ltr('${n(c.payloadKg, 0)} kg')} · ${tr('limited_by')}: ${tr(weightLimited ? 'by_weight' : 'by_volume')}'),
                 trailing: Text('$fit', style: Theme.of(context).textTheme.titleLarge),
               ),
             );
@@ -328,7 +326,7 @@ class _CurrencyViewState extends State<CurrencyView> {
         TextFormField(
           initialValue: n(_amount, 2),
           keyboardType: const TextInputType.numberWithOptions(decimal: true),
-          inputFormatters: _num,
+          inputFormatters: numberInput,
           decoration: InputDecoration(labelText: tr('amount')),
           onChanged: (t) => setState(() => _amount = double.tryParse(t) ?? 0),
         ),
@@ -354,12 +352,12 @@ class _CurrencyViewState extends State<CurrencyView> {
         const SizedBox(height: 16),
         Card(
           child: ListTile(
-            title: Text('${n(r.convert(_amount, _from, _to), 3)} $_to', style: Theme.of(context).textTheme.headlineSmall),
-            subtitle: Text('1 $_from = ${n(r.convert(1, _from, _to), 5)} $_to'),
+            title: Text(ltr('${n(r.convert(_amount, _from, _to), 3)} $_to'), style: Theme.of(context).textTheme.headlineSmall),
+            subtitle: Text(ltr('1 $_from = ${n(r.convert(1, _from, _to), 5)} $_to')),
           ),
         ),
         if (r.updated != null)
-          Text('${tr('rates_updated')}: ${DateFormat.yMMMd().add_Hm().format(r.updated!.toLocal())}',
+          Text('${tr('rates_updated')}: ${localDate(DateFormat.yMMMd, r.updated!.toLocal(), time: true)}',
               style: Theme.of(context).textTheme.bodySmall),
         TextButton(
           onPressed: () => launchUrl(Uri.parse(Rates.attributionUrl), mode: LaunchMode.externalApplication),

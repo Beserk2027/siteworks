@@ -31,7 +31,7 @@ const checklists = <Checklist>[
     ('Rescue plan known by the team', 'خطة الإنقاذ معروفة للفريق'),
   ]),
   Checklist('excavation', 'Excavation and trenches', 'الحفريات والخنادق', [
-    ('Underground services located and marked before digging', 'تحديد وتعليم الخدمات تحت الأرض قبل الحفر'),
+    ('Underground services located and marked before digging', 'تحديد الخدمات تحت الأرض ووضع علامات عليها قبل الحفر'),
     ('Sides sloped, benched or shored above 1.2 m depth', 'الجوانب مائلة أو مدرّجة أو مدعومة لعمق يزيد عن 1.2 م'),
     ('Spoil kept at least 1 m from the edge', 'ناتج الحفر على بعد متر على الأقل من الحافة'),
     ('Edge barriers and signs in place', 'حواجز وعلامات على الحافة'),
@@ -39,7 +39,7 @@ const checklists = <Checklist>[
     ('Daily inspection by a competent person recorded', 'فحص يومي موثق من شخص مختص'),
   ]),
   Checklist('hotwork', 'Hot work (welding, cutting)', 'الأعمال الساخنة (لحام وقطع)', [
-    ('Hot work permit issued and displayed', 'تصريح الأعمال الساخنة صادر ومعلن'),
+    ('Hot work permit issued and displayed', 'تصريح الأعمال الساخنة صادر ومعروض في الموقع'),
     ('Combustibles removed or covered within 10 m', 'إزالة أو تغطية المواد القابلة للاشتعال ضمن 10 م'),
     ('Fire extinguisher within reach', 'طفاية حريق في متناول اليد'),
     ('Fire watch assigned during and 30 min after work', 'مراقب حريق أثناء العمل و30 دقيقة بعده'),
@@ -49,7 +49,7 @@ const checklists = <Checklist>[
   Checklist('lifting', 'Lifting operations', 'عمليات الرفع', [
     ('Lift plan approved; load weight known', 'خطة الرفع معتمدة ووزن الحمولة معروف'),
     ('Crane and operator certificates valid', 'شهادات الرافعة والمشغل سارية'),
-    ('Slings, shackles and hooks inspected and tagged', 'الحمالات والشكلات والخطاطيف مفحوصة ومعلمة'),
+    ('Slings, shackles and hooks inspected and tagged', 'الحمّالات والشواكل والخطاطيف مفحوصة وعليها بطاقات'),
     ('Outriggers fully extended on firm ground or pads', 'الأرجل الداعمة ممدودة بالكامل على أرض صلبة أو قواعد'),
     ('Exclusion zone set; no one under the load', 'منطقة محظورة محددة ولا أحد تحت الحمولة'),
     ('Banksman / signaller assigned and in radio contact', 'مسؤول إشارة معين وعلى اتصال لاسلكي'),
@@ -59,7 +59,7 @@ const checklists = <Checklist>[
     ('RCD / earth leakage protection tested', 'اختبار قاطع التسرب الأرضي'),
     ('Cables off the floor or protected from damage', 'الكابلات مرفوعة عن الأرض أو محمية'),
     ('Portable tools inspected and tagged', 'الأدوات الكهربائية المحمولة مفحوصة ومعلمة'),
-    ('No damaged plugs, joints or exposed conductors', 'لا مقابس تالفة أو وصلات أو موصلات مكشوفة'),
+    ('No damaged plugs, joints or exposed conductors', 'لا توجد مقابس أو وصلات تالفة ولا موصلات مكشوفة'),
     ('Lock-out / tag-out used during electrical work', 'استخدام العزل والقفل أثناء الأعمال الكهربائية'),
   ]),
   Checklist('housekeeping', 'Housekeeping and fire', 'النظافة والحريق', [
@@ -67,7 +67,7 @@ const checklists = <Checklist>[
     ('Waste removed to skips daily', 'نقل المخلفات إلى الحاويات يومياً'),
     ('Fire extinguishers in place and in date', 'طفايات الحريق في مكانها وصالحة'),
     ('Assembly point signed and known', 'نقطة التجمع معلمة ومعروفة'),
-    ('Flammables stored in a ventilated, signed area', 'المواد القابلة للاشتعال مخزنة في مكان مهوى ومعلم'),
+    ('Flammables stored in a ventilated, signed area', 'المواد القابلة للاشتعال مخزنة في مكان جيد التهوية وعليه لافتات'),
     ('Drinking water and shade available', 'مياه الشرب والظل متوفرة'),
   ]),
   Checklist('ppe', 'PPE check', 'فحص معدات الوقاية', [
@@ -76,27 +76,27 @@ const checklists = <Checklist>[
     ('Hi-vis vests worn', 'السترات العاكسة مرتداة'),
     ('Eye protection for cutting, grinding and drilling', 'حماية العين عند القطع والجلخ والحفر'),
     ('Gloves suited to the task', 'قفازات مناسبة للعمل'),
-    ('Hearing protection in noisy areas', 'حماية السمع في الأماكن المزعجة'),
+    ('Hearing protection in noisy areas', 'حماية السمع في الأماكن الصاخبة'),
   ]),
 ];
 
 const talks = <Talk>[
   Talk('Heat stress', 'الإجهاد الحراري', [
-    ('Drink water every 15 to 20 minutes, even when not thirsty.', 'اشرب الماء كل 15 إلى 20 دقيقة حتى دون عطش.'),
+    ('Drink water every 15 to 20 minutes, even when not thirsty.', 'اشرب الماء كل 15 إلى 20 دقيقة حتى إن لم تشعر بالعطش.'),
     ('Take breaks in the shade during the hottest hours.', 'خذ استراحات في الظل خلال أشد الساعات حرارة.'),
     ('Know the signs: dizziness, headache, confusion, no sweating.', 'اعرف العلامات: دوار، صداع، تشوش، توقف التعرق.'),
-    ('If a colleague shows signs, move them to shade, cool them and call for help.', 'إذا ظهرت العلامات على زميل، انقله للظل وبرّده واطلب المساعدة.'),
+    ('If a colleague shows signs, move them to shade, cool them and call for help.', 'إذا ظهرت العلامات على زميل، انقله إلى الظل وبرّده واطلب المساعدة.'),
   ]),
   Talk('Ladders', 'السلالم', [
     ('Check the ladder before use: feet, rungs, locks.', 'افحص السلم قبل الاستخدام: القواعد والدرجات والأقفال.'),
-    ('Set at a 1 in 4 angle and tie or foot it.', 'ثبّته بزاوية 1 إلى 4 واربطه أو ثبّت قاعدته.'),
+    ('Set at a 1 in 4 angle and tie or foot it.', 'ضعه بميل 1 إلى 4 واربطه أو ثبّت قاعدته.'),
     ('Keep three points of contact; do not carry loads in your hands.', 'حافظ على ثلاث نقاط تلامس ولا تحمل أغراضاً بيديك.'),
     ('Ladders are for short, light work only. Use a platform for longer jobs.', 'السلالم للأعمال القصيرة والخفيفة فقط. استخدم منصة للأعمال الأطول.'),
   ]),
   Talk('Manual handling', 'المناولة اليدوية', [
     ('Plan the lift: weight, route, where it goes.', 'خطط للرفع: الوزن والمسار ومكان الوضع.'),
     ('Bend your knees, keep your back straight and the load close.', 'اثنِ ركبتيك وأبقِ ظهرك مستقيماً والحمولة قريبة.'),
-    ('Do not twist while carrying. Turn with your feet.', 'لا تلتف أثناء الحمل. استدر بقدميك.'),
+    ('Do not twist while carrying. Turn with your feet.', 'لا تلوِ جذعك أثناء الحمل. استدر بقدميك.'),
     ('Ask for help or use a trolley for heavy or awkward items.', 'اطلب المساعدة أو استخدم عربة للأحمال الثقيلة.'),
   ]),
   Talk('Falling objects', 'الأجسام الساقطة', [
@@ -112,13 +112,13 @@ const talks = <Talk>[
     ('Wear eye protection and keep others clear of sparks.', 'ارتدِ حماية العين وأبعد الآخرين عن الشرر.'),
   ]),
   Talk('Slips, trips and falls', 'الانزلاق والتعثر والسقوط', [
-    ('Keep walkways clear of cables, offcuts and tools.', 'أبقِ الممرات خالية من الكابلات والقطع والأدوات.'),
+    ('Keep walkways clear of cables, offcuts and tools.', 'أبقِ الممرات خالية من الكابلات والمخلفات والأدوات.'),
     ('Clean up spills straight away.', 'نظف الانسكابات فوراً.'),
     ('Use proper lighting in stairways and basements.', 'استخدم إضاءة مناسبة في السلالم والأقبية.'),
     ('Report damaged floors or missing covers.', 'أبلغ عن الأرضيات التالفة أو الأغطية المفقودة.'),
   ]),
   Talk('Fire prevention', 'الوقاية من الحريق', [
-    ('Keep fuel, paints and solvents in a ventilated store.', 'احفظ الوقود والدهانات والمذيبات في مخزن مهوى.'),
+    ('Keep fuel, paints and solvents in a ventilated store.', 'احفظ الوقود والدهانات والمذيبات في مخزن جيد التهوية.'),
     ('No smoking outside the marked area.', 'ممنوع التدخين خارج المنطقة المحددة.'),
     ('Know where the nearest extinguisher and exit are.', 'اعرف مكان أقرب طفاية ومخرج.'),
     ('Raise the alarm first, then fight small fires only if trained and safe.', 'أطلق الإنذار أولاً ثم كافح الحرائق الصغيرة فقط إن كنت مدرباً وآمناً.'),
@@ -126,7 +126,7 @@ const talks = <Talk>[
   Talk('Vehicles and plant', 'المركبات والمعدات', [
     ('Stay out of blind spots; make eye contact with the driver.', 'ابتعد عن النقاط العمياء وتواصل بالنظر مع السائق.'),
     ('Use marked pedestrian routes.', 'استخدم ممرات المشاة المحددة.'),
-    ('Reversing vehicles need a banksman.', 'المركبات المرتجعة تحتاج إلى مسؤول إشارة.'),
+    ('Reversing vehicles need a banksman.', 'رجوع المركبات إلى الخلف يحتاج إلى مسؤول إشارة.'),
     ('Only trained, authorised people operate plant.', 'لا يشغل المعدات إلا المدربون والمصرح لهم.'),
   ]),
   Talk('Dust and silica', 'الغبار والسيليكا', [
@@ -142,7 +142,7 @@ const talks = <Talk>[
     ('Share what was learned at the next toolbox talk.', 'شارك الدروس المستفادة في الاجتماع التالي.'),
   ]),
   Talk('Electrical safety', 'السلامة الكهربائية', [
-    ('Treat every cable as live until proven dead.', 'تعامل مع كل كابل كأنه موصول حتى يثبت العكس.'),
+    ('Treat every cable as live until proven dead.', 'تعامل مع كل كابل كأنه مكهرب حتى يثبت العكس.'),
     ('Only qualified electricians work on circuits.', 'لا يعمل على الدوائر إلا كهربائي مؤهل.'),
     ('Use RCD-protected supplies for portable tools.', 'استخدم تغذية محمية بقاطع تسرب للأدوات المحمولة.'),
     ('Keep cables away from water and sharp edges.', 'أبعد الكابلات عن الماء والحواف الحادة.'),
@@ -150,7 +150,7 @@ const talks = <Talk>[
   Talk('Housekeeping', 'النظافة والترتيب', [
     ('A tidy site is a safer and faster site.', 'الموقع المرتب أكثر أماناً وأسرع إنجازاً.'),
     ('Clear your area before the end of each shift.', 'نظف منطقتك قبل نهاية كل وردية.'),
-    ('Put nails and sharp offcuts in the right bins.', 'ضع المسامير والقطع الحادة في الحاويات المخصصة.'),
+    ('Put nails and sharp offcuts in the right bins.', 'ضع المسامير وبقايا القطع الحادة في الحاويات المخصصة.'),
     ('Store materials stable and away from edges.', 'خزّن المواد بثبات وبعيداً عن الحواف.'),
   ]),
 ];

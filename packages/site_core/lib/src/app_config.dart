@@ -1,6 +1,7 @@
 /// Per-app settings. Each app passes one of these to [SiteApp].
 class AppConfig {
   const AppConfig({
+    required this.appId,
     required this.appName,
     required this.appNameAr,
     required this.seedColor,
@@ -15,6 +16,8 @@ class AppConfig {
     this.showUnits = true,
   });
 
+  /// Short name used in file names, such as `sitequote`.
+  final String appId;
   final String appName;
   final String appNameAr;
   final int seedColor;

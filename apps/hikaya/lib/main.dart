@@ -3,6 +3,7 @@ import 'package:site_core/site_core.dart';
 import 'home.dart';
 
 const config = AppConfig(
+  appId: 'hikaya',
   appName: 'Hikaya',
   appNameAr: 'حكاية',
   seedColor: 0xFFB0285F,

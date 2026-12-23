@@ -31,6 +31,13 @@ const _s = {
 const _records = JsonStore('ss_records');
 String _now() => DateFormat('dd/MM/yyyy HH:mm').format(DateTime.now());
 
+/// The part of a saved bilingual title that matches the app language.
+String recordTitle(String title) {
+  final cut = title.indexOf(' / ');
+  if (cut < 0) return title;
+  return Strings.isArabic ? title.substring(cut + 3) : title.substring(0, cut);
+}
+
 Future<void> _saveRecord(String kind, String title, List<String> lines) async {
   final all = _records.load()..insert(0, {'k': kind, 't': title, 'l': lines, 'd': DateTime.now().toIso8601String()});
   await _records.save(all.take(200).toList());
@@ -39,21 +46,21 @@ Future<void> _saveRecord(String kind, String title, List<String> lines) async {
 Future<void> _pdf(String title, List<String> lines, {List<String> photos = const [], List<String> signNames = const []}) async {
   final doc = pw.Document(theme: await PdfFonts.theme());
   doc.addPage(pw.MultiPage(build: (_) => [
-        pw.Header(text: title),
-        for (final l in lines) pw.Text(l),
+        pw.Header(text: pdfLine(title)),
+        for (final l in lines) pdfText(l),
         for (final p in photos) pw.Padding(padding: const pw.EdgeInsets.only(top: 8), child: pw.Image(pw.MemoryImage(base64Decode(p)), height: 200)),
         if (signNames.isNotEmpty) ...[
           pw.SizedBox(height: 12),
           pw.TableHelper.fromTextArray(
-            headers: ['#', 'Name / الاسم', 'Signature / التوقيع'],
-            data: [for (var i = 0; i < signNames.length; i++) ['${i + 1}', signNames[i], '']],
+            headers: ['#', pdfLine('Name / الاسم'), pdfLine('Signature / التوقيع')],
+            data: [for (var i = 0; i < signNames.length; i++) ['${i + 1}', pdfLine(signNames[i]), '']],
             cellHeight: 22,
           ),
         ],
         pw.SizedBox(height: 16),
-        pw.Text(tr('disclaimer'), style: const pw.TextStyle(fontSize: 8)),
+        pdfText(tr('disclaimer'), style: const pw.TextStyle(fontSize: 8)),
       ]));
-  await sharePdf(await doc.save(), '${title.replaceAll(RegExp(r'[^A-Za-z0-9]+'), '-')}.pdf');
+  await sharePdf(await doc.save(), '${title.split(' / ').first.replaceAll(RegExp(r'[^A-Za-z0-9]+'), '-')}.pdf');
 }
 
 class HomePage extends StatefulWidget {
@@ -139,7 +146,7 @@ class _TalkViewState extends State<TalkView> {
             '${tr('site')}: ${_site.text}', '${tr('presenter')}: ${_presenter.text}', _now(), '',
             for (final p in _talk.points) '• ${p.$1}\n  ${p.$2}',
           ];
-          final title = 'Toolbox talk - ${_talk.en} / ${_talk.ar}';
+          final title = 'Toolbox talk: ${_talk.en} / حديث السلامة: ${_talk.ar}';
           await _saveRecord('talk', title, lines);
           await _pdf(title, lines, signNames: names);
         },
@@ -176,8 +183,8 @@ class ChecklistsView extends StatelessWidget {
         for (final r in recs)
           ListTile(
             dense: true,
-            title: Text(r['t'] as String),
-            subtitle: Text(DateFormat.yMMMd().add_Hm().format(DateTime.parse(r['d'] as String))),
+            title: Text(recordTitle(r['t'] as String)),
+            subtitle: Text(localDate(DateFormat.yMMMd, DateTime.parse(r['d'] as String), time: true)),
             onTap: () => _pdf(r['t'] as String, (r['l'] as List).cast<String>()),
           ),
       ],
@@ -235,7 +242,7 @@ class _ChecklistPageState extends State<ChecklistPage> {
               '${tr('site')}: ${_site.text}', '${tr('inspector')}: ${_inspector.text}', _now(), '',
               for (var i = 0; i < _a.length; i++) '[${_a[i] == null ? '-' : en[_a[i]!]}] ${widget.list.items[i].$1} / ${widget.list.items[i].$2}',
             ];
-            final title = 'Checklist - ${widget.list.en} / ${widget.list.ar}';
+            final title = 'Checklist: ${widget.list.en} / قائمة فحص: ${widget.list.ar}';
             await _saveRecord('check', title, lines);
             await _pdf(title, lines);
           },
@@ -261,8 +268,8 @@ class _ReportsViewState extends State<ReportsView> {
           : ListView(padding: const EdgeInsets.only(bottom: 88), children: [
               for (final r in recs)
                 ListTile(
-                  title: Text(r['t'] as String),
-                  subtitle: Text(DateFormat.yMMMd().add_Hm().format(DateTime.parse(r['d'] as String))),
+                  title: Text(recordTitle(r['t'] as String)),
+                  subtitle: Text(localDate(DateFormat.yMMMd, DateTime.parse(r['d'] as String), time: true)),
                   onTap: () => _pdf(r['t'] as String, (r['l'] as List).cast<String>()),
                 ),
             ]),
@@ -327,19 +334,27 @@ class _ReportPageState extends State<ReportPage> {
           ),
         ]),
         const SizedBox(height: 16),
-        FilledButton.icon(
-          icon: const Icon(Icons.picture_as_pdf_outlined),
-          label: Text(tr('finish')),
-          onPressed: () async {
-            const en = ['Near miss', 'Incident', 'Unsafe condition'];
-            final lines = [_now(), for (final k in _f.keys) '${tr(k)}: ${_f[k]!.text}'];
-            final title = '${en[_type]} report - ${_f['where']!.text}';
-            await _saveRecord('report', title, lines);
-            await _pdf(title, lines, photos: _photos);
-            if (context.mounted) Navigator.of(context).pop();
-          },
+        ValueListenableBuilder(
+          valueListenable: _f['what']!,
+          builder: (context, what, _) => FilledButton.icon(
+            icon: const Icon(Icons.picture_as_pdf_outlined),
+            label: Text(tr('finish')),
+            onPressed: what.text.trim().isEmpty ? null : _finish,
+          ),
         ),
       ]),
     );
+  }
+
+  Future<void> _finish() async {
+    const en = ['Near miss', 'Incident', 'Unsafe condition'];
+    const ar = ['حادث وشيك', 'حادث', 'وضع غير آمن'];
+    final place = _f['where']!.text.trim();
+    final at = place.isEmpty ? '' : ': $place';
+    final lines = [_now(), for (final k in _f.keys) '${tr(k)}: ${_f[k]!.text}'];
+    final title = '${en[_type]} report$at / بلاغ ${ar[_type]}$at';
+    await _saveRecord('report', title, lines);
+    await _pdf(title, lines, photos: _photos);
+    if (mounted) Navigator.of(context).pop();
   }
 }

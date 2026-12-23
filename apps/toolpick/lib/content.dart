@@ -16,7 +16,7 @@ const guides = <ToolGuide>[
     ('Batteries', 'البطاريات', '1 × 2 Ah', '2 × 4 Ah or larger'),
     ('Chuck', 'الظرف', '10 mm', '13 mm metal chuck'),
   ], '12V cordless drill driver', '18V brushless drill driver 2 batteries'),
-  ToolGuide('hammer', 'Rotary hammer (SDS)', 'مثقاب تكسير (SDS)', 'Drilling concrete and block, light chiselling.', 'ثقب الخرسانة والبلوك والتكسير الخفيف.', [
+  ToolGuide('hammer', 'Rotary hammer (SDS)', 'مثقاب مطرقي (SDS)', 'Drilling concrete and block, light chiselling.', 'ثقب الخرسانة والبلوك والتكسير الخفيف.', [
     ('Chuck type', 'نوع الظرف', 'SDS-plus', 'SDS-plus or SDS-max for big holes'),
     ('Impact energy', 'طاقة الطرق', '1.5 to 2 J', '2.5 J or more'),
     ('Modes', 'الأوضاع', 'Drill and hammer drill', 'Plus chisel mode'),
@@ -28,7 +28,7 @@ const guides = <ToolGuide>[
     ('Safety', 'السلامة', 'Guard and side handle', 'Soft start, restart protection, brake'),
   ], '125mm angle grinder', '125mm angle grinder soft start 1200W'),
   ToolGuide('circsaw', 'Circular saw', 'منشار دائري', 'Straight cuts in timber and boards.', 'قطع مستقيم في الخشب والألواح.', [
-    ('Blade', 'الشفرة', '165 to 185 mm', '185 to 190 mm'),
+    ('Blade', 'قرص المنشار', '165 to 185 mm', '185 to 190 mm'),
     ('Depth of cut', 'عمق القطع', '55 mm', '65 mm or more'),
     ('Extras', 'إضافات', 'Parallel guide', 'Guide rail compatible, dust port'),
   ], '185mm circular saw', '190mm circular saw guide rail'),
@@ -63,6 +63,46 @@ const guides = <ToolGuide>[
     ('Features', 'الميزات', 'Auto range', 'True RMS, clamp for current'),
   ], 'auto range multimeter CAT III', 'true RMS clamp meter CAT IV', cordless: false),
 ];
+
+/// Arabic wording of the spec values above.
+const _specAr = {
+  '12 V': '12 فولت', '18 V / 20 V': '18 أو 20 فولت',
+  'Brushed is fine': 'محرك بفرش كربونية يكفي', 'Brushless': 'بدون فرش كربونية (Brushless)',
+  '30 to 40 Nm': 'من 30 إلى 40 نيوتن متر', '60 Nm or more': '60 نيوتن متر أو أكثر',
+  '1 × 2 Ah': 'بطارية واحدة 2 أمبير ساعة', '2 × 4 Ah or larger': 'بطاريتان 4 أمبير ساعة أو أكبر',
+  '10 mm': '10 مم', '13 mm metal chuck': 'ظرف معدني 13 مم',
+  'SDS-plus': 'SDS-plus', 'SDS-plus or SDS-max for big holes': 'SDS-plus، أو SDS-max للثقوب الكبيرة',
+  '1.5 to 2 J': 'من 1.5 إلى 2 جول', '2.5 J or more': '2.5 جول أو أكثر',
+  'Drill and hammer drill': 'ثقب عادي وثقب بالطرق', 'Plus chisel mode': 'مع وضع التكسير أيضاً',
+  'Depth stop': 'محدد عمق', 'Vibration control, dust extraction': 'تخفيف الاهتزاز وشفط الغبار',
+  '115 mm': '115 مم', '125 mm (230 mm for heavy cutting)': '125 مم (230 مم للقطع الثقيل)',
+  '700 to 900 W': 'من 700 إلى 900 واط', '1,200 W or more': '1,200 واط أو أكثر',
+  'Guard and side handle': 'واقٍ ومقبض جانبي',
+  'Soft start, restart protection, brake': 'بدء تدريجي وحماية من إعادة التشغيل المفاجئ ومكبح',
+  '165 to 185 mm': 'من 165 إلى 185 مم', '185 to 190 mm': 'من 185 إلى 190 مم',
+  '55 mm': '55 مم', '65 mm or more': '65 مم أو أكثر',
+  'Parallel guide': 'دليل موازٍ', 'Guide rail compatible, dust port': 'متوافق مع سكة التوجيه ومزود بفتحة شفط للغبار',
+  'Cross line': 'خطان متقاطعان', '360° lines (3 × 360 for fit-out)': 'خطوط 360 درجة (ثلاثة خطوط لأعمال التشطيب)',
+  'Red indoors': 'أحمر للاستخدام الداخلي', 'Green for bright sites': 'أخضر للمواقع شديدة الإضاءة',
+  '10 to 15 m': 'من 10 إلى 15 م', '30 m, with receiver outdoors': '30 م، مع مستقبِل للاستخدام الخارجي',
+  '±0.5 mm/m': '±0.5 مم لكل متر', '±0.3 mm/m': '±0.3 مم لكل متر',
+  '30 to 40 m': 'من 30 إلى 40 م', '80 m or more': '80 م أو أكثر',
+  'Area and volume': 'المساحة والحجم', 'Tilt sensor, Bluetooth, memory': 'حساس ميل وبلوتوث وذاكرة',
+  '±2 mm': '±2 مم', '±1.5 mm': '±1.5 مم',
+  '2 to 3 kVA': 'من 2 إلى 3 كيلو فولت أمبير', '5 to 8 kVA': 'من 5 إلى 8 كيلو فولت أمبير',
+  'Inverter for sensitive tools': 'إنفرتر للأجهزة الحساسة', 'Open frame with AVR': 'هيكل مفتوح مع منظم جهد (AVR)',
+  'Petrol': 'بنزين', 'Diesel for long running': 'ديزل للتشغيل الطويل',
+  '230 V': '230 فولت', '230 V and 110 V site supply': '230 فولت و110 فولت لتغذية الموقع',
+  'Stick (MMA) inverter': 'إنفرتر لحام بالقوس (MMA)', 'Multi-process MIG / MMA / TIG': 'متعددة العمليات: MIG وMMA وTIG',
+  '140 to 160 A': 'من 140 إلى 160 أمبير', '200 A or more': '200 أمبير أو أكثر',
+  '20 to 30%': 'من 20 إلى 30%', '60% at rated current': '60% عند التيار المقنن',
+  '600 mm': '600 مم', '900 to 1,200 mm for large format': 'من 900 إلى 1,200 مم للبلاط الكبير',
+  'Manual push': 'يدوية بالدفع', 'Manual with breaker, or wet saw for porcelain': 'يدوية مع كسّارة، أو منشار مائي للبورسلان',
+  'CAT III 600 V': 'CAT III بجهد 600 فولت', 'CAT IV 600 V / CAT III 1000 V': 'CAT IV بجهد 600 فولت أو CAT III بجهد 1000 فولت',
+  'Auto range': 'مدى تلقائي', 'True RMS, clamp for current': 'قياس True RMS مع كلاّبة للتيار',
+};
+
+String specValue(String value, bool arabic) => arabic ? _specAr[value] ?? value : value;
 
 /// Default store search links. {q} is replaced by the search words. The
 /// affiliate tag is added once the partner account exists; the remote config

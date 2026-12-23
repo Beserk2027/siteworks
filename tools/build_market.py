@@ -42,6 +42,10 @@ LINKS = [  # key, English label, Arabic label, primary?
 ]
 
 
+# SiteWorks apps that are not construction tools.
+CATEGORY = {'healthkitchen': 'health', 'hikaya': 'lifestyle', 'globeline': 'lifestyle', 'siteask': 'ai'}
+
+
 def house_listing(a):
     model = a['model'].lower()
     price = 'paid' if model.startswith('paid') or 'subscription' in model else 'free'
@@ -49,9 +53,9 @@ def house_listing(a):
         price = 'freemium'
     return {
         'id': 'siteworks-' + a['id'], 'name': a['name'], 'name_ar': a['ar'], 'developer': 'SiteWorks',
-        'developer_url': '../../', 'category': 'construction', 'price': price, 'price_text': a['model'],
+        'developer_url': '../../', 'category': CATEGORY.get(a['id'], 'construction'), 'price': price, 'price_text': a['model'], 'price_text_ar': a.get('model_ar'),
         'desc': a['en_desc'], 'desc_ar': a['ar_desc'], 'links': {'web': f"../../{a['id']}/"},
-        'icon': f"../icons/{a['id']}.png", 'featured': False, 'house': True,
+        'icon': f"../icons/{a['id']}.png", 'featured': False, 'house': True, 'about': a['id'],
     }
 
 
@@ -106,6 +110,8 @@ a.btn.alt{background:#fff;color:var(--ink);border:1px solid var(--line);font-wei
 .steps{counter-reset:s;list-style:none;padding:0}
 .steps li{counter-increment:s;padding-inline-start:38px;position:relative;margin-bottom:12px}
 .steps li:before{content:counter(s);position:absolute;inset-inline-start:0;top:0;width:26px;height:26px;border-radius:50%;background:var(--acc2);color:var(--acc);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:14px}
+video{width:100%;border-radius:10px;background:var(--ink);display:block;margin-bottom:14px}
+.shots{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px} .shots img{height:400px;width:auto;border-radius:10px}
 .small{font-size:13px;color:var(--muted)}
 footer{max-width:1080px;margin:0 auto;padding:10px 16px 30px;font-size:13px;color:var(--muted);display:flex;gap:16px;flex-wrap:wrap}
 [lang-ar]{display:none}
@@ -202,11 +208,20 @@ for a in apps:
     note = '' if a.get('house') else f"""<p class="small">{t(
         f'Links open the official store or the developer’s checkout. {NAME} does not host app files. Something wrong with this app? <a href="{REPORT}&amp;title={quote("Report: " + a["id"])}">Report it</a>.',
         f'الروابط تفتح المتجر الرسمي أو صفحة الدفع الخاصة بالمطور. لا يستضيف {NAME_AR} ملفات التطبيقات. هل هناك مشكلة؟ <a href="{REPORT}&amp;title={quote("Report: " + a["id"])}">أبلغنا</a>.')}</p>"""
+    media = ''
+    if a.get('about'):  # our own apps: pictures and videos published by build_site.py
+        i, have = a['about'], lambda f: os.path.exists(os.path.join(out_root, 'media', f))
+        poster = f' poster="../../media/{i}-banner.png"' if have(f'{i}-banner.png') else ''
+        if have(f'{i}-promo.mp4'):
+            media += f'<video controls playsinline preload="none"{poster} src="../../media/{i}-promo.mp4"></video>'
+        pics = ''.join(f'<img src="../../media/{i}-{n}.png" alt="" loading="lazy">' for n in range(1, 9) if have(f'{i}-{n}.png'))
+        media = f'<div class="panel">{media}<div class="shots">{pics}</div></div>' if media or pics else ''
+        btns.append(f'<a class="btn alt" href="../../about/{i}.html">{t("How to use it", "طريقة الاستخدام")}</a>')
     body = f"""<div class="panel"><div class="head">{icon(a, '../')}<div><h1>{pname(a)}</h1>
 <div class="dev">{dev}</div><span class="pill">{t(E(cat_en), E(cat_ar))}</span> <span class="pill">{price_label(a)}</span></div></div>
-<div class="btns">{''.join(btns)}</div></div>
+<div class="btns">{''.join(btns)}</div></div>{media}
 <div class="panel"><h2>{t('About this app', 'عن التطبيق')}</h2><p style="white-space:pre-line">{t(E(a['desc']), E(a.get('desc_ar') or a['desc']))}</p>
-{f'<p class="small">{E(a["price_text"])}</p>' if a.get('price_text') else ''}{note}</div>
+{f'<p class="small">{t(E(a["price_text"]), E(a.get("price_text_ar") or a["price_text"]))}</p>' if a.get('price_text') else ''}{note}</div>
 <p><a href="../">{t('← All apps', 'كل التطبيقات →')}</a></p>"""
     hero = '<div class="hero" style="padding:6px"></div>'
     html_ = page(f"{a['name']} · {NAME}", (hero, body), '../', a['desc'][:160])

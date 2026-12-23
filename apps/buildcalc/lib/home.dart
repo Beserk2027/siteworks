@@ -1,4 +1,3 @@
-import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pdf/widgets.dart' as pw;
 import 'package:site_core/site_core.dart';
@@ -29,7 +28,7 @@ Map<String, Map<String, String>> _strings = {
     'my_list': 'قائمتي',
     'add_to_list': 'أضف إلى القائمة',
     'added': 'تمت الإضافة إلى قائمتك',
-    'empty_list': 'الحسابات التي تضيفها تظهر هنا وجاهزة للمشاركة كقائمة كميات.',
+    'empty_list': 'تظهر هنا الحسابات التي تضيفها، جاهزة للمشاركة كقائمة كميات.',
     'share_text': 'مشاركة كنص',
     'export_pdf': 'تصدير PDF',
     'clear': 'مسح القائمة',
@@ -62,7 +61,10 @@ class _HomePageState extends State<HomePage> {
       body: _tab == 0 ? const CatalogView() : const SavedListView(),
       bottom: NavigationBar(
         selectedIndex: _tab,
-        onDestinationSelected: (i) => setState(() => _tab = i),
+        onDestinationSelected: (i) {
+          ScaffoldMessenger.of(context).clearSnackBars(); // it would cover the list buttons
+          setState(() => _tab = i);
+        },
         destinations: [
           NavigationDestination(icon: const Icon(Icons.calculate_outlined), label: tr('calculators')),
           NavigationDestination(icon: const Icon(Icons.list_alt), label: tr('my_list')),
@@ -236,7 +238,7 @@ class _CalcPageState extends State<CalcPage> {
               TextField(
                 controller: _ctrls[f.key],
                 keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9.]'))],
+                inputFormatters: numberInput,
                 decoration: InputDecoration(labelText: fieldLabel(f, _metric)),
                 onChanged: (t) {
                   final v = double.tryParse(t);
@@ -275,7 +277,7 @@ class _CalcPageState extends State<CalcPage> {
             onPressed: () async {
               await SavedList.add(SavedItem(nameOf(widget.calc), _lines(), DateTime.now()));
               if (!context.mounted) return;
-              ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(tr('added'))));
+              showNote(context, tr('added'));
             },
           ),
           const SizedBox(height: 12),
@@ -302,13 +304,13 @@ class _SavedListViewState extends State<SavedListView> {
     doc.addPage(pw.MultiPage(
       textDirection: Strings.isArabic ? pw.TextDirection.rtl : pw.TextDirection.ltr,
       build: (_) => [
-        pw.Header(level: 0, text: '${appTitle(config)} · ${tr('qty_list')}'),
+        pw.Header(level: 0, child: pdfText('${appTitle(config)} · ${tr('qty_list')}', style: const pw.TextStyle(fontSize: 18))),
         for (final i in _items) ...[
-          pw.Text(i.title, style: pw.TextStyle(fontWeight: pw.FontWeight.bold)),
-          for (final l in i.lines) pw.Text(l),
+          pdfText(i.title, style: pw.TextStyle(fontWeight: pw.FontWeight.bold)),
+          for (final l in i.lines) pdfText(l),
           pw.SizedBox(height: 10),
         ],
-        pw.Text(tr('guidance'), style: const pw.TextStyle(fontSize: 9)),
+        pdfText(tr('guidance'), style: const pw.TextStyle(fontSize: 9)),
       ],
     ));
     await sharePdf(await doc.save(), 'quantity-list.pdf');
@@ -354,7 +356,8 @@ class _SavedListViewState extends State<SavedListView> {
             TextButton.icon(
               icon: const Icon(Icons.delete_outline),
               label: Text(tr('clear')),
-              onPressed: () {
+              onPressed: () async {
+                if (!await confirmDelete(context)) return;
                 setState(() => _items = []);
                 SavedList.save(_items);
               },

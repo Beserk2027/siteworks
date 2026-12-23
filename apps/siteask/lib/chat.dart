@@ -85,16 +85,12 @@ class _ChatPageState extends State<ChatPage> {
     doc.addPage(pw.MultiPage(
       textDirection: ar ? pw.TextDirection.rtl : pw.TextDirection.ltr,
       build: (_) => [
-        pw.Header(level: 0, text: '${widget.expert.name(ar)}: ${_chat.title}'),
-        for (final m in _chat.messages)
-          pw.Padding(
-            padding: const pw.EdgeInsets.only(bottom: 10),
-            child: pw.Column(crossAxisAlignment: pw.CrossAxisAlignment.start, children: [
-              pw.Text(m.role == 'user' ? (ar ? 'السؤال' : 'Question') : 'SiteAsk',
-                  style: pw.TextStyle(fontWeight: pw.FontWeight.bold)),
-              pw.Text(m.text, textDirection: _rtl(m.text) ? pw.TextDirection.rtl : pw.TextDirection.ltr),
-            ]),
-          ),
+        pw.Header(level: 0, child: pdfText('${widget.expert.name(ar)}: ${_chat.title}', style: const pw.TextStyle(fontSize: 18))),
+        for (final m in _chat.messages) ...[
+          pdfText(m.role == 'user' ? (ar ? 'السؤال' : 'Question') : 'SiteAsk', style: pw.TextStyle(fontWeight: pw.FontWeight.bold)),
+          for (final l in m.text.split('\n')) pdfText(l),
+          pw.SizedBox(height: 10),
+        ],
       ],
     ));
     await sharePdf(await doc.save(), 'siteask-${_chat.id}.pdf');
@@ -239,7 +235,7 @@ class _Bubble extends StatelessWidget {
                   icon: const Icon(Icons.copy, size: 18),
                   onPressed: () {
                     Clipboard.setData(ClipboardData(text: _plain(message.text)));
-                    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(tr('copied'))));
+                    showNote(context, tr('copied'));
                   },
                 ),
                 IconButton(

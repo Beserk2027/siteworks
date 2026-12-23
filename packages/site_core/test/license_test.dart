@@ -7,6 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:site_core/site_core.dart';
 
 const config = AppConfig(
+  appId: 'test',
   appName: 'Test',
   appNameAr: 'Test',
   seedColor: 0xFF1565C0,

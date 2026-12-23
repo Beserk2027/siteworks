@@ -1,0 +1,86 @@
+{
+ "sitequote": [
+  ["Tap New quote and type the client's name", "اضغط «عرض جديد» واكتب اسم العميل"],
+  ["Tap + to add each item with its quantity and rate", "اضغط + لإضافة كل بند مع الكمية والسعر"],
+  ["Set the discount and VAT. The total updates by itself", "حدد الخصم والضريبة، ويُحسب الإجمالي تلقائياً"],
+  ["Tap PDF to get the quotation and send it on WhatsApp", "اضغط PDF لإنشاء العرض وإرساله عبر واتساب"]
+ ],
+ "punchpro": [
+  ["Open a project. The floor plan shows every item as a pin", "افتح المشروع، ويعرض المخطط كل ملاحظة كعلامة"],
+  ["Tap + and write what is wrong. The trade is suggested for you", "اضغط + واكتب المشكلة، وسيُقترح التخصص المسؤول"],
+  ["Choose the priority, add a photo and tap the plan to place the pin", "اختر الأولوية وأضف صورة واضغط على المخطط لتحديد المكان"],
+  ["Tap the PDF button to share the handover report", "اضغط زر PDF لمشاركة تقرير التسليم"]
+ ],
+ "crewclock": [
+  ["Choose the site and tap Mark all present", "اختر الموقع واضغط «تسجيل حضور الجميع»"],
+  ["Tap a name to change it to absent. Use the dots for half day, leave or overtime", "اضغط الاسم لتغييره إلى غائب، والنقاط لنصف يوم أو إجازة أو إضافي"],
+  ["Add workers with their trade and daily wage", "أضف العمال مع المهنة والأجر اليومي"],
+  ["Open Reports for the month's days, overtime and pay, then share it", "افتح التقارير لأيام الشهر والإضافي والأجور ثم شاركها"]
+ ],
+ "sitebook": [
+  ["Open your site and tap Today", "افتح موقعك واضغط «اليوم»"],
+  ["Pick the weather and set the crew. Yesterday's crew is filled in already", "اختر الطقس وحدد العمالة، وعمالة أمس معبأة مسبقاً"],
+  ["Write or dictate the work done, then add photos", "اكتب الأعمال المنجزة أو أملها صوتياً ثم أضف الصور"],
+  ["Tap the PDF button to send the client a progress report", "اضغط زر PDF لإرسال تقرير التقدم إلى العميل"]
+ ],
+ "siteask": [
+  ["Pick the expert you need", "اختر الخبير الذي تحتاجه"],
+  ["Type your request in English or Arabic and send it", "اكتب طلبك بالعربية أو الإنجليزية وأرسله"],
+  ["Read the answer, then copy it or share it to WhatsApp or email", "اقرأ الإجابة ثم انسخها أو شاركها عبر واتساب أو البريد"],
+  ["Check prices, laws and safety advice before you use them", "تحقق من الأسعار والقوانين ونصائح السلامة قبل استخدامها"]
+ ],
+ "globeline": [
+  ["Read the latest stories. Tap a topic to filter them", "اقرأ أحدث الأخبار واضغط على موضوع لتصفيتها"],
+  ["Open Top stories to compare how different outlets report the same story", "افتح أبرز القصص لمقارنة تغطية المصادر للقصة نفسها"],
+  ["Tap the bookmark to save a story for later", "اضغط العلامة لحفظ القصة لوقت لاحق"],
+  ["Open Social to reach the accounts you follow in one tap", "افتح التواصل للوصول إلى حساباتك بلمسة"]
+ ],
+ "healthkitchen": [
+  ["Open My health and tick your conditions", "افتح «صحتي» وحدد حالاتك"],
+  ["Recipes now show which dishes fit you, and why", "تعرض الوصفات الآن ما يناسبك ولماذا"],
+  ["Open a recipe to watch the cooking video or read the steps", "افتح الوصفة لمشاهدة فيديو الطبخ أو قراءة الخطوات"],
+  ["Tap Plan my week to fill your meal plan", "اضغط «خطط أسبوعي» لتعبئة خطة الوجبات"],
+  ["Open Shopping for the ingredients you need to buy", "افتح التسوق لمعرفة المكونات التي تحتاج شراءها"]
+ ],
+ "buildcalc": [
+  ["Find the calculator by name, or pick a category", "ابحث عن الحاسبة بالاسم أو اختر الفئة"],
+  ["Type your sizes. The materials update as you type", "اكتب المقاسات، وتُحسب المواد أثناء الكتابة"],
+  ["Tap Add to list to keep the result", "اضغط «أضف إلى القائمة» لحفظ النتيجة"],
+  ["Open My list to share everything as text or PDF", "افتح قائمتي لمشاركة كل النتائج كنص أو PDF"]
+ ],
+ "converter": [
+  ["Pick what to convert and type the value", "اختر نوع التحويل واكتب القيمة"],
+  ["Open Steel for bar weights and sheet gauges", "افتح الحديد لأوزان القضبان وسماكات الصاج"],
+  ["Open Cargo and type the carton size to see how many fit in a container", "افتح الشحن واكتب مقاس الكرتون لمعرفة العدد في الحاوية"],
+  ["Open Terms to see who pays and who carries the risk", "افتح الشروط لمعرفة من يدفع ومن يتحمل المخاطر"]
+ ],
+ "sitesafe": [
+  ["Read today's talk to the crew. Add the names below it", "اقرأ حديث اليوم على العمال وأضف الأسماء أسفله"],
+  ["Share the attendance sheet for signing", "شارك كشف الحضور للتوقيع"],
+  ["Open Checklists and mark each point OK or Not OK", "افتح قوائم الفحص وحدد كل نقطة سليم أو غير سليم"],
+  ["Report a near miss or incident with a photo", "سجّل حادثاً وشيكاً أو حادثاً مع صورة"]
+ ],
+ "toolpick": [
+  ["Choose the tool you want to buy", "اختر الأداة التي تريد شراءها"],
+  ["Say how often you will use it. The right specs change with it", "حدد كم مرة ستستخدمها، وتتغير المواصفات المناسبة"],
+  ["Search a store with those specs in one tap", "ابحث في المتجر بهذه المواصفات بلمسة"],
+  ["Use Rent or buy to see which is cheaper for you", "استخدم «استئجار أم شراء» لمعرفة الأوفر لك"]
+ ],
+ "pricewatch": [
+  ["Tap Log a price each time a supplier quotes you", "اضغط «تسجيل سعر» عند كل عرض من مورد"],
+  ["The cheapest recent supplier shows under each material", "يظهر أرخص مورد مؤخراً تحت كل مادة"],
+  ["Tap a material to see how its price moved", "اضغط على المادة لترى كيف تغير سعرها"]
+ ],
+ "tradedocs": [
+  ["Tap New document and choose the type", "اضغط «مستند جديد» واختر النوع"],
+  ["Fill in the buyer, ports and goods", "عبئ المشتري والموانئ والبضائع"],
+  ["Use the copy button to turn an invoice into a packing list", "استخدم زر النسخ لتحويل الفاتورة إلى قائمة تعبئة"],
+  ["Tap PDF to share it. HS codes and Landed cost have their own tabs", "اضغط PDF للمشاركة، ولرموز HS والتكلفة عند الوصول تبويبات خاصة"]
+ ],
+ "hikaya": [
+  ["Browse the dramas or pick a genre", "تصفح المسلسلات أو اختر النوع"],
+  ["Open a series to watch its trailer and free episodes", "افتح المسلسل لمشاهدة الإعلان والحلقات المجانية"],
+  ["Tap the bookmark to keep it in My list", "اضغط العلامة لحفظه في قائمتي"],
+  ["Are you a creator? Open Creators to publish your own series", "هل أنت مبدع؟ افتح «للمبدعين» لنشر مسلسلك"]
+ ]
+}

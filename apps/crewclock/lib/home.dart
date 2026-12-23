@@ -1,5 +1,4 @@
-import 'package:flutter/services.dart';
-import 'package:intl/intl.dart';
+import 'package:intl/intl.dart' hide TextDirection;
 import 'package:material_ui/material_ui.dart';
 import 'package:pdf/widgets.dart' as pw;
 import 'package:site_core/site_core.dart';
@@ -15,16 +14,16 @@ const _s = {
     'phone': 'Phone', 'no_workers': 'Add your crew first. Then mark attendance each day in a few taps.', 'month': 'Month',
     'days': 'Days', 'pay': 'Pay', 'total': 'Total', 'share_csv': 'Share as spreadsheet (CSV)', 'pdf': 'PDF', 'hours_day': 'Normal hours per day',
     'ot_mult': 'Overtime rate (× hourly)', 'off_day': 'Weekly day off', 'off_mult': 'Day-off work rate (×)', 'currency': 'Currency code',
-    'all_sites': 'All sites', 'not_marked': 'Not marked', 'inactive': 'Inactive',
+    'all_sites': 'All sites', 'ot_h': 'OT h', 'h': 'h', 'id': 'ID', 'not_marked': 'Not marked', 'inactive': 'Inactive',
   },
   'ar': {
     'today': 'الحضور', 'workers': 'العمال', 'reports': 'التقارير', 'rules': 'قواعد الأجور', 'site': 'الموقع', 'add_site': 'إضافة موقع',
-    'site_name': 'اسم الموقع', 'all_present': 'تحضير الجميع', 'present': 'حاضر', 'half': 'نصف يوم', 'absent': 'غائب', 'leave': 'إجازة',
+    'site_name': 'اسم الموقع', 'all_present': 'تسجيل حضور الجميع', 'present': 'حاضر', 'half': 'نصف يوم', 'absent': 'غائب', 'leave': 'إجازة',
     'ot': 'ساعات العمل الإضافي', 'add_worker': 'إضافة عامل', 'name': 'الاسم', 'badge': 'رقم الهوية / البطاقة', 'trade': 'المهنة', 'wage': 'الأجر اليومي',
     'phone': 'الهاتف', 'no_workers': 'أضف فريقك أولاً، ثم سجّل الحضور يومياً بضغطات قليلة.', 'month': 'الشهر',
     'days': 'الأيام', 'pay': 'الأجر', 'total': 'الإجمالي', 'share_csv': 'مشاركة كجدول (CSV)', 'pdf': 'PDF', 'hours_day': 'ساعات العمل اليومية',
     'ot_mult': 'معدل الإضافي (× أجر الساعة)', 'off_day': 'يوم الراحة الأسبوعي', 'off_mult': 'معدل العمل يوم الراحة (×)', 'currency': 'رمز العملة',
-    'all_sites': 'كل المواقع', 'not_marked': 'لم يسجل', 'inactive': 'غير نشط',
+    'all_sites': 'كل المواقع', 'ot_h': 'ساعات إضافية', 'h': 'س', 'id': 'الرقم', 'not_marked': 'لم يُسجَّل', 'inactive': 'غير نشط',
   },
 };
 
@@ -133,7 +132,7 @@ class _AttendanceViewState extends State<AttendanceView> {
               final d = await showDatePicker(context: context, firstDate: DateTime(2020), lastDate: DateTime(2100), initialDate: _day);
               if (d != null) setState(() => _day = d);
             },
-            child: Text(DateFormat.yMMMEd().format(_day)),
+            child: Text(localDate(DateFormat.yMMMEd, _day)),
           ),
         ),
         IconButton(icon: const Icon(Icons.chevron_right), onPressed: () => setState(() => _day = _day.add(const Duration(days: 1)))),
@@ -182,7 +181,7 @@ class _AttendanceViewState extends State<AttendanceView> {
                 title: Text(w.name),
                 subtitle: Text([
                   e == null ? tr('not_marked') : labels[e.mark]!,
-                  if (e != null && e.ot > 0) '+${_n(e.ot)}h',
+                  if (e != null && e.ot > 0) '+${_n(e.ot)} ${tr('h')}',
                   if (e != null && e.site.isNotEmpty && e.site != _site) e.site,
                 ].join(' · ')),
                 trailing: PopupMenuButton<Object>(
@@ -197,7 +196,7 @@ class _AttendanceViewState extends State<AttendanceView> {
                           content: TextField(
                             controller: c,
                             keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                            inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9.]'))],
+                            inputFormatters: numberInput,
                             decoration: InputDecoration(labelText: tr('ot')),
                           ),
                           actions: [FilledButton(onPressed: () => Navigator.pop(x, double.tryParse(c.text) ?? 0), child: Text(tr('save')))],
@@ -252,7 +251,9 @@ class _WorkersViewState extends State<WorkersView> {
                   padding: const EdgeInsets.only(bottom: 8),
                   child: TextField(
                     controller: f[k],
-                    keyboardType: k == 'wage' ? const TextInputType.numberWithOptions(decimal: true) : null,
+                    keyboardType: switch (k) { 'wage' => const TextInputType.numberWithOptions(decimal: true), 'phone' => TextInputType.phone, _ => null },
+                    inputFormatters: k == 'wage' ? numberInput : null,
+                    textDirection: k == 'phone' ? TextDirection.ltr : null,
                     decoration: InputDecoration(labelText: tr(k)),
                   ),
                 ),
@@ -260,13 +261,13 @@ class _WorkersViewState extends State<WorkersView> {
                 SwitchListTile(value: !active, title: Text(tr('inactive')), onChanged: (v) => set(() => active = !v)),
             ]),
           ),
-          actions: [FilledButton(onPressed: () => Navigator.pop(c, true), child: Text(tr('save')))],
+          actions: [SaveButton(field: f['name']!, onPressed: () => Navigator.pop(c, true))],
         ),
       ),
     );
     if (ok != true) return;
     x
-      ..name = f['name']!.text
+      ..name = f['name']!.text.trim()
       ..badge = f['badge']!.text
       ..trade = f['trade']!.text
       ..dailyWage = double.tryParse(f['wage']!.text) ?? 0
@@ -326,12 +327,12 @@ class _ReportsViewState extends State<ReportsView> {
     final sum = summarize(Repo.entries(), ws, r, from, to, site: _site);
     final total = sum.values.fold<double>(0, (a, b) => a + b.pay);
     final rows = _rows(sum, ws);
-    final header = ['Name', 'ID', 'Days', 'Absent', 'Leave', 'OT h', 'Pay (${r.currency})'];
-    final title = '${DateFormat.yMMMM().format(_month)}${_site == null ? '' : ' · $_site'}';
+    final header = [for (final k in ['name', 'id', 'days', 'absent', 'leave', 'ot_h', 'pay']) k == 'pay' ? '${tr(k)} (${r.currency})' : tr(k)];
+    final title = '${localDate(DateFormat.yMMMM, _month)}${_site == null ? '' : ' · $_site'}';
     return ListView(padding: const EdgeInsets.all(12), children: [
       Row(children: [
         IconButton(icon: const Icon(Icons.chevron_left), onPressed: () => setState(() => _month = DateTime(_month.year, _month.month - 1))),
-        Expanded(child: Text(DateFormat.yMMMM().format(_month), textAlign: TextAlign.center, style: Theme.of(context).textTheme.titleMedium)),
+        Expanded(child: Text(localDate(DateFormat.yMMMM, _month), textAlign: TextAlign.center, style: Theme.of(context).textTheme.titleMedium)),
         IconButton(icon: const Icon(Icons.chevron_right), onPressed: () => setState(() => _month = DateTime(_month.year, _month.month + 1))),
       ]),
       DropdownButtonFormField<String?>(
@@ -348,7 +349,7 @@ class _ReportsViewState extends State<ReportsView> {
           rows: [for (final row in rows) DataRow(cells: [for (final c in row) DataCell(Text(c))])],
         ),
       ),
-      ListTile(title: Text(tr('total')), trailing: Text('${r.currency} ${NumberFormat('#,##0.00').format(total)}', style: Theme.of(context).textTheme.titleMedium)),
+      ListTile(title: Text(tr('total')), trailing: Text(ltr('${r.currency} ${NumberFormat('#,##0.00').format(total)}'), style: Theme.of(context).textTheme.titleMedium)),
       OverflowBar(alignment: MainAxisAlignment.center, children: [
         TextButton.icon(
           icon: const Icon(Icons.table_view_outlined),
@@ -361,11 +362,12 @@ class _ReportsViewState extends State<ReportsView> {
           onPressed: () async {
             final doc = pw.Document(theme: await PdfFonts.theme());
             doc.addPage(pw.MultiPage(build: (_) => [
-                  pw.Header(text: 'Attendance and wages  ·  الحضور والأجور  ·  $title'),
-                  pw.TableHelper.fromTextArray(headers: header, data: rows, cellStyle: const pw.TextStyle(fontSize: 9)),
+                  pw.Header(text: pdfLine('Attendance and wages  ·  الحضور والأجور  ·  $title')),
+                  pw.TableHelper.fromTextArray(headers: [for (final h in ['Name\nالاسم', 'ID\nالرقم', 'Days\nالأيام', 'Absent\nغياب', 'Leave\nإجازة', 'OT hours\nساعات إضافية', 'Pay (${r.currency})\nالأجر']) pdfLine(h)], data: [for (final row in rows) [for (final c in row) pdfLine(c)]], cellStyle: const pw.TextStyle(fontSize: 9)),
                   pw.SizedBox(height: 8),
-                  pw.Text('Total: ${r.currency} ${NumberFormat('#,##0.00').format(total)}', style: pw.TextStyle(fontWeight: pw.FontWeight.bold)),
+                  pdfText('Total / الإجمالي: ${r.currency} ${NumberFormat('#,##0.00').format(total)}', style: pw.TextStyle(fontWeight: pw.FontWeight.bold)),
                   pw.Text('Rules: ${_n(r.hoursPerDay)} h/day, overtime ×${_n(r.otMultiplier)}, day off ×${_n(r.offDayMultiplier)}', style: const pw.TextStyle(fontSize: 8)),
+                  pdfText('القواعد: ${_n(r.hoursPerDay)} ساعات يومياً، الإضافي ×${_n(r.otMultiplier)}، يوم الراحة ×${_n(r.offDayMultiplier)}', style: const pw.TextStyle(fontSize: 8)),
                 ]));
             await sharePdf(await doc.save(), 'attendance-$from.pdf');
           },
@@ -389,6 +391,7 @@ class _RulesPageState extends State<RulesPage> {
         child: TextFormField(
           initialValue: _n(v),
           keyboardType: const TextInputType.numberWithOptions(decimal: true),
+          inputFormatters: numberInput,
           decoration: InputDecoration(labelText: tr(label)),
           onChanged: (t) {
             on(double.tryParse(t) ?? v);
@@ -399,7 +402,7 @@ class _RulesPageState extends State<RulesPage> {
 
   @override
   Widget build(BuildContext context) {
-    final days = List.generate(7, (i) => DateFormat.EEEE().format(DateTime(2024, 1, 1 + i)));
+    final days = List.generate(7, (i) => localDate(DateFormat.EEEE, DateTime(2024, 1, 1 + i)));
     return SiteScaffold(
       config: config,
       showSettings: false,

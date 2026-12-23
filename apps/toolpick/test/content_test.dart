@@ -13,4 +13,14 @@ void main() {
     expect(r.rentPerYear, 800);
     expect(r.breakEvenDays, closeTo(11.25, 1e-9));
   });
+  test('every spec value has Arabic wording', () {
+    for (final g in guides) {
+      for (final s in g.specs) {
+        for (final v in [s.$3, s.$4]) {
+          if (v == 'SDS-plus') continue;
+          expect(specValue(v, true), contains(RegExp('[\u0600-\u06FF]')), reason: '${g.en}: $v');
+        }
+      }
+    }
+  });
 }

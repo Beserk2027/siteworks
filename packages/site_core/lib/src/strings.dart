@@ -1,5 +1,7 @@
 import 'package:flutter/widgets.dart';
+import 'package:intl/intl.dart' show DateFormat;
 
+import 'input.dart';
 import 'settings.dart';
 
 /// Minimal two-language string table. Each app registers its own strings with
@@ -42,6 +44,14 @@ class Strings {
       'free_limit': 'You have reached the free limit. Unlock the full version to continue.',
       'full_version': 'Full version',
       'unlocked': 'Unlocked',
+      'how_to': 'How to use',
+      'read_steps': 'Or read the steps',
+      'video_offline': 'The video needs an internet connection. You can read the steps below.',
+      'try_again': 'Try again',
+      'play': 'Play video',
+      'pause': 'Pause video',
+      'delete_ask': 'Delete this?',
+      'delete_note': 'It cannot be brought back.',
     },
     'ar': {
       'settings': 'الإعدادات',
@@ -79,6 +89,14 @@ class Strings {
       'free_limit': 'وصلت إلى الحد المجاني. افتح النسخة الكاملة للمتابعة.',
       'full_version': 'النسخة الكاملة',
       'unlocked': 'مفعّلة',
+      'how_to': 'طريقة الاستخدام',
+      'read_steps': 'أو اقرأ الخطوات',
+      'video_offline': 'يحتاج الفيديو إلى الإنترنت. يمكنك قراءة الخطوات أدناه.',
+      'try_again': 'حاول مرة أخرى',
+      'play': 'تشغيل الفيديو',
+      'pause': 'إيقاف الفيديو',
+      'delete_ask': 'هل تريد الحذف؟',
+      'delete_note': 'لا يمكن استرجاعه بعد الحذف.',
     },
   };
 
@@ -96,6 +114,22 @@ class Strings {
   static TextDirection get direction =>
       isArabic ? TextDirection.rtl : TextDirection.ltr;
 }
+
+/// A date in the chosen language, for example `localDate(DateFormat.yMMMd, d)`.
+/// Digits stay 0-9 so they match the other numbers in the apps.
+String localDate(DateFormat Function([String?]) style, DateTime date, {bool time = false}) {
+  final f = style(Settings.instance.languageCode);
+  if (time) f.add_Hm();
+  return latinDigits(f.format(date));
+}
+
+/// A counted noun in Arabic: مصدر واحد, مصدران, 3 مصادر, 11 مصدراً.
+String arabicCount(int n, {required String one, required String two, required String few, required String many}) =>
+    switch (n) { 1 => one, 2 => two, _ => n % 100 >= 3 && n % 100 <= 10 ? '$n $few' : '$n $many' };
+
+/// Keeps a value and its Latin unit in reading order inside Arabic text:
+/// without it "12 kg" is shown as "kg 12".
+String ltr(String text) => Strings.isArabic ? '\u2066$text\u2069' : text;
 
 /// Short alias used throughout the apps.
 String tr(String key) => Strings.get(key);

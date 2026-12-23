@@ -8,15 +8,15 @@ import 'main.dart';
 
 const _s = {
   'en': {
-    'market': 'Market', 'mine': 'My prices', 'suppliers': 'Suppliers', 'no_market': 'Market prices will appear here once the monthly price file is online.',
+    'market': 'Market', 'mine': 'My prices', 'suppliers': 'Suppliers', 'no_market': 'Connect to the internet to see the latest market prices.',
     'm1': '1 month', 'y1': '12 months', 'add_price': 'Log a price', 'material': 'Material', 'supplier': 'Supplier', 'price': 'Price', 'unit': 'Unit',
     'no_mine': 'Log the prices suppliers quote you. You will see how each material moves and who is cheapest.', 'cheapest': 'Cheapest recent',
     'no_suppliers': 'No suppliers listed yet.', 'advertise': 'List your business here', 'featured': 'Featured', 'call': 'Call', 'source': 'Source',
   },
   'ar': {
-    'market': 'السوق', 'mine': 'أسعاري', 'suppliers': 'الموردون', 'no_market': 'ستظهر أسعار السوق هنا عند نشر ملف الأسعار الشهري.',
+    'market': 'السوق', 'mine': 'أسعاري', 'suppliers': 'الموردون', 'no_market': 'اتصل بالإنترنت لعرض أحدث أسعار السوق.',
     'm1': 'شهر', 'y1': '12 شهراً', 'add_price': 'تسجيل سعر', 'material': 'المادة', 'supplier': 'المورد', 'price': 'السعر', 'unit': 'الوحدة',
-    'no_mine': 'سجّل الأسعار التي يعرضها عليك الموردون لترى تغير كل مادة ومن الأرخص.', 'cheapest': 'الأرخص مؤخراً',
+    'no_mine': 'سجّل الأسعار التي يعرضها عليك الموردون لترى تغيّر سعر كل مادة ومَن الأرخص.', 'cheapest': 'الأرخص مؤخراً',
     'no_suppliers': 'لا يوجد موردون بعد.', 'advertise': 'أضف نشاطك التجاري هنا', 'featured': 'مميز', 'call': 'اتصال', 'source': 'المصدر',
   },
 };
@@ -43,7 +43,7 @@ class _HomePageState extends State<HomePage> {
 
   @override
   Widget build(BuildContext context) {
-    final pages = [const MarketView(), const MineView(), const SuppliersView()];
+    final pages = [MarketView(feed: marketFeed.data), const MineView(), SuppliersView(feed: directory.data)];
     return SiteScaffold(
       config: config,
       body: pages[_tab],
@@ -60,14 +60,16 @@ class _HomePageState extends State<HomePage> {
   }
 }
 
-String _pct(double? v) => v == null ? '—' : '${v >= 0 ? '+' : ''}${v.toStringAsFixed(1)}%';
+String _pct(double? v) => v == null ? '—' : '\u200E${v >= 0 ? '+' : ''}${v.toStringAsFixed(1)}%';
 Color? _pctColor(double? v) => v == null ? null : (v >= 0 ? Colors.red.shade700 : Colors.green.shade700);
 
 class MarketView extends StatelessWidget {
-  const MarketView({super.key});
+  const MarketView({super.key, required this.feed});
+  final Map<String, dynamic> feed;
+
   @override
   Widget build(BuildContext context) {
-    final list = Series.parse(marketFeed.data);
+    final list = Series.parse(feed);
     if (list.isEmpty) return Center(child: Padding(padding: const EdgeInsets.all(24), child: Text(tr('no_market'), textAlign: TextAlign.center)));
     final ar = Strings.isArabic;
     return ListView(children: [
@@ -76,14 +78,14 @@ class MarketView extends StatelessWidget {
           title: Text(ar && s.ar.isNotEmpty ? s.ar : s.en),
           subtitle: SizedBox(height: 32, child: Sparkline(values: [for (final p in s.points.skip(s.points.length > 24 ? s.points.length - 24 : 0)) p.$2])),
           trailing: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.end, children: [
-            Text('${_nf.format(s.latest ?? 0)} ${s.unit}'),
+            Text(ltr('${_nf.format(s.latest ?? 0)} ${s.unit}')),
             Text('${tr('m1')} ${_pct(s.change(1))}', style: TextStyle(fontSize: 12, color: _pctColor(s.change(1)))),
             Text('${tr('y1')} ${_pct(s.change(12))}', style: TextStyle(fontSize: 12, color: _pctColor(s.change(12)))),
           ]),
         ),
       Padding(
         padding: const EdgeInsets.all(16),
-        child: Text('${tr('source')}: ${marketFeed.data['source']}', style: Theme.of(context).textTheme.bodySmall),
+        child: Text('${tr('source')}: ${feed['source']}', style: Theme.of(context).textTheme.bodySmall),
       ),
     ]);
   }
@@ -145,12 +147,13 @@ class _MineViewState extends State<MineView> {
                 child: TextField(
                   controller: f[k],
                   keyboardType: k == 'price' ? const TextInputType.numberWithOptions(decimal: true) : null,
+                  inputFormatters: k == 'price' ? numberInput : null,
                   decoration: InputDecoration(labelText: tr(k)),
                 ),
               ),
           ]),
         ),
-        actions: [FilledButton(onPressed: () => Navigator.pop(c, true), child: Text(tr('save')))],
+        actions: [SaveButton(field: f['material']!, onPressed: () => Navigator.pop(c, true))],
       ),
     );
     if (ok != true || f['material']!.text.trim().isEmpty) return;
@@ -174,7 +177,7 @@ class _MineViewState extends State<MineView> {
                     subtitle: Builder(builder: (context) {
                       final recent = e.value.where((x) => DateTime.now().difference(x.date).inDays < 90).toList()..sort((a, b) => a.price.compareTo(b.price));
                       final best = recent.isEmpty ? e.value.first : recent.first;
-                      return Text('${tr('cheapest')}: ${_nf.format(best.price)} ${best.unit} · ${best.supplier}');
+                      return Text('${tr('cheapest')}: ${ltr('${_nf.format(best.price)} ${best.unit}')} · ${best.supplier}');
                     }),
                     children: [
                       if (e.value.length > 1)
@@ -185,11 +188,12 @@ class _MineViewState extends State<MineView> {
                       for (final x in e.value)
                         ListTile(
                           dense: true,
-                          title: Text('${_nf.format(x.price)} ${x.unit}'),
-                          subtitle: Text('${x.supplier} · ${DateFormat.yMMMd().format(x.date)}'),
+                          title: Text(ltr('${_nf.format(x.price)} ${x.unit}')),
+                          subtitle: Text('${x.supplier} · ${localDate(DateFormat.yMMMd, x.date)}'),
                           trailing: IconButton(
                             icon: const Icon(Icons.delete_outline),
                             onPressed: () async {
+                              if (!await confirmDelete(context)) return;
                               _all.remove(x);
                               await _log.save(_all.map((e) => e.toJson()).toList());
                               setState(() {});
@@ -211,12 +215,14 @@ class _MineViewState extends State<MineView> {
 }
 
 class SuppliersView extends StatelessWidget {
-  const SuppliersView({super.key});
+  const SuppliersView({super.key, required this.feed});
+  final Map<String, dynamic> feed;
+
   @override
   Widget build(BuildContext context) {
-    final list = ((directory.data['suppliers'] as List?) ?? []).cast<Map<String, dynamic>>().toList()
+    final list = ((feed['suppliers'] as List?) ?? []).cast<Map<String, dynamic>>().toList()
       ..sort((a, b) => ((b['featured'] == true) ? 1 : 0) - ((a['featured'] == true) ? 1 : 0));
-    final adUrl = directory.data['advertise_url'] as String? ?? '';
+    final adUrl = feed['advertise_url'] as String? ?? '';
     return ListView(children: [
       if (list.isEmpty) Padding(padding: const EdgeInsets.all(24), child: Text(tr('no_suppliers'), textAlign: TextAlign.center)),
       for (final s in list)

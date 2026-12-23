@@ -18,6 +18,32 @@ shutil.copytree(os.path.join(root, 'site', 'config'), os.path.join(out, 'config'
 for a in apps:
     shutil.copy(os.path.join(root, 'store', 'icons', f"{a['id']}-icon-512.png"), os.path.join(out, 'icons', f"{a['id']}.png"))
 
+# Pictures and videos made by tools/marketing. An app without some of them simply shows less.
+STORE = os.path.join(root, 'store')
+steps = json.load(open(os.path.join(root, 'packages', 'site_core', 'assets', 'howto.json'), encoding='utf-8'))
+buy = {k.rsplit('_', 1)[0]: v.get('buy_url') for k, v in json.load(open(os.path.join(root, 'site', 'config', 'licences.json'), encoding='utf-8')).items() if isinstance(v, dict)}
+media = {}
+
+
+def publish(src, *dst):
+    """Copies a store file into the site if it exists and returns its site path."""
+    src = os.path.join(STORE, *src)
+    if not os.path.exists(src):
+        return None
+    os.makedirs(os.path.join(out, *dst[:-1]), exist_ok=True)
+    shutil.copy(src, os.path.join(out, *dst))
+    return '/'.join(dst)
+
+
+for a in apps:
+    i = a['id']
+    media[i] = {
+        'banner': publish(('banners', f'{i}.png'), 'media', f'{i}-banner.png'),
+        'promo': publish(('videos', f'{i}-promo.mp4'), 'media', f'{i}-promo.mp4'),
+        'how': publish(('videos', f'{i}-how.mp4'), 'howto', f'{i}.mp4'),  # the apps play howto/<id>.mp4
+        'shots': [p for n in range(1, 9) if (p := publish(('screenshots', f'{i}-{n}.png'), 'media', f'{i}-{n}.png'))],
+    }
+
 STYLE = """
 body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Noto Sans,Noto Sans Arabic,sans-serif;margin:0;color:#1d2330;background:#f6f7f9}
 header{background:#1d2330;color:#fff;padding:40px 20px;text-align:center}
@@ -26,6 +52,11 @@ main{max-width:1000px;margin:0 auto;padding:24px 16px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
 .card{background:#fff;border-radius:14px;padding:18px;box-shadow:0 1px 3px rgba(0,0,0,.08);display:flex;flex-direction:column}
 .card img{width:56px;height:56px;border-radius:12px}
+.card .top{display:block;margin:-18px -18px 14px} .card .top img{width:100%;height:auto;aspect-ratio:1024/500;border-radius:14px 14px 0 0;display:block}
+video{width:100%;border-radius:14px;background:#1d2330;display:block}
+.shots{display:flex;gap:12px;overflow-x:auto;padding:4px 0 14px;scroll-snap-type:x proximity} .shots img{height:440px;width:auto;border-radius:12px;scroll-snap-align:start;box-shadow:0 1px 4px rgba(0,0,0,.18)}
+.how{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:24px;align-items:start} .how ol{margin:0;padding-inline-start:22px} .how li{margin-bottom:14px} @media(max-width:640px){.how{grid-template-columns:1fr}}
+h2.sec{font-size:22px;margin:32px 0 12px}
 .card h2{font-size:18px;margin:10px 0 2px} .ar{direction:rtl;text-align:right;color:#444}
 .tag{font-size:12px;background:#eef1f6;border-radius:99px;padding:2px 10px;align-self:flex-start;margin:6px 0}
 .card p{font-size:14px;line-height:1.5;margin:6px 0}
@@ -36,19 +67,22 @@ footer{text-align:center;font-size:13px;color:#667;padding:24px}
 article{background:#fff;border-radius:14px;padding:24px;line-height:1.6}
 """
 
-def page(title, body, lang='en'):
+def page(title, body, lang='en', head=''):
     return f"""<!DOCTYPE html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{html.escape(title)}</title><style>{STYLE}</style></head><body>{body}
+<title>{html.escape(title)}</title>{head}<style>{STYLE}</style></head><body>{body}
 <footer>Contact: <a href="mailto:{html.escape(email)}">{html.escape(email)}</a></footer></body></html>"""
 
 cards = []
 for a in apps:
     i = a['id']
-    cards.append(f"""<div class="card"><img src="icons/{i}.png" alt="">
+    pic = media[i]['banner']
+    top = f'<a class="top" href="about/{i}.html"><img src="{pic}" alt="{html.escape(a["name"])}" loading="lazy"></a>' if pic else f'<img src="icons/{i}.png" alt="">'
+    cards.append(f"""<div class="card">{top}
 <h2>{html.escape(a['name'])}</h2><div class="ar">{html.escape(a['ar'])}</div>
 <span class="tag">{html.escape(a['model'])}</span>
 <p>{html.escape(a['en_desc'])}</p><p class="ar">{html.escape(a['ar_desc'])}</p>
 <div class="btns"><a class="btn" href="{i}/">Open app · افتح</a>
+<a class="btn alt" href="about/{i}.html">See how it works · شاهد</a>
 {f'<a class="btn alt" href="{apk_base}/{i}.apk">Android APK</a>' if apk_base else ''}
 <a class="btn alt" href="privacy/{i}.html">Privacy</a></div></div>""")
 open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(page('SiteWorks apps', f"""
@@ -56,6 +90,27 @@ open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(page('SiteWor
 <main><div class="grid">{''.join(cards)}</div>
 <p style="font-size:14px;color:#556;margin-top:24px">Open any app in your browser, then choose "Install" or "Add to Home screen" to use it like a phone app, even offline.
 افتح أي تطبيق في المتصفح ثم اختر «تثبيت» أو «إضافة إلى الشاشة الرئيسية» لاستخدامه كتطبيق، حتى دون إنترنت.</p></main>"""))
+
+# One page per app: promo video, pictures, and how to use it (watch or read).
+os.makedirs(os.path.join(out, 'about'), exist_ok=True)
+for a in apps:
+    i, m = a['id'], media[a['id']]
+    E = html.escape
+    en = ''.join(f'<li>{E(s[0])}</li>' for s in steps.get(i, []))
+    ar = ''.join(f'<li>{E(s[1])}</li>' for s in steps.get(i, []))
+    poster = f' poster="../{m["banner"]}"' if m['banner'] else ''
+    how = f'<video controls playsinline preload="metadata" src="../{m["how"]}#t=0.5"></video>' if m['how'] else ''
+    body = f"""<header><h1>{E(a['name'])}</h1><p>{E(a['ar'])}</p></header><main>
+{f'<video controls playsinline preload="none"{poster} src="../{m["promo"]}"></video>' if m['promo'] else f'<img style="width:100%;border-radius:14px" src="../{m["banner"]}" alt="">' if m['banner'] else ''}
+<p style="font-size:17px;line-height:1.6">{E(a['en_desc'])}</p><p class="ar" style="font-size:17px;line-height:1.7">{E(a['ar_desc'])}</p>
+<div class="btns"><a class="btn" href="../{i}/">Open app · افتح التطبيق</a>
+{f'<a class="btn alt" href="{E(buy[i])}">Buy the full version · النسخة الكاملة</a>' if buy.get(i) else ''}
+{f'<a class="btn alt" href="{apk_base}/{i}.apk">Android APK</a>' if apk_base else ''}</div>
+{'<h2 class="sec">Pictures · صور</h2><div class="shots">' + ''.join(f'<img src="../{p}" alt="{E(a["name"])} screen" loading="lazy">' for p in m['shots']) + '</div>' if m['shots'] else ''}
+<h2 class="sec">How to use it · طريقة الاستخدام</h2><div class="how">{how}<div><ol>{en}</ol><ol class="ar">{ar}</ol></div></div>
+<p style="margin-top:28px"><a href="../">All apps · كل التطبيقات</a></p></main>"""
+    head = f'<meta name="description" content="{E(a["en_desc"])}"><meta property="og:title" content="{E(a["name"])}"><meta property="og:description" content="{E(a["en_desc"])}">'
+    open(os.path.join(out, 'about', f'{i}.html'), 'w', encoding='utf-8').write(page(a['name'], body, head=head))
 
 NETWORK = {
     'buildcalc': ['advertising (Google AdMob, Android app only)'],

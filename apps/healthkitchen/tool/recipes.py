@@ -61,7 +61,7 @@ rec('egg_muffins', 'Vegetable egg muffins', 'مافن البيض بالخضار'
 rec('green_smoothie', 'Green smoothie with banana and flax', 'سموذي أخضر بالموز وبذور الكتان', 'breakfast', 5, 1, [
     ('spinach', 30, 1, 'handful'), ('banana', 100, 1, 'piece'), ('almondmilk', 200, 200, 'ml'),
     ('flax', 10, 1, 'tbsp'), ('greekyog', 100, 0.5, 'cup')], [
-    ('Blend everything until smooth.', 'اخلط جميع المكونات في الخلاط حتى يصبح ناعماً.'),
+    ('Blend everything until smooth.', 'اخلط جميع المكونات في الخلاط حتى يصبح المزيج ناعماً.'),
     ('Drink straight away, or chill for 1 hour.', 'اشربه فوراً أو برّده ساعة.')])
 
 # ---------------- Main meals ----------------

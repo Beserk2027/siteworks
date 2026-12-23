@@ -94,8 +94,8 @@ final defaultExperts = <Expert>[
   Expert(
     id: 'translate',
     icon: 'translate',
-    en: 'Arabic ⇄ English',
-    ar: 'عربي ⇄ إنجليزي',
+    en: 'Arabic / English',
+    ar: 'عربي / إنجليزي',
     descEn: 'Business and technical translation',
     descAr: 'ترجمة تجارية وفنية',
     prompt: 'You translate between Arabic and English for construction and trading. Keep numbers, units and names exactly. Use the standard technical terms used in the Gulf. Output only the translation unless asked otherwise; if a term is ambiguous, add a one-line note.',

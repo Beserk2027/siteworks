@@ -32,6 +32,16 @@ const _t = {
     'share_list': 'Share list', 'uncheck_all': 'Untick all',
     'shop_partners': 'Shop healthy staples', 'day_total': 'Day total',
     'pro_name': 'Health Kitchen Pro', 'sponsored': 'Sponsored',
+    'watch_video': 'Watch how to cook it', 'video_choose': 'Cooking videos on YouTube',
+    'video_note': 'A video cook may use different amounts, or more salt, oil or sugar. The health check and nutrition are for the written recipe, so follow the amounts written here.',
+    'w1_title': 'Delicious food that fits your health',
+    'w1_body': 'Recipes for diabetes, blood pressure, heart, kidney, gout, coeliac, weight, pregnancy and more. Real food the whole family will enjoy.',
+    'w2_title': 'Know why every dish fits',
+    'w2_body': 'Tick your conditions once. Each recipe shows its sugar, salt, fat, potassium and more, with a clear tick or warning based on NHS, CDC and WHO guidance.',
+    'w3_title': 'Watch it, cook it, plan your week',
+    'w3_body': 'Watch how to cook each dish or follow the written steps. Plan the week in one tap and get the shopping list ready.',
+    'next': 'Next', 'get_started': 'Get started', 'skip': 'Skip',
+    'photo': 'Photo', 'photo_note': 'Serving suggestion. The photo may differ slightly from this recipe.',
   },
   'ar': {
     'recipes': 'الوصفات', 'my_health': 'صحتي', 'planner': 'خطة الوجبات', 'shopping': 'التسوق',
@@ -64,6 +74,16 @@ const _t = {
     'share_list': 'مشاركة القائمة', 'uncheck_all': 'إلغاء كل العلامات',
     'shop_partners': 'تسوّق المنتجات الصحية', 'day_total': 'إجمالي اليوم',
     'pro_name': 'مطبخ الصحة برو', 'sponsored': 'برعاية',
+    'watch_video': 'شاهد طريقة التحضير', 'video_choose': 'فيديوهات الطبخ على يوتيوب',
+    'video_note': 'قد يستخدم الطاهي في الفيديو كميات مختلفة أو ملحاً أو زيتاً أو سكراً أكثر. الفحص الصحي والقيم الغذائية خاصة بالوصفة المكتوبة، لذا اتبع الكميات المكتوبة هنا.',
+    'w1_title': 'طعام لذيذ يناسب صحتك',
+    'w1_body': 'وصفات لمرضى السكري والضغط والقلب والكلى والنقرس والسيلياك والوزن والحمل وغيرها. طعام حقيقي تحبه العائلة كلها.',
+    'w2_title': 'اعرف لماذا يناسبك كل طبق',
+    'w2_body': 'اختر حالاتك مرة واحدة. تعرض كل وصفة السكر والملح والدهون والبوتاسيوم وغيرها، مع علامة واضحة أو تنبيه وفق إرشادات NHS وCDC ومنظمة الصحة العالمية.',
+    'w3_title': 'شاهد، اطبخ، وخطط أسبوعك',
+    'w3_body': 'شاهد طريقة تحضير كل طبق أو اتبع الخطوات المكتوبة. خطط أسبوعك بلمسة واحدة واحصل على قائمة التسوق جاهزة.',
+    'next': 'التالي', 'get_started': 'ابدأ الآن', 'skip': 'تخطي',
+    'photo': 'صورة', 'photo_note': 'اقتراح للتقديم. قد تختلف الصورة قليلاً عن هذه الوصفة.',
   },
 };
 
@@ -86,6 +106,17 @@ const _units = {
          'can': 'can', 'handful': 'handful', 'g': 'g', 'ml': 'ml'},
   'ar': {'tsp': 'ملعقة صغيرة', 'tbsp': 'ملعقة كبيرة', 'cup': 'كوب', 'piece': '×', 'clove': 'فص', 'pinch': 'رشة',
          'can': 'علبة', 'handful': 'حفنة', 'g': 'غ', 'ml': 'مل'},
+};
+
+/// One, two and three to ten of each kitchen measure in Arabic.
+const unitCounts = {
+  'tsp': ('ملعقة صغيرة', 'ملعقتان صغيرتان', 'ملاعق صغيرة'),
+  'tbsp': ('ملعقة كبيرة', 'ملعقتان كبيرتان', 'ملاعق كبيرة'),
+  'cup': ('كوباً', 'كوبان', 'أكواب'),
+  'clove': ('فصاً', 'فصّان', 'فصوص'),
+  'pinch': ('رشة', 'رشتان', 'رشات'),
+  'can': ('علبة', 'علبتان', 'علب'),
+  'handful': ('حفنة', 'حفنتان', 'حفنات'),
 };
 
 String unitName(String u) => _units[Strings.isArabic ? 'ar' : 'en']![u] ?? u;

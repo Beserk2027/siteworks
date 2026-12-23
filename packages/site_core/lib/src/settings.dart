@@ -15,7 +15,9 @@ class Settings extends ChangeNotifier {
 
   final SharedPreferences _prefs;
 
-  String get languageCode => _prefs.getString('lang') ?? 'en';
+  /// The chosen language. Until one is chosen the app follows the device.
+  String get languageCode =>
+      _prefs.getString('lang') ?? (PlatformDispatcher.instance.locale.languageCode == 'ar' ? 'ar' : 'en');
   set languageCode(String v) {
     _prefs.setString('lang', v);
     notifyListeners();

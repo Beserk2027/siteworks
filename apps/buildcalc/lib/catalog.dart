@@ -6,9 +6,9 @@ const _waste = Field('waste', 'Waste allowance', 'نسبة الهدر', UnitKind
 const _count = Field('n', 'Quantity', 'العدد', UnitKind.count, 1);
 
 const _mixes = [
-  Choice('C15 (1:2:4)', 'C15 (1:2:4)'),
-  Choice('C20 (1:1.5:3)', 'C20 (1:1.5:3)'),
-  Choice('C25 (1:1:2)', 'C25 (1:1:2)'),
+  Choice('C15 (1:2:4)', '\u200EC15 (1:2:4)\u200E'),
+  Choice('C20 (1:1.5:3)', '\u200EC20 (1:1.5:3)\u200E'),
+  Choice('C25 (1:1:2)', '\u200EC25 (1:1:2)\u200E'),
 ];
 const _mixParts = [
   [1.0, 2.0, 4.0],
@@ -115,7 +115,7 @@ final List<Calc> catalog = [
       Field('open', 'Openings area', 'مساحة الفتحات', UnitKind.area, 2),
       Field('bl', 'Block length', 'طول البلوكة', UnitKind.small, 400),
       Field('bh', 'Block height', 'ارتفاع البلوكة', UnitKind.small, 200),
-      Field('j', 'Mortar joint', 'سماكة المونة', UnitKind.small, 10),
+      Field('j', 'Mortar joint', 'سماكة الفاصل (المونة)', UnitKind.small, 10),
       _waste,
     ],
     compute: (v) {
@@ -208,8 +208,8 @@ final List<Calc> catalog = [
       final nAlongW = s > 0 ? (lx / s).floorToDouble() + 1 : 0.0;
       final total = (nAlongL * lx + nAlongW * ly) * v['layers']!;
       return [
-        Out('Bars along length', 'أسياخ بالطول', nAlongL * v['layers']!, UnitKind.count, decimals: 0),
-        Out('Bars along width', 'أسياخ بالعرض', nAlongW * v['layers']!, UnitKind.count, decimals: 0),
+        Out('Bars along length', 'الأسياخ في اتجاه الطول', nAlongL * v['layers']!, UnitKind.count, decimals: 0),
+        Out('Bars along width', 'الأسياخ في اتجاه العرض', nAlongW * v['layers']!, UnitKind.count, decimals: 0),
         Out('Total bar length', 'الطول الكلي للأسياخ', total, UnitKind.length),
         Out('Total weight', 'الوزن الكلي', total * v['d']! * v['d']! / 162.2, UnitKind.weight),
       ];

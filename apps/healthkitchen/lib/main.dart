@@ -4,6 +4,7 @@ import 'home.dart';
 import 'texts.dart';
 
 const config = AppConfig(
+  appId: 'healthkitchen',
   appName: 'Health Kitchen',
   appNameAr: 'مطبخ الصحة',
   seedColor: 0xFF2E7D32,

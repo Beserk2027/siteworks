@@ -4,6 +4,8 @@ import 'content.dart';
 import 'home.dart';
 
 const config = AppConfig(
+  appId: 'toolpick',
+  showUnits: false,
   appName: 'ToolPick',
   appNameAr: 'تول بيك لاختيار العدد',
   seedColor: 0xFF00897B,

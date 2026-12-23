@@ -72,9 +72,9 @@ String timeAgo(DateTime? t) {
   if (t == null) return '';
   final d = DateTime.now().toUtc().difference(t);
   if (d.inMinutes < 1) return tr('just_now');
-  if (d.inHours < 1) return '${d.inMinutes}${tr('m_ago')}';
-  if (d.inDays < 1) return '${d.inHours}${tr('h_ago')}';
-  return '${d.inDays}${tr('d_ago')}';
+  if (d.inHours < 1) return '${tr('ago')}${d.inMinutes}${tr('m_ago')}';
+  if (d.inDays < 1) return '${tr('ago')}${d.inHours}${tr('h_ago')}';
+  return '${tr('ago')}${d.inDays}${tr('d_ago')}';
 }
 
 Future<void> openLink(String url) async {
@@ -304,7 +304,7 @@ class TopView extends StatelessWidget {
                     shape: const Border(),
                     leading: CircleAvatar(child: Text('${s.outlets}')),
                     title: Text(s.lead.title, maxLines: 3, overflow: TextOverflow.ellipsis),
-                    subtitle: Text('${s.outlets} ${tr('outlets')} · ${timeAgo(s.lead.published)}'),
+                    subtitle: Text('${Strings.isArabic ? arabicCount(s.outlets, one: 'مصدر واحد', two: 'مصدران', few: 'مصادر', many: 'مصدراً') : '${s.outlets} ${tr('outlets')}'} · ${timeAgo(s.lead.published)}'),
                     children: [for (final it in s.items) StoryCard(item: it, dense: true)],
                   ),
                 );

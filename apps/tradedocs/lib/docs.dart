@@ -78,8 +78,8 @@ Future<Uint8List> buildDocPdf(TradeDoc d, Map<String, String> seller) async {
         padding: const pw.EdgeInsets.all(4),
         decoration: pw.BoxDecoration(border: pw.Border.all(color: PdfColors.grey400, width: 0.5)),
         child: pw.Column(crossAxisAlignment: pw.CrossAxisAlignment.start, children: [
-          pw.Text('$en / $ar', style: const pw.TextStyle(fontSize: 7, color: PdfColors.grey700)),
-          pw.Text(v.isEmpty ? '-' : v, style: const pw.TextStyle(fontSize: 9)),
+          pdfText('$en / $ar', style: const pw.TextStyle(fontSize: 7, color: PdfColors.grey700)),
+          pdfText(v.isEmpty ? '-' : v, style: const pw.TextStyle(fontSize: 9)),
         ]),
       );
   final headers = packing
@@ -88,8 +88,8 @@ Future<Uint8List> buildDocPdf(TradeDoc d, Map<String, String> seller) async {
   final rows = [
     for (var i = 0; i < d.lines.length; i++)
       packing
-          ? ['${i + 1}', d.lines[i].desc, d.lines[i].hs, '${n.format(d.lines[i].qty)} ${d.lines[i].unit}', '${d.lines[i].packages}', n.format(d.lines[i].netKg), n.format(d.lines[i].grossKg)]
-          : ['${i + 1}', d.lines[i].desc, d.lines[i].hs, '${n.format(d.lines[i].qty)} ${d.lines[i].unit}', money.format(d.lines[i].price), money.format(d.lines[i].amount)],
+          ? ['${i + 1}', pdfText(d.lines[i].desc, style: const pw.TextStyle(fontSize: 8)), d.lines[i].hs, '${n.format(d.lines[i].qty)} ${pdfLine(d.lines[i].unit)}', '${d.lines[i].packages}', n.format(d.lines[i].netKg), n.format(d.lines[i].grossKg)]
+          : ['${i + 1}', pdfText(d.lines[i].desc, style: const pw.TextStyle(fontSize: 8)), d.lines[i].hs, '${n.format(d.lines[i].qty)} ${pdfLine(d.lines[i].unit)}', money.format(d.lines[i].price), money.format(d.lines[i].amount)],
   ];
   doc.addPage(pw.MultiPage(
     margin: const pw.EdgeInsets.all(28),
@@ -97,16 +97,16 @@ Future<Uint8List> buildDocPdf(TradeDoc d, Map<String, String> seller) async {
       pw.Row(crossAxisAlignment: pw.CrossAxisAlignment.start, children: [
         pw.Expanded(
           child: pw.Column(crossAxisAlignment: pw.CrossAxisAlignment.start, children: [
-            pw.Text(seller['name'] ?? '', style: pw.TextStyle(fontSize: 14, fontWeight: pw.FontWeight.bold)),
-            pw.Text(seller['address'] ?? '', style: const pw.TextStyle(fontSize: 9)),
-            pw.Text([seller['phone'], seller['email']].whereType<String>().where((s) => s.isNotEmpty).join('  ·  '), style: const pw.TextStyle(fontSize: 9)),
-            if ((seller['tax'] ?? '').isNotEmpty) pw.Text('Tax no. / الرقم الضريبي: ${seller['tax']}', style: const pw.TextStyle(fontSize: 9)),
+            pdfText(seller['name'] ?? '', style: pw.TextStyle(fontSize: 14, fontWeight: pw.FontWeight.bold)),
+            pdfText(seller['address'] ?? '', style: const pw.TextStyle(fontSize: 9)),
+            pdfText([seller['phone'], seller['email']].whereType<String>().where((s) => s.isNotEmpty).join('  ·  '), style: const pw.TextStyle(fontSize: 9)),
+            if ((seller['tax'] ?? '').isNotEmpty) pdfText('Tax no. / الرقم الضريبي: ${seller['tax']}', style: const pw.TextStyle(fontSize: 9)),
           ]),
         ),
         pw.Column(crossAxisAlignment: pw.CrossAxisAlignment.end, children: [
-          pw.Text('${d.type.en}  ·  ${d.type.ar}', style: pw.TextStyle(fontSize: 13, fontWeight: pw.FontWeight.bold, color: PdfColors.blue800)),
-          pw.Text('No. / الرقم: ${d.number}', style: const pw.TextStyle(fontSize: 9)),
-          pw.Text('Date / التاريخ: ${DateFormat('dd/MM/yyyy').format(d.date)}', style: const pw.TextStyle(fontSize: 9)),
+          pdfText('${d.type.en}  ·  ${d.type.ar}', style: pw.TextStyle(fontSize: 13, fontWeight: pw.FontWeight.bold, color: PdfColors.blue800)),
+          pdfText('No. / الرقم: ${d.number}', style: const pw.TextStyle(fontSize: 9)),
+          pdfText('Date / التاريخ: ${DateFormat('dd/MM/yyyy').format(d.date)}', style: const pw.TextStyle(fontSize: 9)),
         ]),
       ]),
       pw.SizedBox(height: 10),
@@ -122,7 +122,7 @@ Future<Uint8List> buildDocPdf(TradeDoc d, Map<String, String> seller) async {
       }(),
       pw.SizedBox(height: 10),
       pw.TableHelper.fromTextArray(
-        headers: headers,
+        headers: [for (final h in headers) pdfLine(h)],
         data: rows,
         headerStyle: pw.TextStyle(fontSize: 8, fontWeight: pw.FontWeight.bold),
         cellStyle: const pw.TextStyle(fontSize: 8),
@@ -133,17 +133,17 @@ Future<Uint8List> buildDocPdf(TradeDoc d, Map<String, String> seller) async {
       pw.Align(
         alignment: pw.Alignment.centerRight,
         child: pw.Column(crossAxisAlignment: pw.CrossAxisAlignment.end, children: [
-          if (!packing) pw.Text('Total / الإجمالي: $cur ${money.format(d.total)}', style: pw.TextStyle(fontWeight: pw.FontWeight.bold)),
-          pw.Text('Packages / الطرود: ${d.packages}   Net / الصافي: ${n.format(d.net)} kg   Gross / القائم: ${n.format(d.gross)} kg', style: const pw.TextStyle(fontSize: 9)),
+          if (!packing) pdfText('Total / الإجمالي: $cur ${money.format(d.total)}', style: pw.TextStyle(fontWeight: pw.FontWeight.bold)),
+          pdfText('Packages / الطرود: ${d.packages}   Net / الصافي: ${n.format(d.net)} kg   Gross / القائم: ${n.format(d.gross)} kg', style: const pw.TextStyle(fontSize: 9)),
         ]),
       ),
-      if ((d.f['notes'] ?? '').isNotEmpty) ...[pw.SizedBox(height: 8), pw.Text(d.f['notes']!, style: const pw.TextStyle(fontSize: 9))],
+      if ((d.f['notes'] ?? '').isNotEmpty) ...[pw.SizedBox(height: 8), pdfText(d.f['notes']!, style: const pw.TextStyle(fontSize: 9))],
       if (!packing && (seller['bank'] ?? '').isNotEmpty) ...[pw.SizedBox(height: 8), box('Bank details', 'البيانات البنكية', seller['bank']!)],
       pw.SizedBox(height: 30),
-      pw.Text('We certify that the above particulars are true and correct.  ·  نقر بأن البيانات أعلاه صحيحة.', style: const pw.TextStyle(fontSize: 8)),
+      pdfText('We certify that the above particulars are true and correct.  ·  نقر بأن البيانات أعلاه صحيحة.', style: const pw.TextStyle(fontSize: 8)),
       pw.SizedBox(height: 24),
       pw.SizedBox(width: 180, child: pw.Divider()),
-      pw.Text('Authorised signature / التوقيع المعتمد', style: const pw.TextStyle(fontSize: 8)),
+      pdfText('Authorised signature / التوقيع المعتمد', style: const pw.TextStyle(fontSize: 8)),
     ],
   ));
   return doc.save();

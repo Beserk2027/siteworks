@@ -1,8 +1,7 @@
 import 'dart:convert';
 
-import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:intl/intl.dart';
+import 'package:intl/intl.dart' hide TextDirection;
 import 'package:material_ui/material_ui.dart';
 import 'package:site_core/site_core.dart';
 
@@ -28,7 +27,7 @@ const _s = {
   },
   'ar': {
     'quotes': 'العروض', 'invoices': 'الفواتير', 'new_quote': 'عرض جديد', 'company': 'بيانات الشركة',
-    'library': 'مكتبة البنود', 'no_docs': 'لا توجد مستندات بعد. اضغط عرض جديد لإنشاء أول عرض.',
+    'library': 'مكتبة البنود', 'no_docs': 'لا توجد مستندات بعد. اضغط «عرض جديد» لإنشاء أول عرض.',
     'client': 'اسم العميل', 'client_phone': 'هاتف العميل', 'project': 'المشروع / الموقع', 'items': 'البنود',
     'add_item': 'إضافة بند', 'from_library': 'من المكتبة', 'quick_estimate': 'تقدير سريع',
     'desc': 'الوصف', 'unit': 'الوحدة', 'qty': 'الكمية', 'rate': 'السعر', 'discount': 'الخصم %', 'vat': 'الضريبة %',
@@ -42,7 +41,6 @@ const _s = {
   },
 };
 
-final _numFmt = [FilteringTextInputFormatter.allow(RegExp(r'[0-9.]'))];
 String _n(double v) => NumberFormat('#,##0.##', 'en').format(v);
 
 class HomePage extends StatefulWidget {
@@ -112,8 +110,8 @@ class _HomePageState extends State<HomePage> {
                       final d = docs[i];
                       return ListTile(
                         title: Text(d.client.isEmpty ? d.number : '${d.client} · ${d.number}'),
-                        subtitle: Text('${DateFormat.yMMMd().format(d.date)}${d.project.isEmpty ? '' : ' · ${d.project}'}'),
-                        trailing: Text('$cur ${money(d.total)}'),
+                        subtitle: Text('${localDate(DateFormat.yMMMd, d.date)}${d.project.isEmpty ? '' : ' · ${d.project}'}'),
+                        trailing: Text(ltr('$cur ${money(d.total)}')),
                         onTap: () async {
                           await Navigator.of(context).push(MaterialPageRoute(builder: (_) => EditorPage(doc: d)));
                           setState(() {});
@@ -171,7 +169,7 @@ class _EditorPageState extends State<EditorPage> {
     await freeDocs.use();
     await Repo.saveDoc(inv);
     if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(tr('converted'))));
+    showNote(context, tr('converted'));
     Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (_) => EditorPage(doc: inv)));
   }
 
@@ -218,7 +216,8 @@ class _EditorPageState extends State<EditorPage> {
           initialValue: value,
           maxLines: lines,
           keyboardType: number ? const TextInputType.numberWithOptions(decimal: true) : null,
-          inputFormatters: number ? _numFmt : null,
+          inputFormatters: number ? numberInput : null,
+          textDirection: label == 'client_phone' ? TextDirection.ltr : null,
           decoration: InputDecoration(labelText: tr(label)),
           onChanged: (v) {
             setState(() => on(v));
@@ -290,7 +289,7 @@ class _EditorPageState extends State<EditorPage> {
                 child: Card(
                   child: ListTile(
                     title: Text(d.items[i].desc.isEmpty ? '—' : d.items[i].desc),
-                    subtitle: Text('${_n(d.items[i].qty)} ${d.items[i].unit} × ${money(d.items[i].rate)}'),
+                    subtitle: Text(ltr('${_n(d.items[i].qty)} ${d.items[i].unit} × ${money(d.items[i].rate)}')),
                     trailing: Text(money(d.items[i].total)),
                     onTap: () => _editItem(i).then((_) => setState(() {})),
                   ),
@@ -309,11 +308,11 @@ class _EditorPageState extends State<EditorPage> {
               child: Padding(
                 padding: const EdgeInsets.all(12),
                 child: Column(children: [
-                  _totalRow(tr('subtotal'), '$cur ${money(d.subtotal)}'),
-                  if (d.discountPct > 0) _totalRow(tr('discount'), '- $cur ${money(d.discount)}'),
-                  if (d.vatPct > 0) _totalRow(tr('vat'), '$cur ${money(d.vat)}'),
+                  _totalRow(tr('subtotal'), ltr('$cur ${money(d.subtotal)}')),
+                  if (d.discountPct > 0) _totalRow(tr('discount'), ltr('- $cur ${money(d.discount)}')),
+                  if (d.vatPct > 0) _totalRow(tr('vat'), ltr('$cur ${money(d.vat)}')),
                   const Divider(),
-                  _totalRow(tr('total'), '$cur ${money(d.total)}', bold: true),
+                  _totalRow(tr('total'), ltr('$cur ${money(d.total)}'), bold: true),
                 ]),
               ),
             ),
@@ -355,7 +354,7 @@ class _ItemDialogState extends State<ItemDialog> {
 
   void _apply() {
     widget.item
-      ..desc = _desc.text
+      ..desc = _desc.text.trim()
       ..unit = _unit.text
       ..qty = double.tryParse(_qty.text) ?? 0
       ..rate = double.tryParse(_rate.text) ?? 0;
@@ -371,29 +370,30 @@ class _ItemDialogState extends State<ItemDialog> {
           TextField(controller: _unit, decoration: InputDecoration(labelText: tr('unit'))),
           const SizedBox(height: 8),
           Row(children: [
-            Expanded(child: TextField(controller: _qty, keyboardType: const TextInputType.numberWithOptions(decimal: true), inputFormatters: _numFmt, decoration: InputDecoration(labelText: tr('qty')))),
+            Expanded(child: TextField(controller: _qty, keyboardType: const TextInputType.numberWithOptions(decimal: true), inputFormatters: numberInput, decoration: InputDecoration(labelText: tr('qty')))),
             const SizedBox(width: 8),
-            Expanded(child: TextField(controller: _rate, keyboardType: const TextInputType.numberWithOptions(decimal: true), inputFormatters: _numFmt, decoration: InputDecoration(labelText: tr('rate')))),
+            Expanded(child: TextField(controller: _rate, keyboardType: const TextInputType.numberWithOptions(decimal: true), inputFormatters: numberInput, decoration: InputDecoration(labelText: tr('rate')))),
           ]),
         ]),
       ),
       actions: [
         TextButton(
           onPressed: () async {
+            if (_desc.text.trim().isEmpty) return;
             _apply();
             final lib = Repo.library()..removeWhere((l) => l.desc == widget.item.desc);
             lib.add(LibItem(widget.item.desc, widget.item.unit, widget.item.rate));
             await Repo.saveLibrary(lib);
-            if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(tr('saved'))));
+            if (context.mounted) showNote(context, tr('saved'));
           },
           child: Text(tr('save_to_library')),
         ),
-        FilledButton(
+        SaveButton(
+          field: _desc,
           onPressed: () {
             _apply();
             Navigator.pop(context, widget.item);
           },
-          child: Text(tr('save')),
         ),
       ],
     );
@@ -437,12 +437,12 @@ class _QuickEstimateSheetState extends State<QuickEstimateSheet> {
                 key: ValueKey('${b.en}${i.$1}'),
                 initialValue: _n(_v[i.$1]!).replaceAll(',', ''),
                 keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                inputFormatters: _numFmt,
+                inputFormatters: numberInput,
                 decoration: InputDecoration(labelText: ar ? i.$3 : i.$2),
                 onChanged: (t) => _v[i.$1] = double.tryParse(t) ?? 0,
               ),
             ),
-          FilledButton(onPressed: () => Navigator.pop(context, b.build(_v)), child: Text(tr('generate'))),
+          FilledButton(onPressed: () => Navigator.pop(context, b.build(_v, ar)), child: Text(tr('generate'))),
         ],
       ),
     );
@@ -464,6 +464,8 @@ class _CompanyPageState extends State<CompanyPage> {
           initialValue: value,
           maxLines: lines,
           keyboardType: number ? const TextInputType.numberWithOptions(decimal: true) : null,
+          inputFormatters: number ? numberInput : null,
+          textDirection: ['phone', 'email'].contains(label) ? TextDirection.ltr : null,
           decoration: InputDecoration(labelText: tr(label)),
           onChanged: (v) {
             on(v);
@@ -491,7 +493,7 @@ class _CompanyPageState extends State<CompanyPage> {
         children: [
           Row(children: [
             if (c.logoB64 != null)
-              Padding(padding: const EdgeInsets.only(right: 12), child: Image.memory(base64Decode(c.logoB64!), width: 64, height: 64)),
+              Padding(padding: const EdgeInsetsDirectional.only(end: 12), child: Image.memory(base64Decode(c.logoB64!), width: 64, height: 64)),
             OutlinedButton.icon(onPressed: _pickLogo, icon: const Icon(Icons.image_outlined), label: Text(tr('pick_logo'))),
             if (c.logoB64 != null)
               TextButton(

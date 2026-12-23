@@ -25,6 +25,7 @@ jobs:
           git add site/config/prices.json
           git diff --cached --quiet || (git commit -m "Monthly price update" && git push)
       - name: Republish website
+        if: github.ref == 'refs/heads/main'
         run: gh workflow run site.yml
         env:
           GH_TOKEN: ${{ github.token }}

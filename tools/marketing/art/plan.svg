@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" font-family="Noto Sans, sans-serif">
+<rect width="1600" height="900" fill="#fdfcf8"/>
+<g stroke="#dfe6ee" stroke-width="1.5"><path d="M0 150H1600M0 300H1600M0 450H1600M0 600H1600M0 750H1600M200 0V900M400 0V900M600 0V900M800 0V900M1000 0V900M1200 0V900M1400 0V900"/></g>
+<g fill="none" stroke="#26323f" stroke-width="16" stroke-linecap="square">
+<path d="M90 80H1510V820H90Z"/><path d="M620 80V330M620 450V820M90 470H380M500 470H620M1040 80V260M1040 380V820M620 520H760M880 520H1040M1040 480H1210M1330 480H1510"/></g>
+<g fill="none" stroke="#26323f" stroke-width="3">
+<path d="M620 330A120 120 0 0 1 740 450M620 450H740M380 470A120 120 0 0 1 500 590V470M1040 260A120 120 0 0 0 920 380H1040M760 520A120 120 0 0 0 880 640V520M1210 480A120 120 0 0 1 1330 360V480"/></g>
+<g stroke="#4b90c8" stroke-width="7"><path d="M220 72H470M220 88H470M1160 72H1400M1160 88H1400M82 580V720M98 580V720M1502 580V730M1518 580V730M720 812H940M720 828H940"/></g>
+<g fill="#eef2f6" stroke="#6d7c8c" stroke-width="3">
+<rect x="130" y="120" width="70" height="290" rx="8"/><rect x="200" y="120" width="360" height="70"/><rect x="390" y="128" width="90" height="52" rx="8"/><circle cx="260" cy="155" r="17"/><circle cx="315" cy="155" r="17"/>
+<rect x="690" y="130" width="290" height="100" rx="18"/><rect x="740" y="290" width="150" height="70" rx="8"/>
+<rect x="1160" y="130" width="240" height="250" rx="12"/><rect x="1175" y="140" width="95" height="60" rx="10"/><rect x="1290" y="140" width="95" height="60" rx="10"/>
+<rect x="1160" y="560" width="240" height="220" rx="12"/><rect x="1175" y="705" width="95" height="60" rx="10"/><rect x="1290" y="705" width="95" height="60" rx="10"/>
+<rect x="130" y="640" width="190" height="130" rx="50"/><ellipse cx="430" cy="730" rx="36" ry="48"/><rect x="510" y="660" width="70" height="100" rx="12"/>
+<rect x="690" y="680" width="280" height="90" rx="10"/></g>
+<g fill="#26323f" font-size="30" font-weight="700" text-anchor="middle"><text x="350" y="330">KITCHEN</text><text x="830" y="450">LIVING</text><text x="1280" y="440">BEDROOM 1</text><text x="1280" y="540">BEDROOM 2</text><text x="330" y="615">BATH</text><text x="830" y="610">HALL</text></g>
+</svg>

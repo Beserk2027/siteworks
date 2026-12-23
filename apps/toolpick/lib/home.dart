@@ -13,7 +13,7 @@ const _s = {
     'look_for': 'Look for', 'shop': 'Find it in a store', 'disclosure': 'We may earn a commission from qualifying purchases at no extra cost to you.',
     'price': 'Purchase price', 'resale': 'Resale value after use (%)', 'years': 'Years you will keep it', 'maint': 'Maintenance per year',
     'days': 'Days used per year', 'rent_day': 'Rental per day', 'own_year': 'Owning costs per year', 'rent_year': 'Renting costs per year',
-    'break_even': 'Buying pays off above', 'days_unit': 'days a year', 'verdict_buy': 'Buying is cheaper for you.', 'verdict_rent': 'Renting is cheaper for you.',
+    'break_even': 'Buying pays off above', 'verdict_buy': 'Buying is cheaper for you.', 'verdict_rent': 'Renting is cheaper for you.',
   },
   'ar': {
     'guides': 'دليل العدد', 'rent': 'استئجار أم شراء', 'for_what': 'مناسب لـ', 'how_often': 'كم مرة ستستخدمه؟',
@@ -21,7 +21,7 @@ const _s = {
     'look_for': 'ابحث عن', 'shop': 'ابحث في متجر', 'disclosure': 'قد نحصل على عمولة من المشتريات المؤهلة دون أي تكلفة إضافية عليك.',
     'price': 'سعر الشراء', 'resale': 'قيمة إعادة البيع (%)', 'years': 'سنوات الاستخدام', 'maint': 'الصيانة سنوياً',
     'days': 'أيام الاستخدام سنوياً', 'rent_day': 'الإيجار اليومي', 'own_year': 'تكلفة الامتلاك سنوياً', 'rent_year': 'تكلفة الاستئجار سنوياً',
-    'break_even': 'الشراء أوفر إذا زاد الاستخدام عن', 'days_unit': 'يوم سنوياً', 'verdict_buy': 'الشراء أوفر لك.', 'verdict_rent': 'الاستئجار أوفر لك.',
+    'break_even': 'الشراء أوفر إذا زاد الاستخدام عن', 'verdict_buy': 'الشراء أوفر لك.', 'verdict_rent': 'الاستئجار أوفر لك.',
   },
 };
 
@@ -49,7 +49,8 @@ class _HomePageState extends State<HomePage> {
           : ListView(children: [
               for (final g in guides)
                 ListTile(
-                  leading: const Icon(Icons.handyman_outlined),
+                  leading: ToolPicture(g.id, width: 76, height: 58),
+                  contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
                   title: Text(ar ? g.ar : g.en),
                   subtitle: Text(ar ? g.useAr : g.useEn),
                   trailing: const Icon(Icons.chevron_right),
@@ -66,6 +67,24 @@ class _HomePageState extends State<HomePage> {
       ),
     );
   }
+}
+
+/// Our own drawing of the tool on a tinted card.
+class ToolPicture extends StatelessWidget {
+  const ToolPicture(this.id, {super.key, this.width, required this.height});
+  final String id;
+  final double? width;
+  final double height;
+
+  @override
+  Widget build(BuildContext context) => Container(
+        width: width,
+        height: height,
+        padding: EdgeInsets.all(height * .06),
+        // Light in dark mode too, because the drawings have dark parts.
+        decoration: BoxDecoration(color: const Color(0xFFDFF1EC), borderRadius: BorderRadius.circular(12)),
+        child: Image.asset('assets/tools/$id.png', fit: BoxFit.contain, excludeFromSemantics: true),
+      );
 }
 
 class GuidePage extends StatefulWidget {
@@ -92,6 +111,8 @@ class _GuidePageState extends State<GuidePage> {
       showSettings: false,
       title: ar ? g.ar : g.en,
       body: ListView(padding: const EdgeInsets.all(16), children: [
+        ToolPicture(g.id, height: 170),
+        const SizedBox(height: 12),
         Text('${tr('for_what')}: ${ar ? g.useAr : g.useEn}'),
         const SizedBox(height: 16),
         Text(tr('how_often'), style: t.titleSmall),
@@ -115,7 +136,7 @@ class _GuidePageState extends State<GuidePage> {
           ListTile(
             contentPadding: EdgeInsets.zero,
             title: Text(ar ? s.$2 : s.$1),
-            trailing: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 200), child: Text(_pro ? s.$4 : s.$3, textAlign: TextAlign.end)),
+            trailing: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 200), child: Text(specValue(_pro ? s.$4 : s.$3, ar), textAlign: TextAlign.end)),
           ),
         const SizedBox(height: 16),
         Text(tr('shop'), style: t.titleMedium),
@@ -142,6 +163,10 @@ class RentView extends StatefulWidget {
   State<RentView> createState() => _RentViewState();
 }
 
+String daysAYear(int n) => Strings.isArabic
+    ? '${arabicCount(n, one: 'يوم واحد', two: 'يومين', few: 'أيام', many: 'يوماً')} سنوياً'
+    : '$n ${n == 1 ? 'day' : 'days'} a year';
+
 class _RentViewState extends State<RentView> {
   final _v = {'price': 1500.0, 'resale': 30.0, 'years': 3.0, 'maint': 100.0, 'days': 20.0, 'rent_day': 40.0};
 
@@ -157,6 +182,7 @@ class _RentViewState extends State<RentView> {
           child: TextFormField(
             initialValue: f.format(_v[k]).replaceAll(',', ''),
             keyboardType: const TextInputType.numberWithOptions(decimal: true),
+            inputFormatters: numberInput,
             decoration: InputDecoration(labelText: tr(k)),
             onChanged: (s) => setState(() => _v[k] = double.tryParse(s) ?? 0),
           ),
@@ -167,7 +193,7 @@ class _RentViewState extends State<RentView> {
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text('${tr('own_year')}: ${f.format(r.buyPerYear)}'),
             Text('${tr('rent_year')}: ${f.format(r.rentPerYear)}'),
-            Text('${tr('break_even')} ${f.format(r.breakEvenDays)} ${tr('days_unit')}'),
+            if (r.breakEvenDays.isFinite) Text('${tr('break_even')} ${daysAYear(r.breakEvenDays.round())}'),
             const SizedBox(height: 8),
             Text(tr(r.buyPerYear < r.rentPerYear ? 'verdict_buy' : 'verdict_rent'), style: t.titleMedium),
           ]),

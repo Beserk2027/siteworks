@@ -27,8 +27,113 @@ class _LoadingGateState extends State<LoadingGate> {
         if (snap.connectionState != ConnectionState.done) {
           return const Scaffold(body: Center(child: CircularProgressIndicator()));
         }
+        if (Settings.instance.getString('welcome') != 'yes') return const WelcomePage();
         return const HomePage();
       },
+    );
+  }
+}
+
+/// Three short pages on first launch that show what the app does.
+class WelcomePage extends StatefulWidget {
+  const WelcomePage({super.key});
+  @override
+  State<WelcomePage> createState() => _WelcomePageState();
+}
+
+class _WelcomePageState extends State<WelcomePage> {
+  final _pages = PageController();
+  int _page = 0;
+
+  static const _photos = [
+    ['shakshuka', 'fattoush', 'salmon_sweet_potato', 'lentil_soup'],
+    ['lemon_chicken_quinoa', 'tabbouleh', 'chickpea_spinach_curry', 'greek_chickpea_salad'],
+    ['shawarma_bowl', 'pumpkin_soup', 'baked_apples', 'choc_strawberries'],
+  ];
+  static const _icons = [Icons.restaurant_menu, Icons.health_and_safety_outlined, Icons.play_circle_outline];
+
+  Future<void> _done() async {
+    await Settings.instance.setString('welcome', 'yes');
+    if (!mounted) return;
+    Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (_) => const HomePage(startTab: 1)));
+  }
+
+  @override
+  void dispose() {
+    _pages.dispose();
+    super.dispose();
+  }
+
+  Widget _collage(List<String> ids) {
+    final c = Content.instance;
+    final rs = [for (final id in ids) ?c.recipe(id)];
+    return GridView.count(
+      crossAxisCount: 2,
+      mainAxisSpacing: 8,
+      crossAxisSpacing: 8,
+      childAspectRatio: 4 / 3,
+      physics: const NeverScrollableScrollPhysics(),
+      shrinkWrap: true,
+      children: [for (final r in rs) RecipePhoto(recipe: r, radius: 14)],
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Theme.of(context).textTheme;
+    final cs = Theme.of(context).colorScheme;
+    return Scaffold(
+      body: SafeArea(
+        child: Column(children: [
+          Align(
+            alignment: AlignmentDirectional.centerEnd,
+            child: TextButton(onPressed: _done, child: Text(tr('skip'))),
+          ),
+          Expanded(
+            child: PageView(
+              controller: _pages,
+              onPageChanged: (i) => setState(() => _page = i),
+              children: [
+                for (var i = 0; i < 3; i++)
+                  ListView(padding: const EdgeInsets.symmetric(horizontal: 20), children: [
+                    _collage(_photos[i]),
+                    const SizedBox(height: 20),
+                    Icon(_icons[i], size: 36, color: cs.primary),
+                    const SizedBox(height: 8),
+                    Text(tr('w${i + 1}_title'), style: t.headlineSmall, textAlign: TextAlign.center),
+                    const SizedBox(height: 8),
+                    Text(tr('w${i + 1}_body'), style: t.bodyLarge, textAlign: TextAlign.center),
+                  ]),
+              ],
+            ),
+          ),
+          Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+            for (var i = 0; i < 3; i++)
+              AnimatedContainer(
+                duration: const Duration(milliseconds: 200),
+                margin: const EdgeInsets.all(4),
+                width: i == _page ? 22 : 8,
+                height: 8,
+                decoration: BoxDecoration(
+                  color: i == _page ? cs.primary : cs.outlineVariant,
+                  borderRadius: BorderRadius.circular(4),
+                ),
+              ),
+          ]),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
+            child: SizedBox(
+              width: double.infinity,
+              child: FilledButton(
+                onPressed: _page < 2
+                    ? () => _pages.nextPage(duration: const Duration(milliseconds: 300), curve: Curves.easeOut)
+                    : _done,
+                child: Text(_page < 2 ? tr('next') : tr('get_started')),
+              ),
+            ),
+          ),
+        ]),
+      ),
     );
   }
 }
@@ -53,13 +158,16 @@ Future<void> showDisclaimer(BuildContext context, {bool first = false}) => showD
     );
 
 class HomePage extends StatefulWidget {
-  const HomePage({super.key});
+  const HomePage({super.key, this.startTab = 0});
+
+  /// The tab shown first: 1 (My health) right after the welcome pages.
+  final int startTab;
   @override
   State<HomePage> createState() => _HomePageState();
 }
 
 class _HomePageState extends State<HomePage> {
-  int _tab = 0;
+  late int _tab = widget.startTab;
 
   @override
   void initState() {
@@ -415,7 +523,9 @@ class PlannerTab extends StatelessWidget {
                     ListTile(
                       dense: true,
                       contentPadding: EdgeInsets.zero,
-                      leading: Icon(catIcons[m == 'b' ? 'breakfast' : 'main']),
+                      leading: plan['${d}_$m'] != null && c.recipe(plan['${d}_$m']!) != null
+                          ? RecipePhoto(recipe: c.recipe(plan['${d}_$m']!)!, width: 56, height: 42, radius: 6)
+                          : Icon(catIcons[m == 'b' ? 'breakfast' : 'main']),
                       title: Text(tr('meal_$m')),
                       subtitle: Text(plan['${d}_$m'] == null
                           ? tr('empty_slot')

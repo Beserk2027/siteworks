@@ -5,6 +5,7 @@ import 'dart:math';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:healthkitchen/content.dart';
 import 'package:healthkitchen/home.dart';
+import 'package:healthkitchen/recipe.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:site_core/site_core.dart';
 
@@ -13,6 +14,14 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     await Settings.load();
     Content.instance = Content(jsonDecode(File('assets/content.json').readAsStringSync()) as Map<String, dynamic>);
+  });
+
+  test('Arabic amounts use the right counted form', () {
+    Line cups(num q) => Line({'i': 'oats', 'g': 100, 'q': q, 'u': 'cup'});
+    Settings.instance.languageCode = 'ar';
+    expect([for (final n in [1, 2, 3, 0.5]) lineAmount(cups(n), 1)], ['1 كوب', 'كوبان', '3 أكواب', '½ كوب']);
+    Settings.instance.languageCode = 'en';
+    expect(lineAmount(cups(2), 1), '2 cups');
   });
 
   test('every recipe has steps in both languages and known ingredients', () {
@@ -49,6 +58,15 @@ void main() {
     final n = Content.instance.perServing(Content.instance.recipe('overnight_oats')!);
     // 40 g oats (27.2 g carbs) + 150 ml milk (7.5) + 50 g yoghurt (2) + chia (4.2) + 70 g blueberries (10.2) + cinnamon (0.8)
     expect(n['carb']!, closeTo(51.9, 0.5));
+  });
+
+  test('every recipe has a photo with a credit and a video link', () {
+    final credits = jsonDecode(File('assets/photos/credits.json').readAsStringSync()) as Map<String, dynamic>;
+    for (final r in Content.instance.recipes) {
+      expect(File(r.photo).existsSync(), isTrue, reason: r.id);
+      expect(credits[r.id]?['licence'], isNotNull, reason: r.id);
+      expect(r.videoUrl, startsWith('https://www.youtube.com/'));
+    }
   });
 
   test('auto plan fills a week with suitable recipes and builds a shopping list', () async {

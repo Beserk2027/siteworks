@@ -67,7 +67,7 @@ const quantities = <Quantity>[
     Unit('kg/cm²', 'Kilogram per cm²', 'كغ/سم²', 98066.5),
   ]),
   Quantity('Temperature', 'الحرارة', [
-    Unit('°C', 'Celsius', 'مئوية', 1),
+    Unit('°C', 'Celsius', 'درجة مئوية', 1),
     Unit('°F', 'Fahrenheit', 'فهرنهايت', 5 / 9, offset: -160 / 9),
     Unit('K', 'Kelvin', 'كلفن', 1, offset: -273.15),
   ]),
@@ -103,8 +103,8 @@ const sheetGauges = {
 };
 
 class ContainerType {
-  const ContainerType(this.name, this.cbm, this.payloadKg, this.l, this.w, this.h);
-  final String name;
+  const ContainerType(this.name, this.ar, this.cbm, this.payloadKg, this.l, this.w, this.h);
+  final String name, ar;
   final double cbm;
   final double payloadKg;
   final double l, w, h; // internal metres
@@ -112,9 +112,9 @@ class ContainerType {
 
 /// Typical internal sizes and payloads. Exact figures vary by owner.
 const containers = [
-  ContainerType("20' standard", 33.2, 28200, 5.90, 2.35, 2.39),
-  ContainerType("40' standard", 67.7, 26700, 12.03, 2.35, 2.39),
-  ContainerType("40' high cube", 76.4, 26500, 12.03, 2.35, 2.69),
+  ContainerType("20' standard", 'حاوية 20 قدماً عادية', 33.2, 28200, 5.90, 2.35, 2.39),
+  ContainerType("40' standard", 'حاوية 40 قدماً عادية', 67.7, 26700, 12.03, 2.35, 2.39),
+  ContainerType("40' high cube", 'حاوية 40 قدماً عالية (هاي كيوب)', 76.4, 26500, 12.03, 2.35, 2.69),
 ];
 
 class Incoterm {
@@ -142,7 +142,7 @@ const incoterms = [
       'يدفع البائع الشحن البحري إلى ميناء الوصول، وتنتقل المخاطر عند التحميل.'),
   Incoterm('CIF', 'Cost, Insurance and Freight', 'التكلفة والتأمين والشحن',
       'Like CFR, plus the seller buys minimum cargo insurance for the buyer.',
-      'مثل CFR مع تأمين أدنى على البضاعة يشتريه البائع لصالح المشتري.'),
+      'مثل CFR، ويشتري البائع أيضاً الحد الأدنى من التأمين على البضاعة لصالح المشتري.'),
   Incoterm('CPT', 'Carriage Paid To', 'أجور النقل مدفوعة إلى',
       'Seller pays carriage to a named place; risk passes at the first carrier.',
       'يدفع البائع أجور النقل إلى مكان محدد، وتنتقل المخاطر عند الناقل الأول.'),
@@ -151,7 +151,7 @@ const incoterms = [
       'مثل CPT مع تأمين شامل على البضاعة يشتريه البائع.'),
   Incoterm('DAP', 'Delivered at Place', 'التسليم في المكان',
       'Seller delivers to the named place, ready for unloading. Buyer pays import duty.',
-      'يسلم البائع إلى المكان المحدد جاهزة للتفريغ. يدفع المشتري رسوم الاستيراد.'),
+      'يسلم البائع البضاعة في المكان المحدد جاهزة للتفريغ. يدفع المشتري رسوم الاستيراد.'),
   Incoterm('DPU', 'Delivered at Place Unloaded', 'التسليم في المكان مع التفريغ',
       'Like DAP, but the seller also unloads the goods.',
       'مثل DAP لكن البائع يتولى التفريغ أيضاً.'),
