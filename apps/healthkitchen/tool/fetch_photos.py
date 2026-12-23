@@ -1,6 +1,6 @@
 """Downloads one food photo per recipe from Wikimedia Commons, keeping only
 pictures whose licence allows commercial use (public domain, CC0, CC BY,
-CC BY-SA). Writes assets/photos/<recipe>.jpg (960 x 720) and
+CC BY-SA). Writes assets/photos/<recipe>.jpg (1440 x 810, 16:9) and
 assets/photos/credits.json with the author and licence of each, which the
 app shows under the photo.
 
@@ -23,7 +23,10 @@ here = os.path.dirname(os.path.abspath(__file__))
 app = os.path.dirname(here)
 out_dir = os.path.join(app, 'assets', 'photos')
 os.makedirs(out_dir, exist_ok=True)
-queries = {k: v for k, v in json.load(open(os.path.join(here, 'photo_queries.json'))).items() if not k.startswith('_')}
+qfile = sys.argv[sys.argv.index('--queries') + 1] if '--queries' in sys.argv else os.path.join(here, 'photo_queries.json')
+_qall = json.load(open(qfile))
+queries = {k: v for k, v in _qall.items() if not k.startswith('_')}
+focus = json.load(open(os.path.join(here, 'photo_queries.json'))).get('_focus', {})
 credits_path = os.path.join(out_dir, 'credits.json')
 credits = json.load(open(credits_path)) if os.path.exists(credits_path) else {}
 skip_path = os.path.join(here, 'photo_skip.json')
@@ -61,7 +64,7 @@ def candidates(spec):
         if part.startswith('pexels:'):
             for pid in part[7:].split(','):
                 pid = pid.strip()
-                yield dict(file=f'pexels:{pid}', thumb=f'https://images.pexels.com/photos/{pid}/pexels-photo-{pid}.jpeg?auto=compress&cs=tinysrgb&w=960',
+                yield dict(file=f'pexels:{pid}', thumb=f'https://images.pexels.com/photos/{pid}/pexels-photo-{pid}.jpeg?auto=compress&cs=tinysrgb&w=1920',
                            page=f'https://www.pexels.com/photo/{pid}/', artist='Pexels', licence='Pexels License')
         elif part:
             yield from commons(part)
@@ -69,7 +72,7 @@ def candidates(spec):
 
 def commons(q):
     params = dict(action='query', format='json', prop='imageinfo', iiprop='url|extmetadata|size|mime',
-                  iiurlwidth='960', iiextmetadatafilter='LicenseShortName|Artist|UsageTerms')
+                  iiurlwidth='1920', iiextmetadatafilter='LicenseShortName|Artist|UsageTerms')
     if q.startswith('File:'):
         params['titles'] = q
     else:
@@ -104,10 +107,12 @@ def commons(q):
 def save(rid, c):
     im = Image.open(io.BytesIO(get(c['thumb']))).convert('RGB')
     w, h = im.size
-    tw, th = (w, int(w * 3 / 4)) if w * 3 / 4 <= h else (int(h * 4 / 3), h)
-    left, top = (w - tw) // 2, (h - th) // 2
-    im = im.crop((left, top, left + tw, top + th)).resize((960, 720), Image.LANCZOS)
-    im.save(os.path.join(out_dir, f'{rid}.jpg'), quality=80, optimize=True, progressive=True)
+    tw, th = (w, int(w * 9 / 16)) if w * 9 / 16 <= h else (int(h * 16 / 9), h)
+    # _focus in the query file moves the crop up (0) or down (1) for a recipe.
+    fy = focus.get(rid, 0.5)
+    left, top = (w - tw) // 2, int((h - th) * fy)
+    im = im.crop((left, top, left + tw, top + th)).resize((1440, 810), Image.LANCZOS)
+    im.save(os.path.join(out_dir, f'{rid}.jpg'), quality=78, optimize=True, progressive=True)
     credits[rid] = {k: c[k] for k in ('file', 'artist', 'licence', 'page')}
 
 
@@ -141,7 +146,7 @@ if '--review' in sys.argv:
     json.dump(found, open(os.path.join(rev, 'review.json'), 'w'), indent=1, ensure_ascii=False)
     sys.exit(0)
 
-ids = [a for a in sys.argv[1:] if not a.startswith('--')] or [r for r in queries if r not in credits]
+ids = [a for a in sys.argv[1:] if not a.startswith('--') and a != qfile] or [r for r in queries if r not in credits or '--refetch' in sys.argv]
 for rid in ids:
     try:
         for c in candidates(queries[rid]):

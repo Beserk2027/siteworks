@@ -1,7 +1,7 @@
 name: healthkitchen
 description: "Health Kitchen: recipes that fit health conditions, in English and Arabic."
 publish_to: 'none'
-version: 1.0.2+3
+version: 1.0.3+4
 
 environment:
   sdk: ^3.14.3
