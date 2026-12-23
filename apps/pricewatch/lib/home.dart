@@ -9,13 +9,13 @@ import 'main.dart';
 const _s = {
   'en': {
     'market': 'Market', 'mine': 'My prices', 'suppliers': 'Suppliers', 'no_market': 'Connect to the internet to see the latest market prices.',
-    'm1': '1 month', 'y1': '12 months', 'add_price': 'Log a price', 'material': 'Material', 'supplier': 'Supplier', 'price': 'Price', 'unit': 'Unit',
+    'fx_note': 'Amounts after ≈ are converted at the latest daily rate.', 'm1': '1 month', 'y1': '12 months', 'add_price': 'Log a price', 'material': 'Material', 'supplier': 'Supplier', 'price': 'Price', 'unit': 'Unit',
     'no_mine': 'Log the prices suppliers quote you. You will see how each material moves and who is cheapest.', 'cheapest': 'Cheapest recent',
     'no_suppliers': 'No suppliers listed yet.', 'advertise': 'List your business here', 'featured': 'Featured', 'call': 'Call', 'source': 'Source',
   },
   'ar': {
     'market': 'السوق', 'mine': 'أسعاري', 'suppliers': 'الموردون', 'no_market': 'اتصل بالإنترنت لعرض أحدث أسعار السوق.',
-    'm1': 'شهر', 'y1': '12 شهراً', 'add_price': 'تسجيل سعر', 'material': 'المادة', 'supplier': 'المورد', 'price': 'السعر', 'unit': 'الوحدة',
+    'fx_note': 'المبالغ بعد ≈ محوّلة بآخر سعر صرف يومي.', 'm1': 'شهر', 'y1': '12 شهراً', 'add_price': 'تسجيل سعر', 'material': 'المادة', 'supplier': 'المورد', 'price': 'السعر', 'unit': 'الوحدة',
     'no_mine': 'سجّل الأسعار التي يعرضها عليك الموردون لترى تغيّر سعر كل مادة ومَن الأرخص.', 'cheapest': 'الأرخص مؤخراً',
     'no_suppliers': 'لا يوجد موردون بعد.', 'advertise': 'أضف نشاطك التجاري هنا', 'featured': 'مميز', 'call': 'اتصال', 'source': 'المصدر',
   },
@@ -23,6 +23,11 @@ const _s = {
 
 const _log = JsonStore('pw_prices');
 final _nf = NumberFormat('#,##0.##');
+
+/// "KWD 2.750 / bag", or as before for prices logged without a currency.
+String _price(PriceEntry e) => e.currency.isEmpty
+    ? '${_nf.format(e.price)} ${e.unit}'
+    : '${moneyText(e.price, e.currency, rate: true)}${e.unit.isEmpty ? '' : e.unit.startsWith('/') ? e.unit : ' / ${e.unit}'}';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -63,29 +68,66 @@ class _HomePageState extends State<HomePage> {
 String _pct(double? v) => v == null ? '—' : '\u200E${v >= 0 ? '+' : ''}${v.toStringAsFixed(1)}%';
 Color? _pctColor(double? v) => v == null ? null : (v >= 0 ? Colors.red.shade700 : Colors.green.shade700);
 
-class MarketView extends StatelessWidget {
+class MarketView extends StatefulWidget {
   const MarketView({super.key, required this.feed});
   final Map<String, dynamic> feed;
+  @override
+  State<MarketView> createState() => _MarketViewState();
+}
+
+class _MarketViewState extends State<MarketView> {
+  Map<String, dynamic> get feed => widget.feed;
+  ExchangeRates? _rates = ExchangeRates.cached();
+
+  @override
+  void initState() {
+    super.initState();
+    ExchangeRates.load().then((r) {
+      if (mounted && r != null) setState(() => _rates = r);
+    });
+  }
+
+  /// The latest price in the chosen currency, for example "≈ KWD 4,021/t", or
+  /// null when it is already in that currency or there is no rate.
+  String? _converted(Series s, String to) {
+    final unit = splitUnit(s.unit), r = _rates;
+    if (unit == null || r == null || unit.$1 == to || r.perUsd[unit.$1] == null || r.perUsd[to] == null) return null;
+    final v = r.convert(s.latest ?? 0, unit.$1, to);
+    return '≈ $to ${v >= 1000 ? NumberFormat('#,##0', 'en').format(v) : formatMoney(v, to)}${unit.$2}';
+  }
 
   @override
   Widget build(BuildContext context) {
     final list = Series.parse(feed);
     if (list.isEmpty) return Center(child: Padding(padding: const EdgeInsets.all(24), child: Text(tr('no_market'), textAlign: TextAlign.center)));
+    final cur = appCurrency(context);
+    final converted = {for (final s in list) s.id: _converted(s, cur)};
+    final any = converted.values.any((c) => c != null);
     return ListView(children: [
+      Padding(
+        padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+        child: CurrencyField(value: cur, onChanged: (v) => setState(() => Settings.instance.currency = v)),
+      ),
       for (final s in list)
         ListTile(
           title: Text(pick(s.en, s.ar)),
           subtitle: SizedBox(height: 32, child: Sparkline(values: [for (final p in s.points.skip(s.points.length > 24 ? s.points.length - 24 : 0)) p.$2])),
           trailing: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.end, children: [
             Text(ltr('${_nf.format(s.latest ?? 0)} ${s.unit}')),
+            if (converted[s.id] != null) Text(ltr(converted[s.id]!), style: const TextStyle(fontSize: 12)),
             Text('${tr('m1')} ${_pct(s.change(1))}', style: TextStyle(fontSize: 12, color: _pctColor(s.change(1)))),
             Text('${tr('y1')} ${_pct(s.change(12))}', style: TextStyle(fontSize: 12, color: _pctColor(s.change(12)))),
           ]),
         ),
       Padding(
         padding: const EdgeInsets.all(16),
-        child: Text('${tr('source')}: ${feed['source']}', style: Theme.of(context).textTheme.bodySmall),
+        child: Text('${any ? '${tr('fx_note')}\n' : ''}${tr('source')}: ${feed['source']}', style: Theme.of(context).textTheme.bodySmall),
       ),
+      if (any)
+        TextButton(
+          onPressed: () => launchUrl(Uri.parse(ExchangeRates.attributionUrl), mode: LaunchMode.externalApplication),
+          child: Text(tr('rates_by')),
+        ),
     ]);
   }
 }
@@ -134,6 +176,7 @@ class _MineViewState extends State<MineView> {
       'price': TextEditingController(),
       'unit': TextEditingController(),
     };
+    var currency = Settings.instance.currency;
     final ok = await showDialog<bool>(
       context: context,
       builder: (c) => AlertDialog(
@@ -150,13 +193,18 @@ class _MineViewState extends State<MineView> {
                   decoration: InputDecoration(labelText: tr(k)),
                 ),
               ),
+            StatefulBuilder(
+              builder: (_, set) => CurrencyField(value: currency, onChanged: (v) => set(() => currency = v)),
+            ),
           ]),
         ),
         actions: [SaveButton(field: f['material']!, onPressed: () => Navigator.pop(c, true))],
       ),
     );
     if (ok != true || f['material']!.text.trim().isEmpty) return;
-    _all.add(PriceEntry(f['material']!.text.trim(), f['supplier']!.text.trim(), double.tryParse(f['price']!.text) ?? 0, f['unit']!.text.trim(), DateTime.now()));
+    _all.add(PriceEntry(f['material']!.text.trim(), f['supplier']!.text.trim(), double.tryParse(f['price']!.text) ?? 0, f['unit']!.text.trim(), DateTime.now(), currency: currency));
+    // The next price is most likely in the same currency.
+    if (currency != Settings.instance.currency) Settings.instance.currency = currency;
     await _log.save(_all.map((e) => e.toJson()).toList());
     setState(() {});
   }
@@ -173,21 +221,19 @@ class _MineViewState extends State<MineView> {
                   margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                   child: ExpansionTile(
                     title: Text(e.key),
-                    subtitle: Builder(builder: (context) {
-                      final recent = e.value.where((x) => DateTime.now().difference(x.date).inDays < 90).toList()..sort((a, b) => a.price.compareTo(b.price));
-                      final best = recent.isEmpty ? e.value.first : recent.first;
-                      return Text('${tr('cheapest')}: ${ltr('${_nf.format(best.price)} ${best.unit}')} · ${best.supplier}');
-                    }),
+                    subtitle: Text([
+                      for (final best in cheapest(e.value, DateTime.now())) '${tr('cheapest')}: ${ltr(_price(best))} · ${best.supplier}',
+                    ].join('\n')),
                     children: [
-                      if (e.value.length > 1)
+                      if (e.value.where((x) => x.currency == e.value.first.currency).length > 1)
                         Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 16),
-                          child: SizedBox(height: 40, child: Sparkline(values: e.value.reversed.map((x) => x.price).toList())),
+                          child: SizedBox(height: 40, child: Sparkline(values: e.value.reversed.where((x) => x.currency == e.value.first.currency).map((x) => x.price).toList())),
                         ),
                       for (final x in e.value)
                         ListTile(
                           dense: true,
-                          title: Text(ltr('${_nf.format(x.price)} ${x.unit}')),
+                          title: Text(ltr(_price(x))),
                           subtitle: Text('${x.supplier} · ${localDate(DateFormat.yMMMd, x.date)}'),
                           trailing: IconButton(
                             icon: const Icon(Icons.delete_outline),

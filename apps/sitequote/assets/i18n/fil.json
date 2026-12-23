@@ -29,7 +29,6 @@
  "Email": "Email",
  "Address": "Address",
  "Tax / VAT number": "Numero ng VAT / TRN",
- "Currency code": "Code ng pera",
  "Default VAT %": "Default na VAT %",
  "Standard terms": "Karaniwang mga kondisyon",
  "Logo": "Logo",
@@ -102,5 +101,6 @@
  "Area (m²)": "Sukat (m²)",
  "Post-construction deep cleaning": "Deep cleaning pagkatapos ng construction",
  "Debris removal": "Paghakot ng basura",
- "trip": "biyahe"
+ "trip": "biyahe",
+ "The rate is left at 0 because this item is priced in {code}.": "Iniwang 0 ang presyo dahil nasa {code} ang presyo ng item na ito."
 }

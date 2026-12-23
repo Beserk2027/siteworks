@@ -29,7 +29,6 @@
  "Email": "E-mail",
  "Address": "Endereço",
  "Tax / VAT number": "Número fiscal",
- "Currency code": "Código da moeda",
  "Default VAT %": "Imposto padrão %",
  "Standard terms": "Condições padrão",
  "Logo": "Logotipo",
@@ -102,5 +101,6 @@
  "Area (m²)": "Área (m²)",
  "Post-construction deep cleaning": "Limpeza pesada pós-obra",
  "Debris removal": "Retirada de entulho",
- "trip": "viagem"
+ "trip": "viagem",
+ "The rate is left at 0 because this item is priced in {code}.": "O preço ficou em 0 porque este item tem preço em {code}."
 }

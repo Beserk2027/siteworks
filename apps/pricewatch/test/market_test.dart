@@ -26,4 +26,26 @@ void main() {
     await t.pump();
     expect(find.text('Copper'), findsOneWidget);
   });
+
+  testWidgets('market prices are also shown in the chosen currency', (t) async {
+    SharedPreferences.setMockInitialValues({
+      'lang': 'en',
+      'fx_cache': '{"result":"success","rates":{"USD":1,"KWD":0.3,"IDR":16000}}',
+    });
+    await Settings.load();
+    Settings.instance.currency = 'KWD';
+    await t.pumpWidget(MaterialApp(
+      home: Scaffold(body: MarketView(feed: const {
+        'series': {
+          'copper': {'en': 'Copper', 'ar': 'النحاس', 'unit': 'USD/t', 'points': [['2026-11', 9000]]},
+          'crude': {'en': 'Crude oil', 'ar': 'النفط الخام', 'unit': 'USD/bbl', 'points': [['2026-11', 90]]},
+        },
+        'source': 'World Bank',
+      })),
+    ));
+    expect(find.text('≈ KWD 2,700/t'), findsOneWidget);
+    expect(find.text('≈ KWD 27.000/bbl'), findsOneWidget);
+    await t.pumpWidget(const SizedBox());
+    await t.pump(const Duration(seconds: 30));
+  });
 }

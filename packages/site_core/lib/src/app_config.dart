@@ -14,6 +14,7 @@ class AppConfig {
     this.licenseProductId,
     this.usePlayBilling = false,
     this.showUnits = true,
+    this.showCurrency = false,
   });
 
   /// Short name used in file names, such as `sitequote`.
@@ -49,6 +50,9 @@ class AppConfig {
 
   /// Whether the settings page offers metric or imperial units.
   final bool showUnits;
+
+  /// Whether the settings page offers the currency for amounts.
+  final bool showCurrency;
 
   bool get isPaidApp => proProductId != null;
 

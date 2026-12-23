@@ -221,7 +221,7 @@ class _CalcPageState extends State<CalcPage> {
     final m = _metric;
     return [
       for (final f in widget.calc.fields)
-        '${pick(f.en, f.ar)}: ${f.choices != null ? pick(f.choices![_si[f.key]!.round()].en, f.choices![_si[f.key]!.round()].ar) : outText(Out(f.en, f.ar, _si[f.key]!, f.kind, decimals: 2), m)}',
+        '${pick(f.en, f.ar)}: ${f.choices != null ? pick(f.choices![_si[f.key]!.round()].en, f.choices![_si[f.key]!.round()].ar) : outText(Out(f.en, f.ar, _si[f.key]!, f.kind, decimals: 2), m, rate: true)}',
       '—',
       for (final o in _results) '${outName(o)}: ${outText(o, m)}',
     ];
@@ -248,6 +248,13 @@ class _CalcPageState extends State<CalcPage> {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
+          if (widget.calc.fields.any((f) => f.kind == UnitKind.money)) ...[
+            CurrencyField(
+              value: appCurrency(context),
+              onChanged: (v) => setState(() => Settings.instance.currency = v),
+            ),
+            const SizedBox(height: 12),
+          ],
           for (final f in widget.calc.fields) ...[
             if (f.choices != null)
               DropdownButtonFormField<int>(
@@ -288,7 +295,7 @@ class _CalcPageState extends State<CalcPage> {
                       child: Row(
                         children: [
                           Expanded(child: Text(outName(o))),
-                          Text(outText(o, _metric),
+                          Text(o.kind == UnitKind.money ? ltr(outText(o, _metric)) : outText(o, _metric),
                               style: const TextStyle(fontWeight: FontWeight.bold)),
                         ],
                       ),

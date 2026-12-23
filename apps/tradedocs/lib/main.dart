@@ -5,6 +5,7 @@ import 'home.dart';
 const config = AppConfig(
   appId: 'tradedocs',
   showUnits: false,
+  showCurrency: true,
   appName: 'TradeDocs',
   appNameAr: 'تريد دوكس للمستندات التجارية',
   seedColor: 0xFF0D47A1,

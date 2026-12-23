@@ -1,4 +1,3 @@
-import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:site_core/site_core.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -171,14 +170,19 @@ class _RentViewState extends State<RentView> {
   @override
   Widget build(BuildContext context) {
     final r = rentOrBuy(price: _v['price']!, resalePct: _v['resale']!, years: _v['years']!, maintenancePerYear: _v['maint']!, daysPerYear: _v['days']!, rentPerDay: _v['rent_day']!);
-    final f = NumberFormat('#,##0');
+    final cur = appCurrency(context);
     final t = Theme.of(context).textTheme;
     return ListView(padding: const EdgeInsets.all(16), children: [
+      CurrencyField(
+        value: cur,
+        onChanged: (v) => setState(() => Settings.instance.currency = v),
+      ),
+      const SizedBox(height: 10),
       for (final k in _v.keys)
         Padding(
           padding: const EdgeInsets.only(bottom: 10),
           child: TextFormField(
-            initialValue: f.format(_v[k]).replaceAll(',', ''),
+            initialValue: editNumber(_v[k]!),
             keyboardType: const TextInputType.numberWithOptions(decimal: true),
             inputFormatters: numberInput,
             decoration: InputDecoration(labelText: tr(k)),
@@ -189,8 +193,8 @@ class _RentViewState extends State<RentView> {
         child: Padding(
           padding: const EdgeInsets.all(12),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text('${tr('own_year')}: ${f.format(r.buyPerYear)}'),
-            Text('${tr('rent_year')}: ${f.format(r.rentPerYear)}'),
+            Text('${tr('own_year')}: ${ltr(moneyText(r.buyPerYear, cur))}'),
+            Text('${tr('rent_year')}: ${ltr(moneyText(r.rentPerYear, cur))}'),
             if (r.breakEvenDays.isFinite) Text('${tr('break_even')} ${daysAYear(r.breakEvenDays.round())}'),
             const SizedBox(height: 8),
             Text(tr(r.buyPerYear < r.rentPerYear ? 'verdict_buy' : 'verdict_rent'), style: t.titleMedium),

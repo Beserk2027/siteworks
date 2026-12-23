@@ -6,7 +6,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:site_core/site_core.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-import 'currency.dart';
 import 'main.dart';
 import 'units.dart';
 
@@ -20,7 +19,7 @@ const _s = {
     'carton_h': 'Carton height (cm)', 'carton_kg': 'Carton weight (kg)', 'cartons_fit': 'Cartons that fit',
     'limited_by': 'Limited by', 'by_volume': 'volume', 'by_weight': 'weight', 'cargo_note': 'Estimates use typical inside sizes and simple stacking. Confirm with your forwarder.',
     'amount': 'Amount', 'rates_updated': 'Rates updated', 'rates_offline': 'No rates yet. Connect to the internet once to download them.',
-    'rates_by': 'Rates by ExchangeRate-API', 'terms_note': 'Short summaries for quick reference. Use the official ICC rules in contracts.',
+    'terms_note': 'Short summaries for quick reference. Use the official ICC rules in contracts.',
   },
   'ar': {
     'units_tab': 'الوحدات', 'steel_tab': 'الحديد', 'cargo_tab': 'الشحن', 'fx_tab': 'العملات', 'terms_tab': 'الشروط',
@@ -31,7 +30,7 @@ const _s = {
     'carton_h': 'ارتفاع الكرتونة (سم)', 'carton_kg': 'وزن الكرتونة (كغ)', 'cartons_fit': 'عدد الكراتين',
     'limited_by': 'العامل المحدِّد', 'by_volume': 'الحجم', 'by_weight': 'الوزن', 'cargo_note': 'التقديرات مبنية على المقاسات الداخلية المعتادة ورص بسيط. راجع وكيل الشحن.',
     'amount': 'المبلغ', 'rates_updated': 'آخر تحديث للأسعار', 'rates_offline': 'لا توجد أسعار بعد. اتصل بالإنترنت مرة واحدة لتنزيلها.',
-    'rates_by': 'الأسعار من ExchangeRate-API', 'terms_note': 'ملخصات قصيرة للرجوع السريع. استخدم قواعد غرفة التجارة الدولية الرسمية في العقود.',
+    'terms_note': 'ملخصات قصيرة للرجوع السريع. استخدم قواعد غرفة التجارة الدولية الرسمية في العقود.',
   },
 };
 
@@ -312,7 +311,7 @@ class CurrencyView extends StatefulWidget {
 }
 
 class _CurrencyViewState extends State<CurrencyView> {
-  Rates? _rates = Rates.cached();
+  ExchangeRates? _rates = ExchangeRates.cached();
   String _from = Settings.instance.getString('fx_from') ?? 'USD';
   String _to = Settings.instance.getString('fx_to') ?? 'KWD';
   double _amount = 100;
@@ -320,7 +319,7 @@ class _CurrencyViewState extends State<CurrencyView> {
   @override
   void initState() {
     super.initState();
-    Rates.load().then((r) {
+    ExchangeRates.load().then((r) {
       if (mounted && r != null) setState(() => _rates = r);
     });
   }
@@ -330,14 +329,11 @@ class _CurrencyViewState extends State<CurrencyView> {
     final r = _rates;
     if (r == null) return Center(child: Padding(padding: const EdgeInsets.all(24), child: Text(tr('rates_offline'))));
     final codes = r.perUsd.keys.toList()..sort();
-    DropdownButtonFormField<String> pick(String label, String value, ValueChanged<String> on) =>
-        DropdownButtonFormField<String>(
-          key: ValueKey(label + value),
-          initialValue: codes.contains(value) ? value : 'USD',
-          decoration: InputDecoration(labelText: tr(label)),
-          items: [for (final c in codes) DropdownMenuItem(value: c, child: Text(c))],
-          onChanged: (v) => on(v ?? 'USD'),
-        );
+    CurrencyField pick(String label, String value, ValueChanged<String> on) =>
+        CurrencyField(label: tr(label), value: codes.contains(value) ? value : 'USD', codes: codes, onChanged: on);
+    // Small results keep more decimals: 1 IRR in USD is not 0.00.
+    final result = r.convert(_amount, _from, _to);
+    final shown = result.abs() >= 1 || result == 0 ? formatMoney(result, _to) : n(result, 6);
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
@@ -370,15 +366,15 @@ class _CurrencyViewState extends State<CurrencyView> {
         const SizedBox(height: 16),
         Card(
           child: ListTile(
-            title: Text(ltr('${n(r.convert(_amount, _from, _to), 3)} $_to'), style: Theme.of(context).textTheme.headlineSmall),
-            subtitle: Text(ltr('1 $_from = ${n(r.convert(1, _from, _to), 5)} $_to')),
+            title: Text(ltr('$shown $_to'), style: Theme.of(context).textTheme.headlineSmall),
+            subtitle: Text(ltr('1 $_from = ${n(r.convert(1, _from, _to), 6)} $_to')),
           ),
         ),
         if (r.updated != null)
           Text('${tr('rates_updated')}: ${localDate(DateFormat.yMMMd, r.updated!.toLocal(), time: true)}',
               style: Theme.of(context).textTheme.bodySmall),
         TextButton(
-          onPressed: () => launchUrl(Uri.parse(Rates.attributionUrl), mode: LaunchMode.externalApplication),
+          onPressed: () => launchUrl(Uri.parse(ExchangeRates.attributionUrl), mode: LaunchMode.externalApplication),
           child: Text(tr('rates_by')),
         ),
       ],

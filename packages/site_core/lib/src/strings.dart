@@ -59,6 +59,11 @@ class Strings {
       'pause': 'Pause video',
       'delete_ask': 'Delete this?',
       'delete_note': 'It cannot be brought back.',
+      'currency': 'Currency',
+      'currency_search': 'Search by name or code',
+      'currency_note': 'Changing the currency does not convert amounts you have already typed.',
+      'currency_use': 'Use {code}',
+      'rates_by': 'Rates by ExchangeRate-API',
     },
     'ar': {
       'settings': 'الإعدادات',
@@ -108,6 +113,11 @@ class Strings {
       'pause': 'إيقاف الفيديو',
       'delete_ask': 'هل تريد الحذف؟',
       'delete_note': 'لا يمكن استرجاعه بعد الحذف.',
+      'currency': 'العملة',
+      'currency_search': 'ابحث بالاسم أو الرمز',
+      'currency_note': 'تغيير العملة لا يحوّل المبالغ التي أدخلتها من قبل.',
+      'currency_use': 'استخدم {code}',
+      'rates_by': 'الأسعار من ExchangeRate-API',
     },
   };
 

@@ -103,5 +103,10 @@
  "Browse the dramas or pick a genre": "Dizilere göz atın veya bir tür seçin",
  "Open a series to watch its trailer and free episodes": "Fragmanı ve ücretsiz bölümleri için bir dizi açın",
  "Tap the bookmark to keep it in My list": "Listem'de saklamak için yer imine dokunun",
- "Are you a creator? Open Creators to publish your own series": "Kendiniz mi üretiyorsunuz? Kendi dizinizi yayımlamak için Üreticiler'i açın"
+ "Are you a creator? Open Creators to publish your own series": "Kendiniz mi üretiyorsunuz? Kendi dizinizi yayımlamak için Üreticiler'i açın",
+ "Currency": "Para birimi",
+ "Search by name or code": "Ad veya koda göre ara",
+ "Changing the currency does not convert amounts you have already typed.": "Para birimini değiştirmek, daha önce yazdığınız tutarları çevirmez.",
+ "Use {code}": "{code} kullan",
+ "Rates by ExchangeRate-API": "Kurlar: ExchangeRate-API"
 }

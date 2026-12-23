@@ -29,7 +29,6 @@
  "Email": "ইমেইল",
  "Address": "ঠিকানা",
  "Tax / VAT number": "VAT / TRN নম্বর",
- "Currency code": "মুদ্রা কোড",
  "Default VAT %": "ডিফল্ট VAT %",
  "Standard terms": "ডিফল্ট শর্তাবলি",
  "Logo": "লোগো",
@@ -102,5 +101,6 @@
  "Area (m²)": "ক্ষেত্রফল (m²)",
  "Post-construction deep cleaning": "নির্মাণের পর গভীর পরিষ্কার",
  "Debris removal": "বর্জ্য অপসারণ",
- "trip": "ট্রিপ"
+ "trip": "ট্রিপ",
+ "The rate is left at 0 because this item is priced in {code}.": "দর 0 রাখা হয়েছে, কারণ এই আইটেমের দাম {code}-এ দেওয়া।"
 }

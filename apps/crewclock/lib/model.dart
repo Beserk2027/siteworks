@@ -29,17 +29,15 @@ class Entry {
 }
 
 class Rules {
-  Rules({this.hoursPerDay = 8, this.otMultiplier = 1.25, this.offDay = DateTime.friday, this.offDayMultiplier = 1.5, this.currency = 'USD'});
+  Rules({this.hoursPerDay = 8, this.otMultiplier = 1.25, this.offDay = DateTime.friday, this.offDayMultiplier = 1.5});
   double hoursPerDay, otMultiplier, offDayMultiplier;
   int offDay;
-  String currency;
-  Map<String, dynamic> toJson() => {'h': hoursPerDay, 'o': otMultiplier, 'f': offDay, 'fm': offDayMultiplier, 'c': currency};
+  Map<String, dynamic> toJson() => {'h': hoursPerDay, 'o': otMultiplier, 'f': offDay, 'fm': offDayMultiplier};
   static Rules fromJson(Map<String, dynamic>? j) => j == null
       ? Rules()
       : Rules(
           hoursPerDay: (j['h'] as num?)?.toDouble() ?? 8, otMultiplier: (j['o'] as num?)?.toDouble() ?? 1.25,
-          offDay: (j['f'] as num?)?.toInt() ?? DateTime.friday, offDayMultiplier: (j['fm'] as num?)?.toDouble() ?? 1.5,
-          currency: j['c'] as String? ?? 'USD');
+          offDay: (j['f'] as num?)?.toInt() ?? DateTime.friday, offDayMultiplier: (j['fm'] as num?)?.toDouble() ?? 1.5);
 }
 
 /// Pay for one entry under the rules.
@@ -77,6 +75,16 @@ Map<String, Summary> summarize(List<Entry> entries, List<Worker> workers, Rules 
 
 class Repo {
   static const _w = JsonStore('cc_workers'), _e = JsonStore('cc_entries'), _r = JsonStore('cc_rules'), _s = JsonStore('cc_sites');
+  /// Up to version 1.0.4 the currency was part of the pay rules, US dollars
+  /// until another one was typed. Keeps it for the wages entered then.
+  static Future<void> migrate() async {
+    final rules = _r.loadObject();
+    final old = rules?['c'] as String?;
+    if (old == null && (Settings.instance.chosenCurrency != null || _w.load().isEmpty)) return;
+    Settings.instance.currency = old ?? 'USD';
+    if (old != null) await _r.saveObject(rules!..remove('c'));
+  }
+
   static List<Worker> workers() => _w.load().map(Worker.fromJson).toList();
   static Future<void> saveWorkers(List<Worker> l) => _w.save(l.map((e) => e.toJson()).toList());
   static List<Entry> entries() => _e.load().map(Entry.fromJson).toList();
