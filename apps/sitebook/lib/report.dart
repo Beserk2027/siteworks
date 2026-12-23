@@ -35,7 +35,9 @@ Future<Uint8List> buildSiteReport(Site s, List<DiaryEntry> entries, DateTime fro
       pw.SizedBox(height: 8),
       pw.Row(children: [
         pw.Expanded(child: pdfText('${pdfPair('Progress', 'نسبة الإنجاز')}: ${lastProgress.toStringAsFixed(0)}%', style: pw.TextStyle(fontSize: 9, fontWeight: pw.FontWeight.bold))),
+        pw.SizedBox(width: 10),
         pw.Expanded(child: pdfText('${pdfPair('Days logged', 'الأيام المسجلة')}: ${entries.length}', style: const pw.TextStyle(fontSize: 9))),
+        pw.SizedBox(width: 10),
         pw.Expanded(child: pdfText('${pdfPair('Average crew', 'متوسط العمالة')}: ${avg.toStringAsFixed(1)}', style: const pw.TextStyle(fontSize: 9))),
       ]),
       pw.SizedBox(height: 4),

@@ -23,7 +23,7 @@
  "volume": "আয়তন",
  "weight": "ওজন",
  "Estimates use typical inside sizes and simple stacking. Confirm with your forwarder.": "অনুমানগুলো সাধারণ ভেতরের মাপ ও সরল স্তূপের ওপর ভিত্তি করে। আপনার ফরোয়ার্ডারের সঙ্গে নিশ্চিত করুন।",
- "Amount": "পরিমাণ",
+ "Amount": "টাকার পরিমাণ",
  "Rates updated": "রেট হালনাগাদ",
  "No rates yet. Connect to the internet once to download them.": "এখনো কোনো রেট নেই। ডাউনলোড করতে একবার ইন্টারনেটে সংযুক্ত হোন।",
  "Rates by ExchangeRate-API": "রেট দিয়েছে ExchangeRate-API",

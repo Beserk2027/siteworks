@@ -112,8 +112,8 @@ Future<Uint8List> buildPdf(QuoteDoc d, Company c, {bool watermark = false}) asyn
       ),
       pw.SizedBox(height: 8),
       totalRow('Subtotal', 'المجموع', d.subtotal),
-      if (d.discountPct > 0) totalRow('Discount', 'الخصم', -d.discount, after: ' ${d.discountPct}%'),
-      if (d.vatPct > 0) totalRow('VAT', 'الضريبة', d.vat, after: ' ${d.vatPct}%'),
+      if (d.discountPct > 0) totalRow('Discount', 'الخصم', -d.discount, after: ': ${d.discountPct}%'),
+      if (d.vatPct > 0) totalRow('VAT', 'الضريبة', d.vat, after: ': ${d.vatPct}%'),
       pw.Divider(),
       totalRow('Total', 'الإجمالي', d.total, bold: true),
       if (d.notes.isNotEmpty || c.terms.isNotEmpty) ...[
