@@ -33,8 +33,8 @@
   },
   "siteask_pro": {
     "provider": "payhip",
-    "secret": "",
-    "buy_url": "",
+    "secret": "prod_sk_FoJY5_316a950bc63818ccb2b0f88d653f7a99eb34bb60",
+    "buy_url": "https://payhip.com/b/FoJY5",
     "valid_days": 365
   }
 }
