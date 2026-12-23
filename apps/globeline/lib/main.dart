@@ -9,6 +9,7 @@ const config = AppConfig(
   appNameAr: 'غلوب لاين',
   seedColor: 0xFF00796B,
   adsEnabled: true,
+  bannerAdUnitId: 'ca-app-pub-1635442727740491/6318489466',
   proProductId: 'globeline_pro',
   privacyPolicyUrl: 'privacy/globeline.html',
 );
