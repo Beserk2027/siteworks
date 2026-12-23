@@ -7,6 +7,8 @@ import 'unlock.dart';
 import 'ads.dart';
 import 'app_config.dart';
 import 'billing.dart';
+import 'currency.dart';
+import 'currency_page.dart';
 import 'how_to.dart';
 import 'language_page.dart';
 import 'languages.dart';
@@ -17,9 +19,14 @@ import 'strings.dart';
 import 'theme.dart';
 
 /// Loads settings, ads and billing, then runs the app.
-Future<void> runSiteApp(AppConfig config, WidgetBuilder home) async {
+///
+/// [prepare] runs once the settings are loaded and before anything is shown,
+/// for example to bring data of an older version up to date.
+Future<void> runSiteApp(AppConfig config, WidgetBuilder home, {Future<void> Function()? prepare}) async {
   WidgetsFlutterBinding.ensureInitialized();
   await Settings.load();
+  Settings.instance.appId = config.appId;
+  await prepare?.call();
   await Ads.init(config);
   await Billing.instance.init(config);
   if (config.isPaidApp) License.remote.refresh().then((_) => License.revalidate(config));
@@ -46,6 +53,7 @@ class SiteApp extends StatelessWidget {
           supportedLocales: [for (final l in appLanguages) Locale(l.$1)],
           localizationsDelegates: GlobalMaterialLocalizations.delegates,
           home: Builder(builder: home),
+          builder: (_, child) => CurrencyScope(currency: Settings.instance.currency, child: child!),
         );
       },
     );
@@ -164,6 +172,14 @@ class _SettingsPageState extends State<SettingsPage> {
               trailing: const Icon(Icons.chevron_right),
               onTap: () => LanguagePage.open(context),
             ),
+            if (c.showCurrency)
+              ListTile(
+                leading: const Icon(Icons.payments_outlined),
+                title: Text(tr('currency')),
+                subtitle: Text(currencyLabel(s.currency)),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () async => s.currency = await CurrencyPage.open(context, s.currency) ?? s.currency,
+              ),
             if (c.showUnits)
             ListTile(
               leading: const Icon(Icons.straighten),

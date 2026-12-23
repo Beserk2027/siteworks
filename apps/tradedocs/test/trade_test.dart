@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:site_core/site_core.dart';
 import 'package:tradedocs/docs.dart';
 import 'package:tradedocs/hs.dart';
 
@@ -20,6 +21,14 @@ void main() {
     expect(r.vat, closeTo(583.275, 1e-6));
     expect(r.landed, closeTo(12448.775, 1e-6));
     expect(r.sellPrice, closeTo(136.936525, 1e-6));
+  });
+  test('amounts follow the currency of the document', () {
+    final d = TradeDoc(id: 'a', type: DocType.proforma, number: 'PI-1', date: DateTime(2026), f: {'currency': 'JPY'},
+        lines: [for (var i = 0; i < 3; i++) Line(qty: 1, price: 100.4)]);
+    expect(d.total, 300);
+    Settings.instance.currency = 'KWD';
+    expect(TradeDoc.fromJson(d.toJson()).currency, 'JPY');
+    expect(TradeDoc(id: 'b', type: DocType.proforma, number: 'PI-2', date: DateTime(2026)).currency, 'KWD');
   });
   test('copy proforma to packing list keeps lines', () async {
     final d = TradeDoc(id: 'a', type: DocType.proforma, number: 'PI-1', date: DateTime(2026), lines: [Line(desc: 'Rebar 12mm', hs: '7214', qty: 20, unit: 't', price: 600, netKg: 20000, grossKg: 20100, packages: 10)]);

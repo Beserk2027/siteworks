@@ -1,4 +1,5 @@
 import 'package:flutter/services.dart';
+import 'package:intl/intl.dart' show NumberFormat;
 import 'package:material_ui/material_ui.dart';
 
 import 'strings.dart';
@@ -43,6 +44,10 @@ class NumberInputFormatter extends TextInputFormatter {
     return TextEditingValue(text: text, selection: TextSelection.collapsed(offset: caret));
   }
 }
+
+/// A number as it goes into a text field: no thousands marks, and no decimals
+/// lost (2.125 stays 2.125).
+String editNumber(double v) => NumberFormat('0.######', 'en').format(v);
 
 const numberInput = <TextInputFormatter>[NumberInputFormatter()];
 const signedNumberInput = <TextInputFormatter>[NumberInputFormatter(signed: true)];

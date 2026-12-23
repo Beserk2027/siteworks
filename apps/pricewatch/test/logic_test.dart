@@ -13,6 +13,23 @@ void main() {
     expect(s.change(2), closeTo(21, 1e-9));
     expect(s.change(12), isNull);
   });
+  test('prices in different currencies are not compared', () {
+    final now = DateTime(2026, 3);
+    final all = [
+      PriceEntry('Cement', 'A', 20, 'bag', DateTime(2026, 2, 20), currency: 'AED'),
+      PriceEntry('Cement', 'B', 18, 'bag', DateTime(2026, 2, 10), currency: 'AED'),
+      PriceEntry('Cement', 'C', 2, 'bag', DateTime(2026, 2, 5), currency: 'KWD'),
+      PriceEntry('Cement', 'D', 1, 'bag', DateTime(2025, 2, 5), currency: 'KWD'),
+    ];
+    expect(cheapest(all, now).map((e) => e.supplier), ['B', 'C']);
+    expect(cheapest([all.last], now).single.supplier, 'D');
+    expect(PriceEntry.fromJson(all.first.toJson()).currency, 'AED');
+    expect(PriceEntry.fromJson({'m': 'Old', 'p': 5}).currency, '');
+  });
+  test('splits the currency from a unit', () {
+    expect(splitUnit('USD/m³'), ('USD', '/m³'));
+    expect(splitUnit('index'), isNull);
+  });
   test('groups prices by material', () {
     final g = byMaterial([
       PriceEntry('Cement', 'A', 1.2, 'bag', DateTime(2026, 1)),

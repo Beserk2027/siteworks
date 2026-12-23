@@ -29,7 +29,6 @@
  "Email": "E-Mail",
  "Address": "Adresse",
  "Tax / VAT number": "USt-ID / Steuernummer",
- "Currency code": "Währungscode",
  "Default VAT %": "Standard-MwSt. %",
  "Standard terms": "Standardbedingungen",
  "Logo": "Logo",
@@ -102,5 +101,6 @@
  "Area (m²)": "Fläche (m²)",
  "Post-construction deep cleaning": "Grundreinigung nach Bauarbeiten",
  "Debris removal": "Bauschuttentsorgung",
- "trip": "Fahrt"
+ "trip": "Fahrt",
+ "The rate is left at 0 because this item is priced in {code}.": "Der Preis bleibt 0, weil diese Position in {code} hinterlegt ist."
 }

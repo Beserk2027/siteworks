@@ -103,5 +103,10 @@
  "Browse the dramas or pick a genre": "Tingnan ang mga serye o pumili ng genre",
  "Open a series to watch its trailer and free episodes": "Magbukas ng serye para sa trailer at mga libreng episode",
  "Tap the bookmark to keep it in My list": "I-tap ang bookmark para itabi sa Aking listahan",
- "Are you a creator? Open Creators to publish your own series": "Gumagawa ka ba ng serye? Buksan ang Mga creator para ilathala ang sarili mong serye"
+ "Are you a creator? Open Creators to publish your own series": "Gumagawa ka ba ng serye? Buksan ang Mga creator para ilathala ang sarili mong serye",
+ "Currency": "Currency",
+ "Search by name or code": "Maghanap ayon sa pangalan o code",
+ "Changing the currency does not convert amounts you have already typed.": "Hindi kino-convert ang mga halagang nailagay mo na kapag pinalitan ang currency.",
+ "Use {code}": "Gamitin ang {code}",
+ "Rates by ExchangeRate-API": "Palitan mula sa ExchangeRate-API"
 }

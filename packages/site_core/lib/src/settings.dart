@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'currency.dart';
 import 'languages.dart';
 
 /// App-wide settings stored on the device.
@@ -13,6 +14,7 @@ class Settings extends ChangeNotifier {
     final prefs = await SharedPreferences.getInstance();
     instance = Settings._(prefs);
     await Translations.load(instance.languageCode);
+    await CurrencyNames.load();
     return instance;
   }
 
@@ -36,6 +38,26 @@ class Settings extends ChangeNotifier {
 
   void _setLanguage(String v) {
     _prefs.setString('lang', v);
+    notifyListeners();
+  }
+
+  /// Set at the start of an app. The web apps share one storage, and a currency
+  /// chosen in one must not change what the amounts in another one mean.
+  String appId = '';
+
+  String get _currencyKey => 'currency_$appId';
+
+  /// The currency the user chose for this app, or null.
+  String? get chosenCurrency {
+    final c = _prefs.getString(_currencyKey);
+    return c == null || c.isEmpty ? null : c;
+  }
+
+  /// The currency for new documents and amounts: the chosen one, or until then
+  /// the one of the phone's country.
+  String get currency => chosenCurrency ?? deviceCurrency();
+  set currency(String v) {
+    _prefs.setString(_currencyKey, v);
     notifyListeners();
   }
 

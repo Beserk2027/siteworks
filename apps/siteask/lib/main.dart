@@ -6,6 +6,7 @@ import 'home.dart';
 const config = AppConfig(
   appId: 'siteask',
   showUnits: false,
+  showCurrency: true,
   appName: 'SiteAsk AI',
   appNameAr: 'سايت آسك للذكاء الاصطناعي',
   seedColor: 0xFF5E35B1,

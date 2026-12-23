@@ -139,10 +139,11 @@ class AiClient {
     final own = OwnKey.active;
     if (!own && !Quota.unlimited && Quota.left <= 0) throw AiError('limit');
     final lang = languageEnglishName(Settings.instance.languageCode);
+    final currency = Settings.instance.chosenCurrency;
     final messages = [
       {
         'role': 'system',
-        'content': '$basePrompt\nThe app is set to $lang; use it when the user\'s language is unclear.\n\n${expert.prompt}',
+        'content': '$basePrompt\nThe app is set to $lang; use it when the user\'s language is unclear.${currency == null ? '' : ' Write amounts in $currency unless the user names another currency.'}\n\n${expert.prompt}',
       },
       for (final m in history.skip(history.length > _maxHistory ? history.length - _maxHistory : 0))
         {'role': m.role, 'content': m.text},

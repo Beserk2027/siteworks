@@ -1,10 +1,12 @@
 import 'package:site_core/site_core.dart';
 
 import 'home.dart';
+import 'model.dart';
 
 const config = AppConfig(
   appId: 'sitequote',
   showUnits: false,
+  showCurrency: true,
   appName: 'SiteQuote',
   appNameAr: 'سايت كوت للعروض',
   seedColor: 0xFF1E5AA8,
@@ -15,4 +17,4 @@ const config = AppConfig(
 /// Free version: 3 new documents a month, with a small footer line.
 const freeDocs = MonthlyQuota('docs', 3);
 
-void main() => runSiteApp(config, (_) => const HomePage());
+void main() => runSiteApp(config, (_) => const HomePage(), prepare: Repo.migrate);

@@ -29,7 +29,6 @@
  "Email": "ईमेल",
  "Address": "पता",
  "Tax / VAT number": "VAT / TRN नंबर",
- "Currency code": "मुद्रा कोड",
  "Default VAT %": "डिफ़ॉल्ट VAT %",
  "Standard terms": "मानक शर्तें",
  "Logo": "लोगो",
@@ -102,5 +101,6 @@
  "Area (m²)": "क्षेत्रफल (m²)",
  "Post-construction deep cleaning": "निर्माण के बाद गहरी सफ़ाई",
  "Debris removal": "मलबा हटाना",
- "trip": "फेरा"
+ "trip": "फेरा",
+ "The rate is left at 0 because this item is priced in {code}.": "दर 0 रखी गई है क्योंकि इस आइटम की कीमत {code} में है।"
 }

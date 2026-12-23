@@ -20,10 +20,11 @@ const _s = {
     'notes': 'Notes', 'valid_days': 'Valid for (days)', 'subtotal': 'Subtotal', 'total': 'Total',
     'pdf': 'PDF', 'to_invoice': 'Convert to invoice', 'converted': 'Invoice created',
     'name': 'Company name', 'phone': 'Phone', 'email': 'Email', 'address': 'Address', 'tax_no': 'Tax / VAT number',
-    'currency': 'Currency code', 'default_vat': 'Default VAT %', 'terms': 'Standard terms', 'logo': 'Logo', 'pick_logo': 'Choose logo',
+    'default_vat': 'Default VAT %', 'terms': 'Standard terms', 'logo': 'Logo', 'pick_logo': 'Choose logo',
     'remove_logo': 'Remove logo', 'saved': 'Saved', 'empty_library': 'Save items you use often, with your rates.',
     'save_to_library': 'Save to library', 'free_left': 'Free documents left this month', 'generate': 'Add items',
     'confirm_delete': 'Delete this document?',
+    'other_currency': 'The rate is left at 0 because this item is priced in {code}.',
   },
   'ar': {
     'quotes': 'العروض', 'invoices': 'الفواتير', 'new_quote': 'عرض جديد', 'company': 'بيانات الشركة',
@@ -34,10 +35,11 @@ const _s = {
     'notes': 'ملاحظات', 'valid_days': 'صالح لمدة (أيام)', 'subtotal': 'المجموع', 'total': 'الإجمالي',
     'pdf': 'PDF', 'to_invoice': 'تحويل إلى فاتورة', 'converted': 'تم إنشاء الفاتورة',
     'name': 'اسم الشركة', 'phone': 'الهاتف', 'email': 'البريد الإلكتروني', 'address': 'العنوان', 'tax_no': 'الرقم الضريبي',
-    'currency': 'رمز العملة', 'default_vat': 'الضريبة الافتراضية %', 'terms': 'الشروط المعتادة', 'logo': 'الشعار', 'pick_logo': 'اختر الشعار',
+    'default_vat': 'الضريبة الافتراضية %', 'terms': 'الشروط المعتادة', 'logo': 'الشعار', 'pick_logo': 'اختر الشعار',
     'remove_logo': 'إزالة الشعار', 'saved': 'تم الحفظ', 'empty_library': 'احفظ البنود التي تستخدمها كثيراً مع أسعارك.',
     'save_to_library': 'حفظ في المكتبة', 'free_left': 'المستندات المجانية المتبقية هذا الشهر', 'generate': 'إضافة البنود',
     'confirm_delete': 'حذف هذا المستند؟',
+    'other_currency': 'تُرك السعر 0 لأن هذا البند مسعّر بعملة {code}.',
   },
 };
 
@@ -61,7 +63,7 @@ class _HomePageState extends State<HomePage> {
   Future<void> _newQuote() async {
     if (!freeDocs.available && !await requirePro(context, config)) return;
     final c = Repo.company();
-    final d = QuoteDoc(id: newId(), kind: DocKind.quote, number: Repo.nextNumber(DocKind.quote), date: DateTime.now(), vatPct: c.vatPct);
+    final d = QuoteDoc(id: newId(), kind: DocKind.quote, number: Repo.nextNumber(DocKind.quote), date: DateTime.now(), currency: Settings.instance.currency, vatPct: c.vatPct);
     if (!mounted) return;
     await Navigator.of(context).push(MaterialPageRoute(builder: (_) => EditorPage(doc: d, isNew: true)));
     setState(() {});
@@ -71,7 +73,6 @@ class _HomePageState extends State<HomePage> {
   Widget build(BuildContext context) {
     final kind = _tab == 0 ? DocKind.quote : DocKind.invoice;
     final docs = Repo.docs().where((d) => d.kind == kind).toList();
-    final cur = Repo.company().currency;
     return SiteScaffold(
       config: config,
       actions: [
@@ -111,7 +112,7 @@ class _HomePageState extends State<HomePage> {
                       return ListTile(
                         title: Text(d.client.isEmpty ? d.number : '${d.client} · ${d.number}'),
                         subtitle: Text('${localDate(DateFormat.yMMMd, d.date)}${d.project.isEmpty ? '' : ' · ${d.project}'}'),
-                        trailing: Text(ltr('$cur ${money(d.total)}')),
+                        trailing: Text(ltr(moneyText(d.total, d.currency))),
                         onTap: () async {
                           await Navigator.of(context).push(MaterialPageRoute(builder: (_) => EditorPage(doc: d)));
                           setState(() {});
@@ -175,7 +176,7 @@ class _EditorPageState extends State<EditorPage> {
 
   Future<void> _editItem([int? index]) async {
     final item = index == null ? LineItem() : d.items[index];
-    final result = await showDialog<LineItem>(context: context, builder: (_) => ItemDialog(item: item));
+    final result = await showDialog<LineItem>(context: context, builder: (_) => ItemDialog(item: item, currency: d.currency));
     if (result == null) return;
     setState(() {
       if (index == null) d.items.add(result);
@@ -191,12 +192,14 @@ class _EditorPageState extends State<EditorPage> {
           ? Padding(padding: const EdgeInsets.all(24), child: Text(tr('empty_library')))
           : ListView(children: [
               for (final l in lib)
-                ListTile(title: Text(l.desc), subtitle: Text(l.unit), trailing: Text(_n(l.rate)), onTap: () => Navigator.pop(context, l)),
+                ListTile(title: Text(l.desc), subtitle: Text(l.unit), trailing: Text(ltr(moneyText(l.rate, l.currency, rate: true))), onTap: () => Navigator.pop(context, l)),
             ]),
     );
     if (picked == null) return;
-    setState(() => d.items.add(LineItem(desc: picked.desc, unit: picked.unit, rate: picked.rate)));
+    final same = picked.currency == d.currency;
+    setState(() => d.items.add(LineItem(desc: picked.desc, unit: picked.unit, rate: same ? picked.rate : 0)));
     _save();
+    if (!same && mounted) showNote(context, tr('other_currency').replaceAll('{code}', ltr(picked.currency)));
   }
 
   Future<void> _quickEstimate() async {
@@ -206,7 +209,7 @@ class _EditorPageState extends State<EditorPage> {
       builder: (_) => const QuickEstimateSheet(),
     );
     if (items == null) return;
-    setState(() => d.items.addAll(applyLibraryRates(items, Repo.library())));
+    setState(() => d.items.addAll(applyLibraryRates(items, Repo.library(), d.currency)));
     _save();
   }
 
@@ -228,7 +231,7 @@ class _EditorPageState extends State<EditorPage> {
 
   @override
   Widget build(BuildContext context) {
-    final cur = Repo.company().currency;
+    final cur = d.currency;
     return PopScope(
       onPopInvokedWithResult: (_, _) => _save(),
       child: SiteScaffold(
@@ -266,6 +269,14 @@ class _EditorPageState extends State<EditorPage> {
             _text('client', d.client, (v) => d.client = v),
             _text('client_phone', d.clientPhone, (v) => d.clientPhone = v),
             _text('project', d.project, (v) => d.project = v),
+            CurrencyField(
+              value: cur,
+              onChanged: (v) {
+                setState(() => d.currency = v);
+                _save();
+              },
+            ),
+            const SizedBox(height: 10),
             Row(children: [
               Text(tr('items'), style: Theme.of(context).textTheme.titleMedium),
               const Spacer(),
@@ -289,8 +300,8 @@ class _EditorPageState extends State<EditorPage> {
                 child: Card(
                   child: ListTile(
                     title: Text(d.items[i].desc.isEmpty ? '—' : d.items[i].desc),
-                    subtitle: Text(ltr('${_n(d.items[i].qty)} ${d.items[i].unit} × ${money(d.items[i].rate)}')),
-                    trailing: Text(money(d.items[i].total)),
+                    subtitle: Text(ltr('${_n(d.items[i].qty)} ${d.items[i].unit} × ${formatMoney(d.items[i].rate, cur, rate: true)}')),
+                    trailing: Text(formatMoney(d.lineTotal(d.items[i]), cur)),
                     onTap: () => _editItem(i).then((_) => setState(() {})),
                   ),
                 ),
@@ -308,11 +319,11 @@ class _EditorPageState extends State<EditorPage> {
               child: Padding(
                 padding: const EdgeInsets.all(12),
                 child: Column(children: [
-                  _totalRow(tr('subtotal'), ltr('$cur ${money(d.subtotal)}')),
-                  if (d.discountPct > 0) _totalRow(tr('discount'), ltr('- $cur ${money(d.discount)}')),
-                  if (d.vatPct > 0) _totalRow(tr('vat'), ltr('$cur ${money(d.vat)}')),
+                  _totalRow(tr('subtotal'), ltr(moneyText(d.subtotal, cur))),
+                  if (d.discountPct > 0) _totalRow(tr('discount'), ltr('- ${moneyText(d.discount, cur)}')),
+                  if (d.vatPct > 0) _totalRow(tr('vat'), ltr(moneyText(d.vat, cur))),
                   const Divider(),
-                  _totalRow(tr('total'), ltr('$cur ${money(d.total)}'), bold: true),
+                  _totalRow(tr('total'), ltr(moneyText(d.total, cur)), bold: true),
                 ]),
               ),
             ),
@@ -332,8 +343,9 @@ class _EditorPageState extends State<EditorPage> {
 }
 
 class ItemDialog extends StatefulWidget {
-  const ItemDialog({super.key, required this.item});
+  const ItemDialog({super.key, required this.item, required this.currency});
   final LineItem item;
+  final String currency;
   @override
   State<ItemDialog> createState() => _ItemDialogState();
 }
@@ -341,8 +353,8 @@ class ItemDialog extends StatefulWidget {
 class _ItemDialogState extends State<ItemDialog> {
   late final _desc = TextEditingController(text: widget.item.desc);
   late final _unit = TextEditingController(text: widget.item.unit);
-  late final _qty = TextEditingController(text: _n(widget.item.qty).replaceAll(',', ''));
-  late final _rate = TextEditingController(text: _n(widget.item.rate).replaceAll(',', ''));
+  late final _qty = TextEditingController(text: editNumber(widget.item.qty));
+  late final _rate = TextEditingController(text: editNumber(widget.item.rate));
 
   @override
   void dispose() {
@@ -372,7 +384,7 @@ class _ItemDialogState extends State<ItemDialog> {
           Row(children: [
             Expanded(child: TextField(controller: _qty, keyboardType: const TextInputType.numberWithOptions(decimal: true), inputFormatters: numberInput, decoration: InputDecoration(labelText: tr('qty')))),
             const SizedBox(width: 8),
-            Expanded(child: TextField(controller: _rate, keyboardType: const TextInputType.numberWithOptions(decimal: true), inputFormatters: numberInput, decoration: InputDecoration(labelText: tr('rate')))),
+            Expanded(child: TextField(controller: _rate, keyboardType: const TextInputType.numberWithOptions(decimal: true), inputFormatters: numberInput, decoration: InputDecoration(labelText: '${tr('rate')} (${ltr(widget.currency)})'))),
           ]),
         ]),
       ),
@@ -381,8 +393,8 @@ class _ItemDialogState extends State<ItemDialog> {
           onPressed: () async {
             if (_desc.text.trim().isEmpty) return;
             _apply();
-            final lib = Repo.library()..removeWhere((l) => l.desc == widget.item.desc);
-            lib.add(LibItem(widget.item.desc, widget.item.unit, widget.item.rate));
+            final lib = Repo.library()..removeWhere((l) => l.desc == widget.item.desc && l.currency == widget.currency);
+            lib.add(LibItem(widget.item.desc, widget.item.unit, widget.item.rate, widget.currency));
             await Repo.saveLibrary(lib);
             if (context.mounted) showNote(context, tr('saved'));
           },
@@ -509,7 +521,11 @@ class _CompanyPageState extends State<CompanyPage> {
           _f('email', c.email, (v) => c.email = v),
           _f('address', c.address, (v) => c.address = v, lines: 2),
           _f('tax_no', c.taxNo, (v) => c.taxNo = v),
-          _f('currency', c.currency, (v) => c.currency = v.toUpperCase()),
+          CurrencyField(
+            value: appCurrency(context),
+            onChanged: (v) => setState(() => Settings.instance.currency = v),
+          ),
+          const SizedBox(height: 10),
           _f('default_vat', _n(c.vatPct), (v) => c.vatPct = double.tryParse(v) ?? 0, number: true),
           _f('terms', c.terms, (v) => c.terms = v, lines: 4),
         ],
@@ -535,9 +551,9 @@ class _LibraryPageState extends State<LibraryPage> {
       title: tr('library'),
       floatingActionButton: FloatingActionButton(
         onPressed: () async {
-          final item = await showDialog<LineItem>(context: context, builder: (_) => ItemDialog(item: LineItem()));
+          final item = await showDialog<LineItem>(context: context, builder: (_) => ItemDialog(item: LineItem(), currency: Settings.instance.currency));
           if (item == null) return;
-          setState(() => _lib = Repo.library()..add(LibItem(item.desc, item.unit, item.rate)));
+          setState(() => _lib = Repo.library()..add(LibItem(item.desc, item.unit, item.rate, Settings.instance.currency)));
           await Repo.saveLibrary(_lib);
         },
         child: const Icon(Icons.add),
@@ -552,7 +568,7 @@ class _LibraryPageState extends State<LibraryPage> {
                     setState(() => _lib.removeAt(i));
                     Repo.saveLibrary(_lib);
                   },
-                  child: ListTile(title: Text(_lib[i].desc), subtitle: Text(_lib[i].unit), trailing: Text(_n(_lib[i].rate))),
+                  child: ListTile(title: Text(_lib[i].desc), subtitle: Text(_lib[i].unit), trailing: Text(ltr(moneyText(_lib[i].rate, _lib[i].currency, rate: true)))),
                 ),
             ]),
     );

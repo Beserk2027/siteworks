@@ -33,7 +33,7 @@ const docFields = ['buyer', 'consignee', 'incoterm', 'port_loading', 'port_disch
 
 class TradeDoc {
   TradeDoc({required this.id, required this.type, required this.number, required this.date, Map<String, String>? f, List<Line>? lines})
-      : f = f ?? {'currency': 'USD', 'incoterm': 'FOB'},
+      : f = f ?? {'currency': Settings.instance.currency, 'incoterm': 'FOB'},
         lines = lines ?? [];
   final String id;
   DocType type;
@@ -42,7 +42,12 @@ class TradeDoc {
   Map<String, String> f;
   List<Line> lines;
 
-  double get total => lines.fold(0, (a, l) => a + l.amount);
+  /// Kept with the document. Empty in a few old ones, where it was left out.
+  String get currency => f['currency'] ?? '';
+
+  /// Amounts are rounded to the currency, so the printed ones add up.
+  double amountOf(Line l) => roundMoney(l.amount, currency);
+  double get total => lines.fold(0, (a, l) => a + amountOf(l));
   double get net => lines.fold(0, (a, l) => a + l.netKg);
   double get gross => lines.fold(0, (a, l) => a + l.grossKg);
   int get packages => lines.fold(0, (a, l) => a + l.packages);
@@ -70,9 +75,8 @@ const fieldLabels = {
 
 Future<Uint8List> buildDocPdf(TradeDoc d, Map<String, String> seller) async {
   final theme = await PdfFonts.theme();
-  final money = NumberFormat('#,##0.00');
   final n = NumberFormat('#,##0.##');
-  final cur = d.f['currency'] ?? '';
+  final cur = d.currency;
   final packing = d.type == DocType.packing;
   pw.Widget box(String en, String ar, String v) => pw.Container(
         padding: const pw.EdgeInsets.all(4),
@@ -89,7 +93,7 @@ Future<Uint8List> buildDocPdf(TradeDoc d, Map<String, String> seller) async {
     for (var i = 0; i < d.lines.length; i++)
       packing
           ? ['${i + 1}', pdfText(d.lines[i].desc, style: const pw.TextStyle(fontSize: 8)), d.lines[i].hs, pdfText('${n.format(d.lines[i].qty)} ${d.lines[i].unit}', style: const pw.TextStyle(fontSize: 8)), '${d.lines[i].packages}', n.format(d.lines[i].netKg), n.format(d.lines[i].grossKg)]
-          : ['${i + 1}', pdfText(d.lines[i].desc, style: const pw.TextStyle(fontSize: 8)), d.lines[i].hs, pdfText('${n.format(d.lines[i].qty)} ${d.lines[i].unit}', style: const pw.TextStyle(fontSize: 8)), money.format(d.lines[i].price), money.format(d.lines[i].amount)],
+          : ['${i + 1}', pdfText(d.lines[i].desc, style: const pw.TextStyle(fontSize: 8)), d.lines[i].hs, pdfText('${n.format(d.lines[i].qty)} ${d.lines[i].unit}', style: const pw.TextStyle(fontSize: 8)), formatMoney(d.lines[i].price, cur, rate: true), formatMoney(d.amountOf(d.lines[i]), cur)],
   ];
   return buildPdfBytes(() => pw.Document(theme: theme)..addPage(pw.MultiPage(
     margin: const pw.EdgeInsets.all(28),
@@ -132,7 +136,7 @@ Future<Uint8List> buildDocPdf(TradeDoc d, Map<String, String> seller) async {
       pw.Align(
         alignment: pw.Alignment.centerRight,
         child: pw.Column(crossAxisAlignment: pw.CrossAxisAlignment.end, children: [
-          if (!packing) pdfText('${pdfPair('Total', 'الإجمالي')}: $cur ${money.format(d.total)}', style: pw.TextStyle(fontWeight: pw.FontWeight.bold)),
+          if (!packing) pdfText('${pdfPair('Total', 'الإجمالي')}: ${moneyText(d.total, cur)}', style: pw.TextStyle(fontWeight: pw.FontWeight.bold)),
           pdfText('${pdfPair('Packages', 'الطرود')}: ${d.packages}   ${pdfPair('Net', 'الصافي')}: ${n.format(d.net)} kg   ${pdfPair('Gross', 'القائم')}: ${n.format(d.gross)} kg', style: const pw.TextStyle(fontSize: 9)),
         ]),
       ),

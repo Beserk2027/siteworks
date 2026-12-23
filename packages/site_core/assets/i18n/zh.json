@@ -103,5 +103,10 @@
  "Browse the dramas or pick a genre": "浏览剧集或选择类型",
  "Open a series to watch its trailer and free episodes": "打开剧集观看预告片和免费分集",
  "Tap the bookmark to keep it in My list": "点按书签，把它保存到“我的列表”",
- "Are you a creator? Open Creators to publish your own series": "您自己制作剧集吗？打开“创作者”发布您的作品"
+ "Are you a creator? Open Creators to publish your own series": "您自己制作剧集吗？打开“创作者”发布您的作品",
+ "Currency": "货币",
+ "Search by name or code": "按名称或代码搜索",
+ "Changing the currency does not convert amounts you have already typed.": "更改货币不会换算您已输入的金额。",
+ "Use {code}": "使用 {code}",
+ "Rates by ExchangeRate-API": "汇率由 ExchangeRate-API 提供"
 }

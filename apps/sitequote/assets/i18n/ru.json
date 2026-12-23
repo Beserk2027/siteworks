@@ -29,7 +29,6 @@
  "Email": "Эл. почта",
  "Address": "Адрес",
  "Tax / VAT number": "ИНН / номер НДС",
- "Currency code": "Код валюты",
  "Default VAT %": "НДС по умолчанию %",
  "Standard terms": "Стандартные условия",
  "Logo": "Логотип",
@@ -102,5 +101,6 @@
  "Area (m²)": "Площадь (м²)",
  "Post-construction deep cleaning": "Генеральная уборка после строительства",
  "Debris removal": "Вывоз строительного мусора",
- "trip": "рейс"
+ "trip": "рейс",
+ "The rate is left at 0 because this item is priced in {code}.": "Цена оставлена 0, потому что цена этой позиции указана в {code}."
 }
