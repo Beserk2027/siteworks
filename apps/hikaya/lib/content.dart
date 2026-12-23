@@ -3,6 +3,8 @@
 /// appear without an app update.
 library;
 
+import 'package:site_core/site_core.dart';
+
 const genres = <String, (String, String)>{
   'romance': ('Romance', 'رومانسي'),
   'revenge': ('Revenge', 'انتقام'),
@@ -84,8 +86,8 @@ class Series {
         tools: (j['tools'] ?? '') as String,
       );
 
-  String titleIn(bool ar) => ar && titleAr.isNotEmpty ? titleAr : title;
-  String synopsisIn(bool ar) => ar && synopsisAr.isNotEmpty ? synopsisAr : synopsis;
+  String get localTitle => pick(title, titleAr);
+  String get localSynopsis => pick(synopsis, synopsisAr);
   bool get isPaid => buyUrl.isNotEmpty;
   int get paidEpisodes => (episodes - free.length).clamp(0, 100000);
 

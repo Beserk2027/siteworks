@@ -1,3 +1,5 @@
+import 'package:site_core/site_core.dart';
+
 /// Common HS 4-digit headings for construction and general trading, with
 /// search words. A starting point only: the national tariff and customs
 /// broker decide the final 6 to 12 digit code.
@@ -89,7 +91,7 @@ List<Hs> searchHs(String q) {
   if (words.isEmpty) return [];
   final scored = <(Hs, int)>[];
   for (final h in hsTable) {
-    final hay = '${h.code} ${h.en} ${h.ar} ${h.words}'.toLowerCase();
+    final hay = '${h.code} ${h.en} ${h.ar} ${pick(h.en, h.ar)} ${h.words}'.toLowerCase();
     final score = words.where(hay.contains).length;
     if (score > 0) scored.add((h, score));
   }

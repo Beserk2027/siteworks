@@ -30,7 +30,7 @@ const _s = {
   },
 };
 
-String _st(Status s) => Strings.isArabic ? statusAr[s]! : statusEn[s]!;
+String _st(Status s) => pick(statusEn[s]!, statusAr[s]!);
 Color _stColor(Status s) => switch (s) { Status.open => Colors.red, Status.progress => Colors.orange, Status.closed => Colors.green };
 
 Future<String?> pickPhoto(BuildContext context, {int max = 900}) async {
@@ -204,7 +204,7 @@ class _ProjectPageState extends State<ProjectPage> {
             ListTile(
               leading: CircleAvatar(backgroundColor: _stColor(d.status), foregroundColor: Colors.white, child: Text('${p.defects.indexOf(d) + 1}')),
               title: Text(d.title),
-              subtitle: Text('${d.location} · ${Strings.isArabic ? trades[d.trade].$2 : trades[d.trade].$1}'),
+              subtitle: Text('${d.location} · ${pick(trades[d.trade].$1, trades[d.trade].$2)}'),
               trailing: d.photos.isEmpty ? null : const Icon(Icons.photo_outlined),
               onTap: () => _edit(d),
             ),
@@ -266,7 +266,6 @@ class _DefectPageState extends State<DefectPage> {
 
   @override
   Widget build(BuildContext context) {
-    final ar = Strings.isArabic;
     return SiteScaffold(
       config: config,
       showSettings: false,
@@ -290,7 +289,7 @@ class _DefectPageState extends State<DefectPage> {
             key: ValueKey(d.trade),
             initialValue: d.trade,
             decoration: InputDecoration(labelText: _tradeTouched ? tr('trade') : tr('suggested')),
-            items: [for (var i = 0; i < trades.length; i++) DropdownMenuItem(value: i, child: Text(ar ? trades[i].$2 : trades[i].$1))],
+            items: [for (var i = 0; i < trades.length; i++) DropdownMenuItem(value: i, child: Text(pick(trades[i].$1, trades[i].$2)))],
             onChanged: (v) => setState(() {
               _tradeTouched = true;
               d.trade = v ?? d.trade;
@@ -299,7 +298,7 @@ class _DefectPageState extends State<DefectPage> {
           const SizedBox(height: 10),
           Text(tr('priority')),
           SegmentedButton<int>(
-            segments: [for (var i = 0; i < 3; i++) ButtonSegment(value: i, label: Text(ar ? prioAr[i] : prioEn[i]))],
+            segments: [for (var i = 0; i < 3; i++) ButtonSegment(value: i, label: Text(pick(prioEn[i], prioAr[i])))],
             selected: {d.priority},
             onSelectionChanged: (v) => setState(() => d.priority = v.first),
           ),

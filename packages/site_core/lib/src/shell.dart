@@ -8,6 +8,8 @@ import 'ads.dart';
 import 'app_config.dart';
 import 'billing.dart';
 import 'how_to.dart';
+import 'language_page.dart';
+import 'languages.dart';
 import 'license.dart';
 import 'remote_config.dart';
 import 'settings.dart';
@@ -36,12 +38,12 @@ class SiteApp extends StatelessWidget {
       builder: (context, _) {
         final lang = Settings.instance.languageCode;
         return MaterialApp(
-          title: lang == 'ar' ? config.appNameAr : config.appName,
+          title: appTitle(config),
           debugShowCheckedModeBanner: false,
           theme: buildTheme(config.seedColor, Brightness.light),
           darkTheme: buildTheme(config.seedColor, Brightness.dark),
           locale: Locale(lang),
-          supportedLocales: const [Locale('en'), Locale('ar')],
+          supportedLocales: [for (final l in appLanguages) Locale(l.$1)],
           localizationsDelegates: GlobalMaterialLocalizations.delegates,
           home: Builder(builder: home),
         );
@@ -51,7 +53,7 @@ class SiteApp extends StatelessWidget {
 }
 
 /// App name in the current language.
-String appTitle(AppConfig c) => Strings.isArabic ? c.appNameAr : c.appName;
+String appTitle(AppConfig c) => pick(c.appName, c.appNameAr);
 
 /// A screen with the app bar, a settings button and the banner slot.
 class SiteScaffold extends StatelessWidget {
@@ -87,6 +89,7 @@ class SiteScaffold extends StatelessWidget {
             : Text(title ?? appTitle(config)),
         actions: [
           ...actions,
+          if (home) const LanguageButton(),
           if (home)
             IconButton(
               tooltip: tr('how_to'),
@@ -157,14 +160,9 @@ class _SettingsPageState extends State<SettingsPage> {
             ListTile(
               leading: const Icon(Icons.language),
               title: Text(tr('language')),
-              trailing: SegmentedButton<String>(
-                segments: const [
-                  ButtonSegment(value: 'en', label: Text('EN')),
-                  ButtonSegment(value: 'ar', label: Text('ع')),
-                ],
-                selected: {s.languageCode},
-                onSelectionChanged: (v) => s.languageCode = v.first,
-              ),
+              subtitle: Text(languageName(s.languageCode)),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => LanguagePage.open(context),
             ),
             if (c.showUnits)
             ListTile(

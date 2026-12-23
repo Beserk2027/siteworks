@@ -231,10 +231,10 @@ class _RecipesTabState extends State<RecipesTab> {
   bool _matches(Recipe r) {
     if (_q.isEmpty) return true;
     final q = _q.toLowerCase();
-    if (r.en.toLowerCase().contains(q) || r.ar.contains(q)) return true;
+    if (r.en.toLowerCase().contains(q) || r.name.toLowerCase().contains(q) || r.ar.contains(q)) return true;
     return r.lines.any((l) {
       final i = Content.instance.ingredients[l.id]!;
-      return i.en.toLowerCase().contains(q) || i.ar.contains(q);
+      return i.en.toLowerCase().contains(q) || i.name.toLowerCase().contains(q) || i.ar.contains(q);
     });
   }
 

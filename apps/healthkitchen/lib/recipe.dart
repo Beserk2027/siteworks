@@ -37,20 +37,20 @@ const conditionIcons = {
 String fmtNutrient(String k, double v) {
   final u = nutrientUnit[k]!;
   final n = k == 'kcal' || u == 'mg' && k != 'fe' ? v.round().toString() : v.toStringAsFixed(1);
-  if (k == 'kcal') return '$n ${Strings.isArabic ? 'سعرة' : 'kcal'}';
-  return '$n ${u == 'g' ? (Strings.isArabic ? 'غ' : 'g') : (Strings.isArabic ? 'ملغ' : 'mg')}';
+  if (k == 'kcal') return '$n ${pick('kcal', 'سعرة')}';
+  return '$n ${u == 'g' ? pick('g', 'غ') : pick('mg', 'ملغ')}';
 }
 
 String fmtMins(int n) => Strings.isArabic
     ? arabicCount(n, one: 'دقيقة واحدة', two: 'دقيقتان', few: 'دقائق', many: 'دقيقة')
-    : '$n ${tr('mins')}';
+    : '$n ${pluralForm(tr('mins'), n)}';
 
 /// Grams shown in the user's units.
 String fmtGrams(double g) {
-  if (g > 0 && g < 1) return Settings.instance.metric ? '<1 ${unitName('g')}' : ltr('<0.1 oz');
+  if (g > 0 && g < 1) return Settings.instance.metric ? '<1 ${unitName('g')}' : ltr('<0.1 ${unitName('oz')}');
   if (Settings.instance.metric) return '${g.round()} ${unitName('g')}';
   final oz = g / 28.35;
-  return ltr('${oz < 10 ? oz.toStringAsFixed(1) : oz.round()} oz');
+  return ltr('${oz < 10 ? oz.toStringAsFixed(1) : oz.round()} ${unitName('oz')}');
 }
 
 String lineAmount(Line l, double factor) {
@@ -58,17 +58,15 @@ String lineAmount(Line l, double factor) {
   if (u == null || u == 'g') return fmtGrams(l.grams * factor);
   if (u == 'ml') {
     final ml = l.grams * factor;
-    return Settings.instance.metric ? '${ml.round()} ${unitName('ml')}' : '${(ml / 29.57).toStringAsFixed(1)} fl oz';
+    return Settings.instance.metric ? '${ml.round()} ${unitName('ml')}' : '${(ml / 29.57).toStringAsFixed(1)} ${unitName('fl oz')}';
   }
   final q = l.qty! * factor;
   if (Strings.isArabic && unitCounts.containsKey(u) && (q - q.round()).abs() < 0.05 && q.round() > 1) {
     final (one, two, few) = unitCounts[u]!;
     return arabicCount(q.round(), one: one, two: two, few: few, many: one);
   }
-  var name = unitName(u);
-  if (!Strings.isArabic && q > 1.05 && const {'cup', 'clove', 'can', 'handful'}.contains(u)) name += 's';
-  if (!Strings.isArabic && q > 1.05 && u == 'pinch') name = 'pinches';
-  return '${fmtQty(q)} $name';
+  // A fraction shown as "about 1" still takes the singular.
+  return '${fmtQty(q)} ${pluralForm(unitName(u), (q - q.round()).abs() < 0.05 ? q.round() : q)}';
 }
 
 /// The recipe's photo, or its category icon when there is no photo.
@@ -389,12 +387,12 @@ class _RecipePageState extends State<RecipePage> {
             ListTile(
               contentPadding: EdgeInsets.zero,
               leading: const Icon(Icons.shopping_bag_outlined),
-              title: Text((Strings.isArabic ? s['ar'] : s['en']) as String? ?? ''),
+              title: Text(pick(s['en'] as String? ?? '', s['ar'] as String? ?? '')),
               trailing: const Icon(Icons.open_in_new, size: 18),
               onTap: () => launchUrl(Uri.parse(s['url'] as String), mode: LaunchMode.externalApplication),
             ),
           if ((links.data['disclosure'] as String? ?? '').isNotEmpty)
-            Text((Strings.isArabic ? links.data['disclosure_ar'] ?? links.data['disclosure'] : links.data['disclosure']) as String, style: t.bodySmall),
+            Text(pick(links.data['disclosure'] as String, links.data['disclosure_ar'] as String? ?? ''), style: t.bodySmall),
         ],
         const SizedBox(height: 16),
         Text(tr('disclaimer'), style: t.bodySmall),

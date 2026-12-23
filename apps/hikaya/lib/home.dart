@@ -13,7 +13,7 @@ const _s = {
     'search_hint': 'Search dramas or creators', 'featured': 'Featured', 'new': 'New',
     'empty': 'No dramas here yet.', 'empty_list': 'Tap the bookmark on any drama to keep it here.',
     'loading_fail': 'Could not load the latest dramas. Pull down to try again.',
-    'by': 'by', 'trailer': 'Watch trailer', 'free_eps': 'Free episodes', 'episodes': 'episodes',
+    'by': 'by', 'trailer': 'Watch trailer', 'free_eps': 'Free episodes', 'episodes': 'episode|episodes',
     'unlock': 'Unlock all episodes', 'paid_note': 'You buy directly from the creator. Their store delivers the full series.',
     'free_series': 'This series is free to watch.', 'report': 'Report this drama', 'save_list': 'Save to my list', 'saved': 'Saved',
     'ai_made': 'Made with AI', 'tools': 'Tools used', 'mature': 'Show 18+ dramas', 'mature_tag': '18+',
@@ -158,7 +158,6 @@ class _DiscoverViewState extends State<DiscoverView> {
 
   @override
   Widget build(BuildContext context) {
-    final ar = Strings.isArabic;
     final list = filterSeries(widget.all, query: _q, genre: _genre, showMature: Library.showMature);
     final used = {for (final s in widget.all) ...s.genres};
     return RefreshIndicator(
@@ -185,7 +184,7 @@ class _DiscoverViewState extends State<DiscoverView> {
                 Padding(
                   padding: const EdgeInsetsDirectional.only(end: 6),
                   child: ChoiceChip(
-                    label: Text(ar ? g.value.$2 : g.value.$1),
+                    label: Text(pick(g.value.$1, g.value.$2)),
                     selected: _genre == g.key,
                     onSelected: (_) => setState(() => _genre = _genre == g.key ? null : g.key),
                   ),
@@ -255,7 +254,6 @@ class SeriesCard extends StatelessWidget {
   final Series series;
   @override
   Widget build(BuildContext context) {
-    final ar = Strings.isArabic;
     final t = Theme.of(context).textTheme;
     final s = series;
     return Card(
@@ -280,9 +278,9 @@ class SeriesCard extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.fromLTRB(10, 8, 10, 10),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(s.titleIn(ar), maxLines: 1, overflow: TextOverflow.ellipsis, style: t.titleSmall),
+              Text(s.localTitle, maxLines: 1, overflow: TextOverflow.ellipsis, style: t.titleSmall),
               Text(
-                [if (s.creator.isNotEmpty) ltr(s.creator), if (s.episodes > 0) Strings.isArabic ? arabicCount(s.episodes, one: 'حلقة واحدة', two: 'حلقتان', few: 'حلقات', many: 'حلقة') : '${s.episodes} ${tr('episodes')}'].join(' · '),
+                [if (s.creator.isNotEmpty) ltr(s.creator), if (s.episodes > 0) Strings.isArabic ? arabicCount(s.episodes, one: 'حلقة واحدة', two: 'حلقتان', few: 'حلقات', many: 'حلقة') : '${s.episodes} ${pluralForm(tr('episodes'), s.episodes)}'].join(' · '),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: t.bodySmall,
@@ -323,14 +321,13 @@ class _SeriesPageState extends State<SeriesPage> {
   @override
   Widget build(BuildContext context) {
     final s = widget.series;
-    final ar = Strings.isArabic;
     final t = Theme.of(context).textTheme;
     final saved = Library.isSaved(s.id);
     final report = '${remote.data['report_url']}&series=${Uri.encodeQueryComponent(s.id)}';
     return SiteScaffold(
       config: config,
       showSettings: false,
-      title: s.titleIn(ar),
+      title: s.localTitle,
       actions: [
         IconButton(
           tooltip: tr(saved ? 'saved' : 'save_list'),
@@ -359,7 +356,7 @@ class _SeriesPageState extends State<SeriesPage> {
         Padding(
           padding: const EdgeInsets.all(16),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(s.titleIn(ar), style: t.headlineSmall),
+            Text(s.localTitle, style: t.headlineSmall),
             if (s.creator.isNotEmpty)
               InkWell(
                 onTap: s.creatorUrl.isEmpty ? null : () => open(s.creatorUrl),
@@ -369,11 +366,11 @@ class _SeriesPageState extends State<SeriesPage> {
             Wrap(spacing: 6, runSpacing: 6, children: [
               Chip(avatar: const Icon(Icons.auto_awesome, size: 16), label: Text(tr('ai_made'))),
               for (final g in s.genres)
-                if (genres[g] != null) Chip(label: Text(ar ? genres[g]!.$2 : genres[g]!.$1)),
+                if (genres[g] != null) Chip(label: Text(pick(genres[g]!.$1, genres[g]!.$2))),
               if (s.mature) Chip(label: Text(tr('mature_tag'))),
             ]),
             const SizedBox(height: 12),
-            Text(s.synopsisIn(ar)),
+            Text(s.localSynopsis),
             if (s.tools.isNotEmpty) ...[
               const SizedBox(height: 8),
               Text('${tr('tools')}: ${s.tools}', style: t.bodySmall),

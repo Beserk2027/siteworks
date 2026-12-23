@@ -73,9 +73,8 @@ String timeAgo(DateTime? t) {
   if (t == null) return '';
   final d = DateTime.now().toUtc().difference(t);
   if (d.inMinutes < 1) return tr('just_now');
-  if (d.inHours < 1) return '${tr('ago')}${d.inMinutes}${tr('m_ago')}';
-  if (d.inDays < 1) return '${tr('ago')}${d.inHours}${tr('h_ago')}';
-  return '${tr('ago')}${d.inDays}${tr('d_ago')}';
+  final (n, unit) = d.inHours < 1 ? (d.inMinutes, 'm_ago') : d.inDays < 1 ? (d.inHours, 'h_ago') : (d.inDays, 'd_ago');
+  return tr(unit).replaceFirst('{n}', '$n');
 }
 
 Future<void> openLink(String url) async {
@@ -265,9 +264,8 @@ class SponsoredCard extends StatelessWidget {
   final Map<String, dynamic> data;
   @override
   Widget build(BuildContext context) {
-    final ar = Strings.isArabic;
-    final title = (ar ? data['title_ar'] : null) ?? data['title'] ?? '';
-    final body = (ar ? data['body_ar'] : null) ?? data['body'] ?? '';
+    final title = pick('${data['title'] ?? ''}', '${data['title_ar'] ?? ''}');
+    final body = pick('${data['body'] ?? ''}', '${data['body_ar'] ?? ''}');
     final theme = Theme.of(context);
     return Card(
       margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
@@ -277,8 +275,8 @@ class SponsoredCard extends StatelessWidget {
         leading: data['image'] == null
             ? null
             : ClipRRect(borderRadius: BorderRadius.circular(6), child: Image.network(data['image'] as String, width: 48, height: 48, fit: BoxFit.cover)),
-        title: Text('$title'),
-        subtitle: Text('${tr('sponsored')}${body.toString().isEmpty ? '' : ' · $body'}'),
+        title: Text(title),
+        subtitle: Text('${tr('sponsored')}${body.isEmpty ? '' : ' · $body'}'),
       ),
     );
   }
@@ -305,7 +303,7 @@ class TopView extends StatelessWidget {
                     shape: const Border(),
                     leading: CircleAvatar(child: Text('${s.outlets}')),
                     title: Text(s.lead.title, maxLines: 3, overflow: TextOverflow.ellipsis),
-                    subtitle: Text('${Strings.isArabic ? arabicCount(s.outlets, one: 'مصدر واحد', two: 'مصدران', few: 'مصادر', many: 'مصدراً') : '${s.outlets} ${tr('outlets')}'} · ${timeAgo(s.lead.published)}'),
+                    subtitle: Text('${Strings.isArabic ? arabicCount(s.outlets, one: 'مصدر واحد', two: 'مصدران', few: 'مصادر', many: 'مصدراً') : '${s.outlets} ${pluralForm(tr('outlets'), s.outlets)}'} · ${timeAgo(s.lead.published)}'),
                     children: [for (final it in s.items) StoryCard(item: it, dense: true)],
                   ),
                 );

@@ -1,5 +1,7 @@
 import 'dart:math' as math;
 
+import 'package:site_core/site_core.dart';
+
 /// Physical quantity of an input or result. Values are always stored in SI
 /// (metric) units; [UnitKind] converts for display when Imperial is chosen.
 enum UnitKind {
@@ -27,8 +29,7 @@ enum UnitKind {
   /// How many SI units one imperial unit equals.
   final double factor;
 
-  String label(bool isMetric, {bool arabic = false}) =>
-      arabic ? (isMetric ? metricAr : imperialAr) : (isMetric ? metric : imperial);
+  String label(bool isMetric) => isMetric ? pick(metric, metricAr) : pick(imperial, imperialAr);
   double toSi(double v, bool isMetric) => isMetric ? v : v * factor;
   double fromSi(double v, bool isMetric) => isMetric ? v : v / factor;
 }
@@ -97,7 +98,7 @@ class Calc {
   /// Takes SI inputs by key and returns results in SI.
   final List<Out> Function(Map<String, double> v) compute;
 
-  /// Extra words for search, in both languages.
+  /// Extra words for search, in English and Arabic.
   final String keywords;
 
   Map<String, double> defaults() =>
@@ -106,7 +107,7 @@ class Calc {
   bool matches(String q) {
     final s = q.trim().toLowerCase();
     if (s.isEmpty) return true;
-    final hay = '$en $ar ${category.en} ${category.ar} $keywords'.toLowerCase();
+    final hay = '$en $ar ${pick(en, ar)} ${category.en} ${category.ar} ${pick(category.en, category.ar)} $keywords'.toLowerCase();
     return s.split(RegExp(r'\s+')).every(hay.contains);
   }
 }

@@ -35,8 +35,14 @@ String _now() => DateFormat('dd/MM/yyyy HH:mm').format(DateTime.now());
 String recordTitle(String title) {
   final cut = title.indexOf(' / ');
   if (cut < 0) return title;
-  return Strings.isArabic ? title.substring(cut + 3) : title.substring(0, cut);
+  return Strings.isEnglish ? title.substring(0, cut) : title.substring(cut + 3);
 }
+
+/// English title, then the same in the chosen language (Arabic for English).
+String _pairTitle(String kindEn, String kindAr, String en, String ar) =>
+    '$kindEn: $en / ${Strings.isEnglish ? '$kindAr: $ar' : '${pick(kindEn, kindAr)}: ${pick(en, ar)}'}';
+
+const _answers = [('OK', 'سليم'), ('NOT OK', 'غير سليم'), ('N/A', 'لا ينطبق')];
 
 Future<void> _saveRecord(String kind, String title, List<String> lines) async {
   final all = _records.load()..insert(0, {'k': kind, 't': title, 'l': lines, 'd': DateTime.now().toIso8601String()});
@@ -44,23 +50,27 @@ Future<void> _saveRecord(String kind, String title, List<String> lines) async {
 }
 
 Future<void> _pdf(String title, List<String> lines, {List<String> photos = const [], List<String> signNames = const []}) async {
-  final doc = pw.Document(theme: await PdfFonts.theme());
-  doc.addPage(pw.MultiPage(build: (_) => [
-        pw.Header(text: pdfLine(title)),
+  final theme = await PdfFonts.theme();
+  final bytes = await buildPdfBytes(() => pw.Document(theme: theme)..addPage(pw.MultiPage(build: (_) => [
+        pw.Header(child: pdfText(title, style: const pw.TextStyle(fontSize: 15))),
         for (final l in lines) pdfText(l),
         for (final p in photos) pw.Padding(padding: const pw.EdgeInsets.only(top: 8), child: pw.Image(pw.MemoryImage(base64Decode(p)), height: 200)),
         if (signNames.isNotEmpty) ...[
           pw.SizedBox(height: 12),
           pw.TableHelper.fromTextArray(
-            headers: ['#', pdfLine('Name / الاسم'), pdfLine('Signature / التوقيع')],
-            data: [for (var i = 0; i < signNames.length; i++) ['${i + 1}', pdfLine(signNames[i]), '']],
+            headers: [
+              '#',
+              for (final (en, ar) in const [('Name', 'الاسم'), ('Signature', 'التوقيع')])
+                pdfText(pdfPair(en, ar), style: pw.TextStyle(fontWeight: pw.FontWeight.bold)),
+            ],
+            data: [for (var i = 0; i < signNames.length; i++) ['${i + 1}', pdfText(signNames[i]), '']],
             cellHeight: 22,
           ),
         ],
         pw.SizedBox(height: 16),
         pdfText(tr('disclaimer'), style: const pw.TextStyle(fontSize: 8)),
-      ]));
-  await sharePdf(await doc.save(), '${title.split(' / ').first.replaceAll(RegExp(r'[^A-Za-z0-9]+'), '-')}.pdf');
+      ])));
+  await sharePdf(bytes, '${title.split(' / ').first.replaceAll(RegExp(r'[^A-Za-z0-9]+'), '-')}.pdf');
 }
 
 class HomePage extends StatefulWidget {
@@ -118,14 +128,13 @@ class _TalkViewState extends State<TalkView> {
 
   @override
   Widget build(BuildContext context) {
-    final ar = Strings.isArabic;
     final t = Theme.of(context).textTheme;
     return ListView(padding: const EdgeInsets.all(16), children: [
       Text(tr('todays_talk'), style: t.labelLarge),
-      Text(ar ? _talk.ar : _talk.en, style: t.headlineSmall),
+      Text(pick(_talk.en, _talk.ar), style: t.headlineSmall),
       const SizedBox(height: 8),
       for (final p in _talk.points)
-        ListTile(contentPadding: EdgeInsets.zero, leading: const Icon(Icons.check_circle_outline), title: Text(ar ? p.$2 : p.$1)),
+        ListTile(contentPadding: EdgeInsets.zero, leading: const Icon(Icons.check_circle_outline), title: Text(pick(p.$1, p.$2))),
       const SizedBox(height: 8),
       TextField(controller: _site, decoration: InputDecoration(labelText: tr('site'))),
       const SizedBox(height: 8),
@@ -144,9 +153,9 @@ class _TalkViewState extends State<TalkView> {
           final names = _names.text.split('\n').map((e) => e.trim()).where((e) => e.isNotEmpty).toList();
           final lines = [
             '${tr('site')}: ${_site.text}', '${tr('presenter')}: ${_presenter.text}', _now(), '',
-            for (final p in _talk.points) '• ${p.$1}\n  ${p.$2}',
+            for (final p in _talk.points) '• ${pdfPair(p.$1, p.$2, separator: '\n  ')}',
           ];
-          final title = 'Toolbox talk: ${_talk.en} / حديث السلامة: ${_talk.ar}';
+          final title = _pairTitle('Toolbox talk', 'حديث السلامة', _talk.en, _talk.ar);
           await _saveRecord('talk', title, lines);
           await _pdf(title, lines, signNames: names);
         },
@@ -155,7 +164,7 @@ class _TalkViewState extends State<TalkView> {
       Text(tr('other_talks'), style: t.titleMedium),
       for (final x in talks)
         ListTile(
-          title: Text(ar ? x.ar : x.en),
+          title: Text(pick(x.en, x.ar)),
           selected: identical(x, _talk),
           onTap: () => setState(() => _talk = x),
         ),
@@ -168,13 +177,12 @@ class ChecklistsView extends StatelessWidget {
   const ChecklistsView({super.key});
   @override
   Widget build(BuildContext context) {
-    final ar = Strings.isArabic;
     final recs = _records.load().where((r) => r['k'] == 'check').take(10).toList();
     return ListView(children: [
       for (final c in checklists)
         ListTile(
           leading: const Icon(Icons.checklist),
-          title: Text(ar ? c.ar : c.en),
+          title: Text(pick(c.en, c.ar)),
           trailing: const Icon(Icons.chevron_right),
           onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => ChecklistPage(list: c))),
         ),
@@ -206,19 +214,18 @@ class _ChecklistPageState extends State<ChecklistPage> {
 
   @override
   Widget build(BuildContext context) {
-    final ar = Strings.isArabic;
     final labels = [tr('yes'), tr('no'), tr('na')];
     return SiteScaffold(
       config: config,
       showSettings: false,
-      title: ar ? widget.list.ar : widget.list.en,
+      title: pick(widget.list.en, widget.list.ar),
       body: ListView(padding: const EdgeInsets.all(12), children: [
         for (var i = 0; i < widget.list.items.length; i++)
           Card(
             child: Padding(
               padding: const EdgeInsets.all(8),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(ar ? widget.list.items[i].$2 : widget.list.items[i].$1),
+                Text(pick(widget.list.items[i].$1, widget.list.items[i].$2)),
                 const SizedBox(height: 6),
                 SegmentedButton<int>(
                   emptySelectionAllowed: true,
@@ -237,12 +244,11 @@ class _ChecklistPageState extends State<ChecklistPage> {
           icon: const Icon(Icons.picture_as_pdf_outlined),
           label: Text(tr('finish')),
           onPressed: () async {
-            const en = ['OK', 'NOT OK', 'N/A'];
             final lines = [
               '${tr('site')}: ${_site.text}', '${tr('inspector')}: ${_inspector.text}', _now(), '',
-              for (var i = 0; i < _a.length; i++) '[${_a[i] == null ? '-' : en[_a[i]!]}] ${widget.list.items[i].$1} / ${widget.list.items[i].$2}',
+              for (var i = 0; i < _a.length; i++) '[${_a[i] == null ? '-' : pdfPair(_answers[_a[i]!].$1, _answers[_a[i]!].$2)}] ${pdfPair(widget.list.items[i].$1, widget.list.items[i].$2)}',
             ];
-            final title = 'Checklist: ${widget.list.en} / قائمة فحص: ${widget.list.ar}';
+            final title = _pairTitle('Checklist', 'قائمة فحص', widget.list.en, widget.list.ar);
             await _saveRecord('check', title, lines);
             await _pdf(title, lines);
           },
@@ -347,12 +353,11 @@ class _ReportPageState extends State<ReportPage> {
   }
 
   Future<void> _finish() async {
-    const en = ['Near miss', 'Incident', 'Unsafe condition'];
-    const ar = ['حادث وشيك', 'حادث', 'وضع غير آمن'];
+    const kinds = [('Near miss report', 'بلاغ حادث وشيك'), ('Incident report', 'بلاغ حادث'), ('Unsafe condition report', 'بلاغ وضع غير آمن')];
     final place = _f['where']!.text.trim();
     final at = place.isEmpty ? '' : ': $place';
     final lines = [_now(), for (final k in _f.keys) '${tr(k)}: ${_f[k]!.text}'];
-    final title = '${en[_type]} report$at / بلاغ ${ar[_type]}$at';
+    final title = '${kinds[_type].$1}$at / ${Strings.isEnglish ? kinds[_type].$2 : pick(kinds[_type].$1, kinds[_type].$2)}$at';
     await _saveRecord('report', title, lines);
     await _pdf(title, lines, photos: _photos);
     if (mounted) Navigator.of(context).pop();

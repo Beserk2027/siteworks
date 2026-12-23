@@ -1,4 +1,5 @@
-/// Strings for Globeline in English and Arabic.
+/// Strings for Globeline in English and Arabic. The other languages are in
+/// assets/i18n.
 const globelineStrings = {
   'en': {
     'feed': 'Feed', 'top': 'Top stories', 'social': 'Social', 'saved': 'Saved', 'sources': 'Sources',
@@ -8,7 +9,7 @@ const globelineStrings = {
     'empty_top': 'Stories that several outlets are reporting will be grouped here so you can compare how each covers them.',
     'empty_saved': 'Stories you save are kept here, even offline.',
     'empty_social': 'Add the accounts you follow on X (Twitter), Facebook, Instagram, TikTok, Snapchat and more to keep them one tap away.',
-    'outlets': 'outlets', 'updated': 'Updated', 'save_story': 'Save', 'unsave': 'Remove from saved',
+    'outlets': 'outlet|outlets', 'updated': 'Updated', 'save_story': 'Save', 'unsave': 'Remove from saved',
     'more_from': 'More from this source', 'open': 'Open', 'sponsored': 'Sponsored',
     'add_source': 'Add a source', 'source_hint': 'Website, RSS feed, YouTube channel link, Bluesky handle or Mastodon @user@server',
     'source_name': 'Name (optional)', 'adding': 'Checking…', 'added': 'Source added',
@@ -24,7 +25,7 @@ const globelineStrings = {
     'muted': 'Muted words', 'muted_hint': 'One word or phrase per line. Stories containing them are hidden.',
     'advertise': 'Advertise in Globeline', 'feed_failed': 'Some sources could not be loaded',
     'pro_perks': 'Pro: no ads, unlimited sources and saved stories',
-    'just_now': 'now', 'ago': '', 'm_ago': 'm', 'h_ago': 'h', 'd_ago': 'd',
+    'just_now': 'now', 'm_ago': '{n}m', 'h_ago': '{n}h', 'd_ago': '{n}d',
     'follow_tip': 'To see posts in your feed, add Bluesky, Mastodon or YouTube accounts as sources.',
     'source_errors': 'not loading',
     'networks': 'Open a network', 'your_accounts': 'Your accounts', 'suggested': 'Suggested accounts', 'follow': 'Follow',
@@ -60,7 +61,7 @@ const globelineStrings = {
     'muted': 'كلمات مكتومة', 'muted_hint': 'كلمة أو عبارة في كل سطر. تُخفى القصص التي تحتويها.',
     'advertise': 'أعلن في غلوب لاين', 'feed_failed': 'تعذر تحميل بعض المصادر',
     'pro_perks': 'برو: بلا إعلانات، ومصادر ومحفوظات بلا حدود',
-    'just_now': 'الآن', 'ago': 'منذ ', 'm_ago': ' د', 'h_ago': ' س', 'd_ago': ' ي',
+    'just_now': 'الآن', 'm_ago': 'منذ {n} د', 'h_ago': 'منذ {n} س', 'd_ago': 'منذ {n} ي',
     'follow_tip': 'لتظهر المنشورات في الأخبار، أضف حسابات Bluesky أو ماستودون أو يوتيوب كمصادر.',
     'source_errors': 'لا يعمل',
     'networks': 'افتح منصة', 'your_accounts': 'حساباتك', 'suggested': 'حسابات مقترحة', 'follow': 'متابعة',

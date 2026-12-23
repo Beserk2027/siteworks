@@ -108,8 +108,8 @@ String fmtQty(double q) {
 }
 
 const _units = {
-  'en': {'tsp': 'tsp', 'tbsp': 'tbsp', 'cup': 'cup', 'piece': '×', 'clove': 'clove', 'pinch': 'pinch',
-         'can': 'can', 'handful': 'handful', 'g': 'g', 'ml': 'ml'},
+  'en': {'tsp': 'tsp', 'tbsp': 'tbsp', 'cup': 'cup|cups', 'piece': '×', 'clove': 'clove|cloves', 'pinch': 'pinch|pinches',
+         'can': 'can|cans', 'handful': 'handful|handfuls', 'g': 'g', 'ml': 'ml'},
   'ar': {'tsp': 'ملعقة صغيرة', 'tbsp': 'ملعقة كبيرة', 'cup': 'كوب', 'piece': '×', 'clove': 'فص', 'pinch': 'رشة',
          'can': 'علبة', 'handful': 'حفنة', 'g': 'غ', 'ml': 'مل'},
 };
@@ -125,4 +125,4 @@ const unitCounts = {
   'handful': ('حفنة', 'حفنتان', 'حفنات'),
 };
 
-String unitName(String u) => _units[Strings.isArabic ? 'ar' : 'en']![u] ?? u;
+String unitName(String u) => pick(_units['en']![u] ?? u, _units['ar']![u] ?? '');

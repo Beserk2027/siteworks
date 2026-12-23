@@ -1,3 +1,4 @@
+import 'package:site_core/site_core.dart';
 import 'package:xml/xml.dart';
 
 /// Kinds of source the app can read. Every one is read through a public feed
@@ -407,7 +408,7 @@ class SocialPlatform {
 
   bool get feedable => feed != null;
 
-  String label(bool arabic) => arabic && nameAr != null ? nameAr! : name;
+  String get label => pick(name, nameAr ?? '');
 
   /// The user name without @, profile links reduced to the name.
   String cleanUser(String user) {
