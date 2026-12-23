@@ -17,8 +17,8 @@
   },
   "globeline_pro": {
     "provider": "payhip",
-    "secret": "",
-    "buy_url": ""
+    "secret": "prod_sk_aJA8U_278bcc3842adf18138ea0c38852012c4d2d0df86",
+    "buy_url": "https://payhip.com/b/aJA8U"
   },
   "sitebook_pro": {
     "provider": "payhip",
@@ -28,13 +28,13 @@
   },
   "healthkitchen_pro": {
     "provider": "payhip",
-    "secret": "",
-    "buy_url": ""
+    "secret": "prod_sk_71cov_1de26a4b256c81ee6952d7b170f2a1b149c967fa",
+    "buy_url": "https://payhip.com/b/71cov"
   },
   "siteask_pro": {
     "provider": "payhip",
-    "secret": "",
-    "buy_url": "",
+    "secret": "prod_sk_FoJY5_316a950bc63818ccb2b0f88d653f7a99eb34bb60",
+    "buy_url": "https://payhip.com/b/FoJY5",
     "valid_days": 365
   }
 }
