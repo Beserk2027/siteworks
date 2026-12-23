@@ -33,7 +33,9 @@
   ["Read the latest stories. Tap a topic to filter them", "اقرأ أحدث الأخبار واضغط على موضوع لتصفيتها"],
   ["Open Top stories to compare how different outlets report the same story", "افتح أبرز القصص لمقارنة تغطية المصادر للقصة نفسها"],
   ["Tap the bookmark to save a story for later", "اضغط العلامة لحفظ القصة لوقت لاحق"],
-  ["Open Social to reach the accounts you follow in one tap", "افتح التواصل للوصول إلى حساباتك بلمسة"]
+  ["Open Social and tap any network, like X (Twitter), Facebook or TikTok", "افتح التواصل واضغط على أي منصة مثل إكس (تويتر) أو فيسبوك أو تيك توك"],
+  ["Tap Add an account, choose the network and type the user name", "اضغط إضافة حساب واختر المنصة واكتب اسم المستخدم"],
+  ["Your accounts stay here. Tap one to open it in its own app", "تبقى حساباتك هنا. اضغط على أي حساب لفتحه في تطبيقه"]
  ],
  "healthkitchen": [
   ["Open My health and tick your conditions", "افتح «صحتي» وحدد حالاتك"],

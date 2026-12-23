@@ -75,7 +75,7 @@ export const seeds = (img, skip = 0) => ({
   globeline: {
     mj_langs: 'en',
     mj_updated: new Date().toISOString(),
-    mj_social: J([{ p: 'x', u: 'example', n: 'Football club' }, { p: 'instagram', u: 'example', n: 'Travel photos' }, { p: 'tiktok', u: 'example', n: 'Street food' }, { p: 'youtube', u: 'example', n: 'Science channel' }, { p: 'snapchat', u: 'example', n: 'My city' }, { p: 'telegram', u: 'example', n: 'Traffic alerts' }]),
+    mj_social: J([{ p: 'x', u: 'example', n: 'Football club' }, { p: 'facebook', u: 'example', n: 'Neighbourhood group' }, { p: 'instagram', u: 'example', n: 'Travel photos' }, { p: 'tiktok', u: 'example', n: 'Street food' }, { p: 'youtube', u: 'example', n: 'Science channel', src: 'x' }, { p: 'snapchat', u: 'example', n: 'My city' }]),
   },
   pricewatch: {
     pw_prices: J([

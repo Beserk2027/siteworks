@@ -9,7 +9,8 @@ const ago = h => new Date(Date.now() - h * 36e5).toISOString();
 export const routes = {
   globeline: async (p, base) => {
     const src = [['w', 'World Desk', 'world'], ['g', 'Gulf Business Page', 'business'], ['t', 'Tech Notebook', 'tech'], ['s', 'Sports Corner', 'sports'], ['c', 'Science Room', 'science'], ['e', 'City Report', 'asia']];
-    await p.route('**/config/feeds.json', r => json(r, { digest_url: `${base}/digest.json`, sources: src.map(([id, name, cat]) => ({ id, name, type: 'rss', url: `https://example.com/${id}`, lang: 'en', cat, on: true })) }));
+    const sug = [['x', 'worlddesk', 'World Desk'], ['youtube', 'scienceroom', 'Science Room'], ['instagram', 'travelnotes', 'Travel Notebook'], ['facebook', 'sportscorner', 'Sports Corner']].map(([p, u, n]) => ({ p, u, n, lang: 'en' }));
+    await p.route('**/config/feeds.json', r => json(r, { digest_url: `${base}/digest.json`, social_suggestions: sug, sources: src.map(([id, name, cat]) => ({ id, name, type: 'rss', url: `https://example.com/${id}`, lang: 'en', cat, on: true })) }));
     const it = (s, t, d, i, h) => ({ s, t, d, l: `https://example.com/${s}/${h}`, i: i && `${base}/art/news/${i}.jpg`, p: ago(h) });
     await p.route('**/digest.json', r => json(r, { updated: ago(0), items: [
       it('w', 'New container port opens with room for the largest ships', 'The terminal can handle twice as many containers as before.', 'port', .2),
@@ -120,7 +121,9 @@ export const shots = {
       await u.tap(/^World$/); await u.tap(/^All$/); await u.next();
       await u.tap(/^Top stories/); await u.tap(/container port/i); await u.next();
       await u.tap(/^Feed/); await u.xy(354, 160); await u.next();
-      await u.tap(/^Social/);
+      await u.tap(/^Social/); await u.next();
+      await u.tap(/^Add an account/); await u.tap(/^Platform/); await u.tap(/Facebook$/); await u.tap(/^User name/); await u.type('citynewsdesk'); await u.tap(/^Label/); await u.type('City news page'); await u.next();
+      await u.tap(/^Add$/);
     } },
   ],
   healthkitchen: [
