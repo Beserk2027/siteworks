@@ -91,7 +91,7 @@ class FeedService extends ChangeNotifier {
 
   /// Checks what the user typed, finds its feed and adds it. Returns an error
   /// key for [tr] or null on success.
-  Future<String?> addCustom(String input, {String? name}) async {
+  Future<String?> addCustom(String input, {String? name, String? id}) async {
     final d = detectSource(input);
     if (d == null) return 'bad_source';
     var type = d.type;
@@ -120,7 +120,7 @@ class FeedService extends ChangeNotifier {
       return kIsWeb ? 'web_custom' : 'network';
     }
     final s = Source(
-      id: 'c_${newId()}',
+      id: id ?? 'c_${newId()}',
       name: (name?.trim().isNotEmpty ?? false) ? name!.trim() : cleanText(title ?? url),
       type: type,
       url: url,
@@ -282,15 +282,58 @@ class FeedService extends ChangeNotifier {
 
   List<Map<String, dynamic>> get social => _social.load();
 
-  Future<void> addSocial(String platform, String user, String label) async {
-    await _social.save([..._social.load(), {'p': platform, 'u': user.trim(), 'n': label.trim()}]);
+  bool isFollowing(String platform, String user) {
+    final p = platformById(platform);
+    final u = p.cleanUser(user).toLowerCase();
+    return _social.load().any((j) => j['p'] == platform && p.cleanUser('${j['u']}').toLowerCase() == u);
+  }
+
+  /// Saves the account. When [inFeed] is set and the network has a public
+  /// feed, its posts are added to the feed too. Returns a note key for [tr]
+  /// when the posts could not be added, or null.
+  Future<String?> addSocial(String platform, String user, String label, {bool inFeed = false}) async {
+    final p = platformById(platform);
+    final entry = <String, dynamic>{'p': platform, 'u': user.trim(), 'n': label.trim()};
+    String? note;
+    if (inFeed && p.feedable) {
+      if (!canAddCustom) {
+        note = 'custom_limit';
+      } else {
+        final id = 's_${newId()}';
+        final err = await addCustom(p.feedInput(user)!, name: label.trim().isEmpty ? '${p.cleanUser(user)} · ${p.name}' : label, id: id);
+        if (err == null) {
+          entry['src'] = id;
+        } else {
+          note = err == 'web_custom' ? err : 'feed_not_added';
+        }
+      }
+    }
+    await _social.save([entry, ..._social.load()]);
     notifyListeners();
+    return note;
   }
 
   Future<void> removeSocial(int index) async {
-    final list = _social.load()..removeAt(index);
+    final list = _social.load();
+    final removed = list.removeAt(index);
     await _social.save(list);
+    final src = removed['src'];
+    if (src != null) {
+      for (final s in customSources) {
+        if (s.id == src) await removeCustom(s);
+      }
+    }
     notifyListeners();
+  }
+
+  /// Well-known accounts to follow, from feeds.json, in the reader's
+  /// languages and not already followed.
+  List<Map<String, dynamic>> get suggestions {
+    final langs = contentLangs;
+    return [
+      for (final j in ((config['social_suggestions'] as List?) ?? const []).cast<Map<String, dynamic>>())
+        if (langs.contains(j['lang'] ?? 'en') && !isFollowing('${j['p']}', '${j['u']}')) j,
+    ];
   }
 
   // ----- sponsored

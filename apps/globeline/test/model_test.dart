@@ -115,7 +115,40 @@ void main() {
   test('social profile links', () {
     expect(platformById('x').profileUrl('@siteworks'), 'https://x.com/siteworks');
     expect(platformById('tiktok').profileUrl('siteworks'), 'https://www.tiktok.com/@siteworks');
+    expect(platformById('tiktok').profileUrl('@siteworks'), 'https://www.tiktok.com/@siteworks');
     expect(platformById('instagram').profileUrl('https://instagram.com/a'), 'https://instagram.com/a');
+    expect(platformById('facebook').profileUrl('bbcnews'), 'https://www.facebook.com/bbcnews');
+    expect(platformById('reddit').profileUrl('r/worldnews'), 'https://www.reddit.com/r/worldnews');
+    expect(platformById('reddit').profileUrl('u/someone'), 'https://www.reddit.com/user/someone');
+    expect(platformById('mastodon').profileUrl('@user@mastodon.social'), 'https://mastodon.social/@user');
+    expect(platformById('tumblr').profileUrl('nasa'), 'https://nasa.tumblr.com');
+  });
+
+  test('user names are cleaned from links and @', () {
+    expect(platformById('x').cleanUser('https://x.com/BBCWorld'), 'BBCWorld');
+    expect(platformById('youtube').cleanUser('https://www.youtube.com/@BBCNews'), 'BBCNews');
+    expect(platformById('substack').cleanUser('https://example.substack.com/'), 'example');
+    expect(platformById('mastodon').cleanUser('https://mastodon.social/@user'), 'user@mastodon.social');
+  });
+
+  test('open networks bring posts into the feed', () {
+    expect(detectSource(platformById('bluesky').feedInput('nasa.gov')!)?.url, 'nasa.gov');
+    expect(detectSource(platformById('bluesky').feedInput('someone')!)?.url, 'someone.bsky.social');
+    expect(detectSource(platformById('mastodon').feedInput('@user@mastodon.social')!)?.type, SourceType.mastodon);
+    expect(detectSource(platformById('youtube').feedInput('@BBCNews')!)?.type, SourceType.youtube);
+    expect(detectSource(platformById('tumblr').feedInput('nasa')!)?.url, 'https://nasa.tumblr.com/rss');
+    expect(detectSource(platformById('medium').feedInput('@someone')!)?.url, 'https://medium.com/feed/@someone');
+    for (final id in ['x', 'facebook', 'instagram', 'tiktok', 'snapchat']) {
+      expect(platformById(id).feedable, isFalse, reason: id);
+    }
+  });
+
+  test('every network has a unique id and the big ones are there', () {
+    final ids = platforms.map((p) => p.id).toList();
+    expect(ids.toSet().length, ids.length);
+    for (final id in ['x', 'facebook', 'instagram', 'tiktok', 'youtube', 'snapchat', 'whatsapp', 'telegram', 'linkedin', 'threads', 'pinterest', 'reddit']) {
+      expect(ids, contains(id));
+    }
   });
 
   test('built-in source list is valid', () {
@@ -130,5 +163,9 @@ void main() {
     }
     expect(sources.where((s) => s['on'] == true && s['lang'] == 'ar'), isNotEmpty);
     expect(sources.where((s) => s['on'] == true && s['lang'] == 'en'), isNotEmpty);
+    for (final a in (j['social_suggestions'] as List).cast<Map<String, dynamic>>()) {
+      expect(platforms.map((p) => p.id), contains(a['p']), reason: '${a['u']}');
+      expect(languageNames.keys, contains(a['lang']));
+    }
   });
 }

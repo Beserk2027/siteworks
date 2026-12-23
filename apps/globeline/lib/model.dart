@@ -376,37 +376,102 @@ List<FeedItem> mergeItems(Iterable<FeedItem> items, {Iterable<String> muted = co
 }
 
 // ---------------------------------------------------------------------------
-// Social shortcuts: open a profile in its own app. Nothing is read from these
-// platforms, which only allow that through paid or owner-only APIs.
+// Social networks. X (Twitter), Facebook, Instagram, TikTok and most others
+// only let outside apps read posts through paid or owner-only APIs, so the app
+// opens them in their own apps. Networks with public feeds (Bluesky, Mastodon,
+// YouTube, Tumblr, Substack, Medium) can also bring posts into the feed.
 
 class SocialPlatform {
-  const SocialPlatform(this.id, this.name, this.pattern);
+  const SocialPlatform(this.id, this.name, this.pattern, this.home, this.color,
+      {this.nameAr, this.hint = 'username', this.feed, this.dark = false});
   final String id;
   final String name;
+  final String? nameAr;
 
   /// Profile address with {u} for the user name.
   final String pattern;
 
-  String profileUrl(String user) {
+  /// Where the platform's tile goes: its app, or its website if not installed.
+  final String home;
+  final int color;
+
+  /// What to type, shown as a hint.
+  final String hint;
+
+  /// What to give [detectSource] so posts can appear in the feed; {u} is the
+  /// user name. Null when the platform has no public feed.
+  final String? feed;
+
+  /// Light brand colour that needs dark text.
+  final bool dark;
+
+  bool get feedable => feed != null;
+
+  String label(bool arabic) => arabic && nameAr != null ? nameAr! : name;
+
+  /// The user name without @, profile links reduced to the name.
+  String cleanUser(String user) {
     var u = user.trim();
-    if (u.startsWith('http')) return u;
-    if (u.startsWith('@') && id != 'tiktok') u = u.substring(1);
-    if (id == 'tiktok' && !u.startsWith('@')) u = '@$u';
+    if (u.startsWith('http')) {
+      final uri = Uri.tryParse(u);
+      if (uri == null) return u;
+      if (id == 'tumblr' || id == 'substack') return uri.host.split('.').first;
+      final segs = uri.pathSegments.where((x) => x.isNotEmpty).toList();
+      if (id == 'mastodon' && segs.isNotEmpty) return '${segs.last.replaceFirst('@', '')}@${uri.host}';
+      if (id == 'reddit' && segs.length >= 2) return segs[0] == 'r' ? 'r/${segs[1]}' : segs[1];
+      if (segs.isEmpty) return u;
+      u = segs.last == 'channel' && segs.length > 1 ? segs[segs.length - 2] : segs.last;
+    }
+    while (u.startsWith('@')) {
+      u = u.substring(1);
+    }
+    if (id == 'reddit' && u.startsWith('u/')) u = u.substring(2);
+    return u;
+  }
+
+  String profileUrl(String user) {
+    final raw = user.trim();
+    if (raw.startsWith('http')) return raw;
+    final u = cleanUser(raw);
+    if (id == 'mastodon') {
+      final at = u.indexOf('@');
+      return at < 0 ? 'https://mastodon.social/@$u' : 'https://${u.substring(at + 1)}/@${u.substring(0, at)}';
+    }
+    if (id == 'reddit') return u.startsWith('r/') ? 'https://www.reddit.com/$u' : 'https://www.reddit.com/user/$u';
     return pattern.replaceAll('{u}', u);
+  }
+
+  /// Input for [detectSource] that brings this account's posts into the feed.
+  String? feedInput(String user) {
+    if (feed == null) return null;
+    final u = cleanUser(user);
+    if (id == 'mastodon') return u.contains('@') ? '@$u' : '@$u@mastodon.social';
+    if (id == 'bluesky') return 'https://bsky.app/profile/${u.contains('.') ? u : '$u.bsky.social'}';
+    return feed!.replaceAll('{u}', u);
   }
 }
 
 const platforms = [
-  SocialPlatform('x', 'X', 'https://x.com/{u}'),
-  SocialPlatform('instagram', 'Instagram', 'https://www.instagram.com/{u}'),
-  SocialPlatform('tiktok', 'TikTok', 'https://www.tiktok.com/{u}'),
-  SocialPlatform('snapchat', 'Snapchat', 'https://www.snapchat.com/add/{u}'),
-  SocialPlatform('facebook', 'Facebook', 'https://www.facebook.com/{u}'),
-  SocialPlatform('threads', 'Threads', 'https://www.threads.net/@{u}'),
-  SocialPlatform('linkedin', 'LinkedIn', 'https://www.linkedin.com/in/{u}'),
-  SocialPlatform('youtube', 'YouTube', 'https://www.youtube.com/@{u}'),
-  SocialPlatform('telegram', 'Telegram', 'https://t.me/{u}'),
-  SocialPlatform('whatsapp', 'WhatsApp channel', 'https://whatsapp.com/channel/{u}'),
+  SocialPlatform('x', 'X (Twitter)', 'https://x.com/{u}', 'https://x.com', 0xFF000000, nameAr: 'إكس (تويتر)'),
+  SocialPlatform('facebook', 'Facebook', 'https://www.facebook.com/{u}', 'https://www.facebook.com', 0xFF1877F2, nameAr: 'فيسبوك', hint: 'page'),
+  SocialPlatform('instagram', 'Instagram', 'https://www.instagram.com/{u}', 'https://www.instagram.com', 0xFFE1306C, nameAr: 'إنستغرام'),
+  SocialPlatform('tiktok', 'TikTok', 'https://www.tiktok.com/@{u}', 'https://www.tiktok.com', 0xFF111111, nameAr: 'تيك توك'),
+  SocialPlatform('youtube', 'YouTube', 'https://www.youtube.com/@{u}', 'https://www.youtube.com', 0xFFFF0000, nameAr: 'يوتيوب', hint: 'channel', feed: 'https://www.youtube.com/@{u}'),
+  SocialPlatform('snapchat', 'Snapchat', 'https://www.snapchat.com/add/{u}', 'https://www.snapchat.com', 0xFFFFFC00, nameAr: 'سناب شات', dark: true),
+  SocialPlatform('whatsapp', 'WhatsApp', 'https://whatsapp.com/channel/{u}', 'https://www.whatsapp.com/channel', 0xFF25D366, nameAr: 'واتساب', hint: 'channel_link'),
+  SocialPlatform('telegram', 'Telegram', 'https://t.me/{u}', 'https://t.me', 0xFF229ED9, nameAr: 'تيليغرام', hint: 'channel'),
+  SocialPlatform('threads', 'Threads', 'https://www.threads.net/@{u}', 'https://www.threads.net', 0xFF101010, nameAr: 'ثريدز'),
+  SocialPlatform('linkedin', 'LinkedIn', 'https://www.linkedin.com/in/{u}', 'https://www.linkedin.com', 0xFF0A66C2, nameAr: 'لينكدإن', hint: 'profile_link'),
+  SocialPlatform('pinterest', 'Pinterest', 'https://www.pinterest.com/{u}', 'https://www.pinterest.com', 0xFFE60023, nameAr: 'بنترست'),
+  SocialPlatform('reddit', 'Reddit', 'https://www.reddit.com/user/{u}', 'https://www.reddit.com', 0xFFFF4500, nameAr: 'ريديت', hint: 'reddit'),
+  SocialPlatform('bluesky', 'Bluesky', 'https://bsky.app/profile/{u}', 'https://bsky.app', 0xFF1185FE, hint: 'handle', feed: '{u}'),
+  SocialPlatform('mastodon', 'Mastodon', 'https://mastodon.social/@{u}', 'https://joinmastodon.org', 0xFF6364FF, nameAr: 'ماستودون', hint: 'mastodon', feed: '{u}'),
+  SocialPlatform('twitch', 'Twitch', 'https://www.twitch.tv/{u}', 'https://www.twitch.tv', 0xFF9146FF, nameAr: 'تويتش'),
+  SocialPlatform('kick', 'Kick', 'https://kick.com/{u}', 'https://kick.com', 0xFF53FC18, nameAr: 'كيك', dark: true),
+  SocialPlatform('discord', 'Discord', 'https://discord.gg/{u}', 'https://discord.com/app', 0xFF5865F2, nameAr: 'ديسكورد', hint: 'invite'),
+  SocialPlatform('tumblr', 'Tumblr', 'https://{u}.tumblr.com', 'https://www.tumblr.com', 0xFF36465D, nameAr: 'تمبلر', hint: 'blog', feed: 'https://{u}.tumblr.com/rss'),
+  SocialPlatform('substack', 'Substack', 'https://{u}.substack.com', 'https://substack.com', 0xFFFF6719, nameAr: 'سبستاك', hint: 'blog', feed: 'https://{u}.substack.com/feed'),
+  SocialPlatform('medium', 'Medium', 'https://medium.com/@{u}', 'https://medium.com', 0xFF000000, nameAr: 'ميديوم', feed: 'https://medium.com/feed/@{u}'),
 ];
 
 SocialPlatform platformById(String id) => platforms.firstWhere((p) => p.id == id, orElse: () => platforms.first);

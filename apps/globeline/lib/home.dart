@@ -7,6 +7,7 @@ import 'package:url_launcher/url_launcher.dart';
 import 'main.dart';
 import 'model.dart';
 import 'service.dart';
+import 'social_view.dart';
 import 'sources_page.dart';
 import 'strings.dart';
 
@@ -315,70 +316,6 @@ class TopView extends StatelessWidget {
 }
 
 // ---------------------------------------------------------------------------
-
-class SocialView extends StatelessWidget {
-  const SocialView({super.key});
-  @override
-  Widget build(BuildContext context) {
-    final list = _svc.social;
-    final socialSources = _svc.customSources.where((s) => s.type != SourceType.rss).length;
-    return Scaffold(
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: () => _add(context),
-        icon: const Icon(Icons.person_add_alt),
-        label: Text(tr('add_account')),
-      ),
-      body: ListView(padding: const EdgeInsets.only(bottom: 88), children: [
-        if (list.isEmpty) Padding(padding: const EdgeInsets.all(24), child: Text(tr('empty_social'), textAlign: TextAlign.center)),
-        for (var i = 0; i < list.length; i++)
-          ListTile(
-            leading: CircleAvatar(child: Text(platformById(list[i]['p'] as String).name.substring(0, 1))),
-            title: Text((list[i]['n'] as String?)?.isNotEmpty == true ? list[i]['n'] as String : list[i]['u'] as String),
-            subtitle: Text(platformById(list[i]['p'] as String).name),
-            onTap: () => launchUrl(Uri.parse(platformById(list[i]['p'] as String).profileUrl(list[i]['u'] as String)),
-                mode: LaunchMode.externalApplication),
-            trailing: IconButton(icon: const Icon(Icons.close), tooltip: tr('remove'), onPressed: () => _svc.removeSocial(i)),
-          ),
-        const Divider(),
-        ListTile(
-          leading: const Icon(Icons.dynamic_feed),
-          title: Text(tr('follow_tip')),
-          subtitle: socialSources > 0 ? Text('${tr('cat_mine')}: $socialSources') : null,
-          onTap: () => showAddSource(context),
-        ),
-      ]),
-    );
-  }
-
-  Future<void> _add(BuildContext context) async {
-    var platform = platforms.first.id;
-    final user = TextEditingController();
-    final label = TextEditingController();
-    final ok = await showDialog<bool>(
-      context: context,
-      builder: (ctx) => StatefulBuilder(
-        builder: (ctx, set) => AlertDialog(
-          title: Text(tr('add_account')),
-          content: Column(mainAxisSize: MainAxisSize.min, children: [
-            DropdownButtonFormField<String>(
-              initialValue: platform,
-              decoration: InputDecoration(labelText: tr('platform')),
-              items: [for (final p in platforms) DropdownMenuItem(value: p.id, child: Text(p.name))],
-              onChanged: (v) => set(() => platform = v ?? platform),
-            ),
-            TextField(controller: user, decoration: InputDecoration(labelText: tr('username'))),
-            TextField(controller: label, decoration: InputDecoration(labelText: tr('label'))),
-          ]),
-          actions: [
-            TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(tr('cancel'))),
-            FilledButton(onPressed: () => Navigator.pop(ctx, true), child: Text(tr('add'))),
-          ],
-        ),
-      ),
-    );
-    if (ok == true && user.text.trim().isNotEmpty) await _svc.addSocial(platform, user.text, label.text);
-  }
-}
 
 // ---------------------------------------------------------------------------
 
