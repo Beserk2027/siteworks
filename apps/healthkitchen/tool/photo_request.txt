@@ -1,1 +1,1 @@
---refetch
+--review --all --queries tool/review_queries.json

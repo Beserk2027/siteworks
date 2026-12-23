@@ -24,7 +24,9 @@ app = os.path.dirname(here)
 out_dir = os.path.join(app, 'assets', 'photos')
 os.makedirs(out_dir, exist_ok=True)
 qfile = sys.argv[sys.argv.index('--queries') + 1] if '--queries' in sys.argv else os.path.join(here, 'photo_queries.json')
-queries = {k: v for k, v in json.load(open(qfile)).items() if not k.startswith('_')}
+_qall = json.load(open(qfile))
+queries = {k: v for k, v in _qall.items() if not k.startswith('_')}
+focus = json.load(open(os.path.join(here, 'photo_queries.json'))).get('_focus', {})
 credits_path = os.path.join(out_dir, 'credits.json')
 credits = json.load(open(credits_path)) if os.path.exists(credits_path) else {}
 skip_path = os.path.join(here, 'photo_skip.json')
@@ -106,7 +108,9 @@ def save(rid, c):
     im = Image.open(io.BytesIO(get(c['thumb']))).convert('RGB')
     w, h = im.size
     tw, th = (w, int(w * 9 / 16)) if w * 9 / 16 <= h else (int(h * 16 / 9), h)
-    left, top = (w - tw) // 2, (h - th) // 2
+    # _focus in the query file moves the crop up (0) or down (1) for a recipe.
+    fy = focus.get(rid, 0.5)
+    left, top = (w - tw) // 2, int((h - th) * fy)
     im = im.crop((left, top, left + tw, top + th)).resize((1440, 810), Image.LANCZOS)
     im.save(os.path.join(out_dir, f'{rid}.jpg'), quality=78, optimize=True, progressive=True)
     credits[rid] = {k: c[k] for k in ('file', 'artist', 'licence', 'page')}

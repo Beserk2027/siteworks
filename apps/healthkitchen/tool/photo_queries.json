@@ -92,5 +92,11 @@
  "summer_rolls": "pexels:6646031",
  "bibimbap": "pexels:5773960",
  "steamed_ginger_fish": "pexels:5695580",
- "mango_lassi": "pexels:14509267"
+ "mango_lassi": "pexels:14509267",
+ "_focus": {
+  "ratatouille": 0.1,
+  "chickpea_spinach_curry": 0.2,
+  "kidney_herb_chicken": 0.15,
+  "shakshuka": 0.3
+ }
 }
