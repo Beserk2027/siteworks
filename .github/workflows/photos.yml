@@ -7,6 +7,7 @@ on:
     paths:
       - apps/healthkitchen/tool/photo_queries.json
       - apps/healthkitchen/tool/photo_request.txt
+      - apps/healthkitchen/tool/review_queries.json
   workflow_dispatch:
 permissions:
   contents: write
@@ -29,4 +30,4 @@ jobs:
           git config user.name "photo-bot"
           git config user.email "photo-bot@users.noreply.github.com"
           git add -A apps/healthkitchen/assets/photos apps/healthkitchen/tool
-          git diff --cached --quiet || (git commit -m "Update recipe photos" && git push)
+          git diff --cached --quiet || (git commit -m "Update recipe photos" && git pull --rebase && git push)
