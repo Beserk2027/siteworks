@@ -71,11 +71,10 @@ class MarketView extends StatelessWidget {
   Widget build(BuildContext context) {
     final list = Series.parse(feed);
     if (list.isEmpty) return Center(child: Padding(padding: const EdgeInsets.all(24), child: Text(tr('no_market'), textAlign: TextAlign.center)));
-    final ar = Strings.isArabic;
     return ListView(children: [
       for (final s in list)
         ListTile(
-          title: Text(ar && s.ar.isNotEmpty ? s.ar : s.en),
+          title: Text(pick(s.en, s.ar)),
           subtitle: SizedBox(height: 32, child: Sparkline(values: [for (final p in s.points.skip(s.points.length > 24 ? s.points.length - 24 : 0)) p.$2])),
           trailing: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.end, children: [
             Text(ltr('${_nf.format(s.latest ?? 0)} ${s.unit}')),

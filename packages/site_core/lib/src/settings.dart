@@ -1,6 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'languages.dart';
+
 /// App-wide settings stored on the device.
 class Settings extends ChangeNotifier {
   Settings._(this._prefs);
@@ -10,15 +12,29 @@ class Settings extends ChangeNotifier {
   static Future<Settings> load() async {
     final prefs = await SharedPreferences.getInstance();
     instance = Settings._(prefs);
+    await Translations.load(instance.languageCode);
     return instance;
   }
 
   final SharedPreferences _prefs;
 
   /// The chosen language. Until one is chosen the app follows the device.
-  String get languageCode =>
-      _prefs.getString('lang') ?? (PlatformDispatcher.instance.locale.languageCode == 'ar' ? 'ar' : 'en');
+  String get languageCode {
+    final chosen = _prefs.getString('lang');
+    return chosen != null && isAppLanguage(chosen) ? chosen : deviceLanguage();
+  }
+
+  /// Switches at once when the language needs no file or is already loaded,
+  /// and otherwise as soon as its texts have been read.
   set languageCode(String v) {
+    if (Translations.isReady(v)) {
+      _setLanguage(v);
+    } else {
+      Translations.load(v).then((_) => _setLanguage(v));
+    }
+  }
+
+  void _setLanguage(String v) {
     _prefs.setString('lang', v);
     notifyListeners();
   }

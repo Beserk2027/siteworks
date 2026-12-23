@@ -1,6 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:toolpick/content.dart';
 
+import '../../../packages/site_core/test/support/languages.dart';
+
 void main() {
   test('store links without and with tag', () {
     final s = {'name': 'A', 'url': 'https://www.amazon.com/s?k={q}&tag={tag}', 'tag': ''};
@@ -13,12 +15,13 @@ void main() {
     expect(r.rentPerYear, 800);
     expect(r.breakEvenDays, closeTo(11.25, 1e-9));
   });
-  test('every spec value has Arabic wording', () {
+  test('every spec value has Arabic wording', () async {
+    await useLanguage('ar');
     for (final g in guides) {
       for (final s in g.specs) {
         for (final v in [s.$3, s.$4]) {
           if (v == 'SDS-plus') continue;
-          expect(specValue(v, true), contains(RegExp('[\u0600-\u06FF]')), reason: '${g.en}: $v');
+          expect(specValue(v), contains(RegExp('[\u0600-\u06FF]')), reason: '${g.en}: $v');
         }
       }
     }

@@ -65,7 +65,6 @@ class SocialView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final ar = Strings.isArabic;
     final list = _svc.social;
     final suggestions = _svc.suggestions.take(12).toList();
     final theme = Theme.of(context);
@@ -102,7 +101,7 @@ class SocialView extends StatelessWidget {
                         children: [
                           PlatformAvatar(platform: p, size: 44),
                           const SizedBox(height: 4),
-                          Text(p.label(ar), maxLines: 1, overflow: TextOverflow.ellipsis, style: theme.textTheme.labelSmall),
+                          Text(p.label, maxLines: 1, overflow: TextOverflow.ellipsis, style: theme.textTheme.labelSmall),
                         ],
                       ),
                     ),
@@ -111,22 +110,22 @@ class SocialView extends StatelessWidget {
             ),
           ),
           if (list.isNotEmpty) header('${tr('your_accounts')} (${list.length})'),
-          for (var i = 0; i < list.length; i++) _accountTile(context, i, list[i], ar),
+          for (var i = 0; i < list.length; i++) _accountTile(context, i, list[i]),
           if (list.isEmpty) Padding(padding: const EdgeInsets.fromLTRB(16, 8, 16, 0), child: Text(tr('empty_social'))),
           if (suggestions.isNotEmpty) ...[
             header(tr('suggested')),
             for (final s in suggestions)
               ListTile(
                 leading: PlatformAvatar(platform: platformById('${s['p']}')),
-                title: Text('${(ar ? s['n_ar'] : null) ?? s['n'] ?? s['u']}'),
-                subtitle: Text('${platformById('${s['p']}').label(ar)} · ${platformById('${s['p']}').cleanUser('${s['u']}')}'),
+                title: Text('${(Strings.isArabic ? s['n_ar'] : null) ?? s['n'] ?? s['u']}'),
+                subtitle: Text('${platformById('${s['p']}').label} · ${platformById('${s['p']}').cleanUser('${s['u']}')}'),
                 onTap: () => _open(platformById('${s['p']}').profileUrl('${s['u']}')),
                 trailing: TextButton(
                   onPressed: () async {
                     final note = await _svc.addSocial(
                       '${s['p']}',
                       '${s['u']}',
-                      '${(ar ? s['n_ar'] : null) ?? s['n'] ?? ''}',
+                      '${(Strings.isArabic ? s['n_ar'] : null) ?? s['n'] ?? ''}',
                       inFeed: platformById('${s['p']}').feedable,
                     );
                     if (note != null && context.mounted) showNote(context, tr(note));
@@ -154,14 +153,14 @@ class SocialView extends StatelessWidget {
     );
   }
 
-  Widget _accountTile(BuildContext context, int i, Map<String, dynamic> a, bool ar) {
+  Widget _accountTile(BuildContext context, int i, Map<String, dynamic> a) {
     final p = platformById('${a['p']}');
     final name = '${a['n'] ?? ''}'.isNotEmpty ? '${a['n']}' : p.cleanUser('${a['u']}');
     final url = p.profileUrl('${a['u']}');
     return ListTile(
       leading: PlatformAvatar(platform: p),
       title: Text(name),
-      subtitle: Text([p.label(ar), if (a['src'] != null) tr('in_feed')].join(' · ')),
+      subtitle: Text([p.label, if (a['src'] != null) tr('in_feed')].join(' · ')),
       onTap: () => _open(url),
       trailing: PopupMenuButton<String>(
         onSelected: (v) {
@@ -184,7 +183,6 @@ Future<void> showAddAccount(BuildContext context, {String? platform}) async {
   var inFeed = true;
   final user = TextEditingController();
   final label = TextEditingController();
-  final ar = Strings.isArabic;
   final ok = await showDialog<bool>(
     context: context,
     builder: (ctx) => StatefulBuilder(
@@ -208,7 +206,7 @@ Future<void> showAddAccount(BuildContext context, {String? platform}) async {
                           children: [
                             PlatformAvatar(platform: x, size: 24),
                             const SizedBox(width: 10),
-                            Text(x.label(ar)),
+                            Text(x.label),
                           ],
                         ),
                       ),

@@ -2,10 +2,13 @@ import 'package:flutter/widgets.dart';
 import 'package:intl/intl.dart' show DateFormat;
 
 import 'input.dart';
+import 'languages.dart';
 import 'settings.dart';
 
-/// Minimal two-language string table. Each app registers its own strings with
-/// [Strings.register]; lookups fall back to English, then to the key itself.
+/// String table by key, in English and Arabic. Each app registers its own
+/// strings with [Strings.register]. Other languages are looked up by the
+/// English text (see [Translations]), or by `@key` where the same English word
+/// needs another translation. Lookups fall back to English, then to the key.
 class Strings {
   static final Map<String, Map<String, String>> _table = {
     'en': {
@@ -114,13 +117,48 @@ class Strings {
 
   static String get(String key) {
     final lang = Settings.instance.languageCode;
-    return _table[lang]?[key] ?? _table['en']?[key] ?? key;
+    final own = _table[lang]?[key];
+    if (own != null) return own;
+    final en = _table['en']?[key];
+    return Translations.find(lang, '@$key') ?? (en == null ? key : Translations.find(lang, en) ?? en);
   }
 
   static bool get isArabic => Settings.instance.languageCode == 'ar';
 
-  static TextDirection get direction =>
-      isArabic ? TextDirection.rtl : TextDirection.ltr;
+  static bool get isEnglish => Settings.instance.languageCode == 'en';
+
+  /// Whether the chosen language is written from right to left.
+  static bool get isRtl => rtlLanguages.contains(Settings.instance.languageCode);
+
+  static TextDirection get direction => isRtl ? TextDirection.rtl : TextDirection.ltr;
+}
+
+/// A text in the chosen language, given its English and Arabic versions. The
+/// other languages are looked up by the English text; without a translation
+/// the English text is shown.
+String pick(String en, String ar) {
+  final lang = Settings.instance.languageCode;
+  if (lang == 'en') return en;
+  if (lang == 'ar') return ar.isEmpty ? en : ar;
+  return Translations.find(lang, en) ?? en;
+}
+
+/// [pick] for each text of a list.
+List<String> pickAll(List<String> en, List<String> ar) =>
+    Strings.isArabic ? ar : [for (final t in en) pick(t, '')];
+
+/// [pick] with values put in place of `{name}`.
+String pickWith(String en, String ar, Map<String, Object> values) {
+  var text = pick(en, ar);
+  values.forEach((k, v) => text = text.replaceAll('{$k}', '$v'));
+  return text;
+}
+
+/// Two-language label for PDFs, which are read by people on both sides of a
+/// deal: English, then the chosen language (Arabic when that is English).
+String pdfPair(String en, String ar, {String separator = ' / '}) {
+  final other = Strings.isEnglish ? ar : pick(en, ar);
+  return other == en ? en : '$en$separator$other';
 }
 
 /// A date in the chosen language, for example `localDate(DateFormat.yMMMd, d)`.
@@ -135,9 +173,27 @@ String localDate(DateFormat Function([String?]) style, DateTime date, {bool time
 String arabicCount(int n, {required String one, required String two, required String few, required String many}) =>
     switch (n) { 1 => one, 2 => two, _ => n % 100 >= 3 && n % 100 <= 10 ? '$n $few' : '$n $many' };
 
-/// Keeps a value and its Latin unit in reading order inside Arabic text:
-/// without it "12 kg" is shown as "kg 12".
-String ltr(String text) => Strings.isArabic ? '\u2066$text\u2069' : text;
+/// Chooses the form of a text that depends on a number. Forms are separated by
+/// `|`: one|other, or one|few|many in Russian (1 день, 2 дня, 5 дней).
+String pluralForm(String text, num n) {
+  final forms = text.split('|');
+  if (forms.length == 1) return text;
+  final lang = Settings.instance.languageCode;
+  final whole = n == n.roundToDouble();
+  if (forms.length == 3) {
+    final i = n.round();
+    if (!whole) return forms[1]; // 1,5 дня
+    if (i % 10 == 1 && i % 100 != 11) return forms[0];
+    if (i % 10 >= 2 && i % 10 <= 4 && (i % 100 < 12 || i % 100 > 14)) return forms[1];
+    return forms[2];
+  }
+  final single = switch (lang) { 'fr' || 'pt' || 'hi' || 'bn' => n < 2, _ => n == 1 };
+  return forms[single ? 0 : 1];
+}
+
+/// Keeps a value and its Latin unit in reading order inside right-to-left
+/// text: without it "12 kg" is shown as "kg 12".
+String ltr(String text) => Strings.isRtl ? '\u2066$text\u2069' : text;
 
 /// Short alias used throughout the apps.
 String tr(String key) => Strings.get(key);

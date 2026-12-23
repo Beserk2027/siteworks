@@ -216,7 +216,6 @@ class _EntryPageState extends State<EntryPage> {
 
   @override
   Widget build(BuildContext context) {
-    final ar = Strings.isArabic;
     return SiteScaffold(
       config: config,
       showSettings: false,
@@ -246,7 +245,7 @@ class _EntryPageState extends State<EntryPage> {
         Wrap(spacing: 6, children: [
           for (var i = 0; i < weathers.length; i++)
             ChoiceChip(
-              label: Text(ar ? weathers[i].$2 : weathers[i].$1),
+              label: Text(pick(weathers[i].$1, weathers[i].$2)),
               selected: e.weather == i,
               onSelected: (_) {
                 setState(() => e.weather = i);
@@ -258,7 +257,7 @@ class _EntryPageState extends State<EntryPage> {
         Text('${tr('crew')}: ${e.headcount}', style: Theme.of(context).textTheme.titleSmall),
         for (var i = 0; i < crewTrades.length; i++)
           Row(children: [
-            Expanded(child: Text(ar ? crewTrades[i].$2 : crewTrades[i].$1)),
+            Expanded(child: Text(pick(crewTrades[i].$1, crewTrades[i].$2))),
             IconButton(
               icon: const Icon(Icons.remove_circle_outline),
               onPressed: e.crew[i] == 0

@@ -1,3 +1,5 @@
+import 'package:site_core/site_core.dart';
+
 /// Expert modes: each one is a system prompt plus a few one-tap starters.
 /// The built-in list below is the fallback; the website's
 /// config/siteask.json can replace or extend it (including sponsored packs)
@@ -27,9 +29,9 @@ class Expert {
   final String? sponsor;
   final String? sponsorUrl;
 
-  String name(bool arabic) => arabic ? ar : en;
-  String desc(bool arabic) => arabic ? descAr : descEn;
-  List<String> starters(bool arabic) => arabic ? startersAr : startersEn;
+  String get name => pick(en, ar);
+  String get desc => pick(descEn, descAr);
+  List<String> get starters => pickAll(startersEn, startersAr);
 
   static Expert fromJson(Map<String, dynamic> j) => Expert(
         id: j['id'] as String,

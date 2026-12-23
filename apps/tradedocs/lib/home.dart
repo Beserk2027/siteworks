@@ -49,7 +49,7 @@ String _nextNumber(DocType t) {
   return '${t.prefix}-${DateTime.now().year}-${n.toString().padLeft(4, '0')}';
 }
 
-String _label(String k) => fieldLabels[k] == null ? tr(k) : (Strings.isArabic ? fieldLabels[k]!.$2 : fieldLabels[k]!.$1);
+String _label(String k) => fieldLabels[k] == null ? tr(k) : (pick(fieldLabels[k]!.$1, fieldLabels[k]!.$2));
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -110,7 +110,6 @@ class _DocsViewState extends State<DocsView> {
   @override
   Widget build(BuildContext context) {
     final docs = _loadDocs();
-    final ar = Strings.isArabic;
     return Stack(children: [
       docs.isEmpty
           ? Center(child: Padding(padding: const EdgeInsets.all(24), child: Text(tr('no_docs'), textAlign: TextAlign.center)))
@@ -119,7 +118,7 @@ class _DocsViewState extends State<DocsView> {
                 ListTile(
                   leading: CircleAvatar(child: Text(d.type.prefix, style: const TextStyle(fontSize: 11))),
                   title: Text('${d.number} · ${d.f['buyer']?.split('\n').first ?? ''}'),
-                  subtitle: Text('${ar ? d.type.ar : d.type.en} · ${localDate(DateFormat.yMMMd, d.date)}'),
+                  subtitle: Text('${pick(d.type.en, d.type.ar)} · ${localDate(DateFormat.yMMMd, d.date)}'),
                   trailing: d.type == DocType.packing ? null : Text(ltr('${d.f['currency']} ${NumberFormat('#,##0').format(d.total)}')),
                   onTap: () => _open(d),
                 ),
@@ -129,7 +128,7 @@ class _DocsViewState extends State<DocsView> {
         bottom: 16,
         child: PopupMenuButton<DocType>(
           onSelected: (t) => _open(TradeDoc(id: newId(), type: t, number: _nextNumber(t), date: DateTime.now())),
-          itemBuilder: (_) => [for (final t in DocType.values) PopupMenuItem(value: t, child: Text(ar ? t.ar : t.en))],
+          itemBuilder: (_) => [for (final t in DocType.values) PopupMenuItem(value: t, child: Text(pick(t.en, t.ar)))],
           child: IgnorePointer(child: FloatingActionButton.extended(onPressed: () {}, icon: const Icon(Icons.add), label: Text(tr('new_doc')))),
         ),
       ),
@@ -203,7 +202,6 @@ class _DocPageState extends State<DocPage> {
 
   @override
   Widget build(BuildContext context) {
-    final ar = Strings.isArabic;
     final money = NumberFormat('#,##0.00');
     return SiteScaffold(
       config: config,
@@ -219,7 +217,7 @@ class _DocPageState extends State<DocPage> {
             if (context.mounted) Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (_) => DocPage(doc: copy)));
           },
           itemBuilder: (_) => [
-            for (final t in DocType.values.where((t) => t != d.type)) PopupMenuItem(value: t, child: Text('${tr('make_as')}: ${ar ? t.ar : t.en}')),
+            for (final t in DocType.values.where((t) => t != d.type)) PopupMenuItem(value: t, child: Text('${tr('make_as')}: ${pick(t.en, t.ar)}')),
           ],
         ),
         IconButton(
@@ -240,7 +238,7 @@ class _DocPageState extends State<DocPage> {
         },
       ),
       body: ListView(padding: const EdgeInsets.fromLTRB(16, 16, 16, 96), children: [
-        Text(ar ? d.type.ar : d.type.en, style: Theme.of(context).textTheme.titleMedium),
+        Text(pick(d.type.en, d.type.ar), style: Theme.of(context).textTheme.titleMedium),
         const SizedBox(height: 8),
         for (final k in docFields)
           Padding(
@@ -297,7 +295,6 @@ class _HsViewState extends State<HsView> {
   @override
   Widget build(BuildContext context) {
     final hits = _q.trim().isEmpty ? hsTable : searchHs(_q);
-    final ar = Strings.isArabic;
     return Column(children: [
       Padding(
         padding: const EdgeInsets.all(12),
@@ -308,7 +305,7 @@ class _HsViewState extends State<HsView> {
       ),
       Expanded(
         child: ListView(children: [
-          for (final h in hits) ListTile(leading: Text(h.code, style: Theme.of(context).textTheme.titleMedium), title: Text(ar ? h.ar : h.en)),
+          for (final h in hits) ListTile(leading: Text(h.code, style: Theme.of(context).textTheme.titleMedium), title: Text(pick(h.en, h.ar))),
           Padding(padding: const EdgeInsets.all(16), child: Text(tr('hs_note'), style: Theme.of(context).textTheme.bodySmall)),
         ]),
       ),
@@ -362,7 +359,6 @@ class PartnersView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final list = ((feed['partners'] as List?) ?? []).cast<Map<String, dynamic>>();
-    final ar = Strings.isArabic;
     if (list.isEmpty) return Center(child: Text(tr('no_partners')));
     return ListView(children: [
       for (final p in list)
@@ -370,13 +366,13 @@ class PartnersView extends StatelessWidget {
           margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
           child: ListTile(
             title: Text(p['name'] as String? ?? ''),
-            subtitle: Text((ar ? p['ar'] : p['en']) as String? ?? ''),
+            subtitle: Text(pick(p['en'] as String? ?? '', p['ar'] as String? ?? '')),
             trailing: const Icon(Icons.open_in_new),
             onTap: () => launchUrl(Uri.parse(p['url'] as String), mode: LaunchMode.externalApplication),
           ),
         ),
       if ((partners.data['disclosure'] as String? ?? '').isNotEmpty)
-        Padding(padding: const EdgeInsets.all(16), child: Text((ar ? partners.data['disclosure_ar'] ?? partners.data['disclosure'] : partners.data['disclosure']) as String, style: Theme.of(context).textTheme.bodySmall)),
+        Padding(padding: const EdgeInsets.all(16), child: Text(pick(partners.data['disclosure'] as String, partners.data['disclosure_ar'] as String? ?? ''), style: Theme.of(context).textTheme.bodySmall)),
     ]);
   }
 }

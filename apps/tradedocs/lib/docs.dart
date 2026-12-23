@@ -69,7 +69,7 @@ const fieldLabels = {
 };
 
 Future<Uint8List> buildDocPdf(TradeDoc d, Map<String, String> seller) async {
-  final doc = pw.Document(theme: await PdfFonts.theme());
+  final theme = await PdfFonts.theme();
   final money = NumberFormat('#,##0.00');
   final n = NumberFormat('#,##0.##');
   final cur = d.f['currency'] ?? '';
@@ -78,20 +78,20 @@ Future<Uint8List> buildDocPdf(TradeDoc d, Map<String, String> seller) async {
         padding: const pw.EdgeInsets.all(4),
         decoration: pw.BoxDecoration(border: pw.Border.all(color: PdfColors.grey400, width: 0.5)),
         child: pw.Column(crossAxisAlignment: pw.CrossAxisAlignment.start, children: [
-          pdfText('$en / $ar', style: const pw.TextStyle(fontSize: 7, color: PdfColors.grey700)),
+          pdfText(pdfPair(en, ar), style: const pw.TextStyle(fontSize: 7, color: PdfColors.grey700)),
           pdfText(v.isEmpty ? '-' : v, style: const pw.TextStyle(fontSize: 9)),
         ]),
       );
   final headers = packing
-      ? ['#', 'Description\nالوصف', 'HS', 'Qty\nالكمية', 'Pkgs\nالطرود', 'Net kg\nالصافي', 'Gross kg\nالقائم']
-      : ['#', 'Description\nالوصف', 'HS', 'Qty\nالكمية', 'Unit price\nسعر الوحدة', 'Amount\nالمبلغ'];
+      ? [('#', '#'), ('Description', 'الوصف'), ('HS', 'HS'), ('Qty', 'الكمية'), ('Pkgs', 'الطرود'), ('Net kg', 'الصافي'), ('Gross kg', 'القائم')]
+      : [('#', '#'), ('Description', 'الوصف'), ('HS', 'HS'), ('Qty', 'الكمية'), ('Unit price', 'سعر الوحدة'), ('Amount', 'المبلغ')];
   final rows = [
     for (var i = 0; i < d.lines.length; i++)
       packing
-          ? ['${i + 1}', pdfText(d.lines[i].desc, style: const pw.TextStyle(fontSize: 8)), d.lines[i].hs, '${n.format(d.lines[i].qty)} ${pdfLine(d.lines[i].unit)}', '${d.lines[i].packages}', n.format(d.lines[i].netKg), n.format(d.lines[i].grossKg)]
-          : ['${i + 1}', pdfText(d.lines[i].desc, style: const pw.TextStyle(fontSize: 8)), d.lines[i].hs, '${n.format(d.lines[i].qty)} ${pdfLine(d.lines[i].unit)}', money.format(d.lines[i].price), money.format(d.lines[i].amount)],
+          ? ['${i + 1}', pdfText(d.lines[i].desc, style: const pw.TextStyle(fontSize: 8)), d.lines[i].hs, pdfText('${n.format(d.lines[i].qty)} ${d.lines[i].unit}', style: const pw.TextStyle(fontSize: 8)), '${d.lines[i].packages}', n.format(d.lines[i].netKg), n.format(d.lines[i].grossKg)]
+          : ['${i + 1}', pdfText(d.lines[i].desc, style: const pw.TextStyle(fontSize: 8)), d.lines[i].hs, pdfText('${n.format(d.lines[i].qty)} ${d.lines[i].unit}', style: const pw.TextStyle(fontSize: 8)), money.format(d.lines[i].price), money.format(d.lines[i].amount)],
   ];
-  doc.addPage(pw.MultiPage(
+  return buildPdfBytes(() => pw.Document(theme: theme)..addPage(pw.MultiPage(
     margin: const pw.EdgeInsets.all(28),
     build: (_) => [
       pw.Row(crossAxisAlignment: pw.CrossAxisAlignment.start, children: [
@@ -100,13 +100,13 @@ Future<Uint8List> buildDocPdf(TradeDoc d, Map<String, String> seller) async {
             pdfText(seller['name'] ?? '', style: pw.TextStyle(fontSize: 14, fontWeight: pw.FontWeight.bold)),
             pdfText(seller['address'] ?? '', style: const pw.TextStyle(fontSize: 9)),
             pdfText([seller['phone'], seller['email']].whereType<String>().where((s) => s.isNotEmpty).join('  ·  '), style: const pw.TextStyle(fontSize: 9)),
-            if ((seller['tax'] ?? '').isNotEmpty) pdfText('Tax no. / الرقم الضريبي: ${seller['tax']}', style: const pw.TextStyle(fontSize: 9)),
+            if ((seller['tax'] ?? '').isNotEmpty) pdfText('${pdfPair('Tax no.', 'الرقم الضريبي')}: ${seller['tax']}', style: const pw.TextStyle(fontSize: 9)),
           ]),
         ),
         pw.Column(crossAxisAlignment: pw.CrossAxisAlignment.end, children: [
-          pdfText('${d.type.en}  ·  ${d.type.ar}', style: pw.TextStyle(fontSize: 13, fontWeight: pw.FontWeight.bold, color: PdfColors.blue800)),
-          pdfText('No. / الرقم: ${d.number}', style: const pw.TextStyle(fontSize: 9)),
-          pdfText('Date / التاريخ: ${DateFormat('dd/MM/yyyy').format(d.date)}', style: const pw.TextStyle(fontSize: 9)),
+          pdfText(pdfPair(d.type.en, d.type.ar, separator: '  ·  '), style: pw.TextStyle(fontSize: 13, fontWeight: pw.FontWeight.bold, color: PdfColors.blue800)),
+          pdfText('${pdfPair('No.', 'الرقم')}: ${d.number}', style: const pw.TextStyle(fontSize: 9)),
+          pdfText('${pdfPair('Date', 'التاريخ')}: ${DateFormat('dd/MM/yyyy').format(d.date)}', style: const pw.TextStyle(fontSize: 9)),
         ]),
       ]),
       pw.SizedBox(height: 10),
@@ -122,9 +122,8 @@ Future<Uint8List> buildDocPdf(TradeDoc d, Map<String, String> seller) async {
       }(),
       pw.SizedBox(height: 10),
       pw.TableHelper.fromTextArray(
-        headers: [for (final h in headers) pdfLine(h)],
+        headers: [for (final (en, ar) in headers) pdfText(pdfPair(en, ar, separator: '\n'), style: pw.TextStyle(fontSize: 8, fontWeight: pw.FontWeight.bold))],
         data: rows,
-        headerStyle: pw.TextStyle(fontSize: 8, fontWeight: pw.FontWeight.bold),
         cellStyle: const pw.TextStyle(fontSize: 8),
         headerDecoration: const pw.BoxDecoration(color: PdfColors.grey200),
         cellAlignments: {for (var i = 3; i < headers.length; i++) i: pw.Alignment.centerRight},
@@ -133,18 +132,17 @@ Future<Uint8List> buildDocPdf(TradeDoc d, Map<String, String> seller) async {
       pw.Align(
         alignment: pw.Alignment.centerRight,
         child: pw.Column(crossAxisAlignment: pw.CrossAxisAlignment.end, children: [
-          if (!packing) pdfText('Total / الإجمالي: $cur ${money.format(d.total)}', style: pw.TextStyle(fontWeight: pw.FontWeight.bold)),
-          pdfText('Packages / الطرود: ${d.packages}   Net / الصافي: ${n.format(d.net)} kg   Gross / القائم: ${n.format(d.gross)} kg', style: const pw.TextStyle(fontSize: 9)),
+          if (!packing) pdfText('${pdfPair('Total', 'الإجمالي')}: $cur ${money.format(d.total)}', style: pw.TextStyle(fontWeight: pw.FontWeight.bold)),
+          pdfText('${pdfPair('Packages', 'الطرود')}: ${d.packages}   ${pdfPair('Net', 'الصافي')}: ${n.format(d.net)} kg   ${pdfPair('Gross', 'القائم')}: ${n.format(d.gross)} kg', style: const pw.TextStyle(fontSize: 9)),
         ]),
       ),
       if ((d.f['notes'] ?? '').isNotEmpty) ...[pw.SizedBox(height: 8), pdfText(d.f['notes']!, style: const pw.TextStyle(fontSize: 9))],
       if (!packing && (seller['bank'] ?? '').isNotEmpty) ...[pw.SizedBox(height: 8), box('Bank details', 'البيانات البنكية', seller['bank']!)],
       pw.SizedBox(height: 30),
-      pdfText('We certify that the above particulars are true and correct.  ·  نقر بأن البيانات أعلاه صحيحة.', style: const pw.TextStyle(fontSize: 8)),
+      pdfText(pdfPair('We certify that the above particulars are true and correct.', 'نقر بأن البيانات أعلاه صحيحة.', separator: '  ·  '), style: const pw.TextStyle(fontSize: 8)),
       pw.SizedBox(height: 24),
       pw.SizedBox(width: 180, child: pw.Divider()),
-      pdfText('Authorised signature / التوقيع المعتمد', style: const pw.TextStyle(fontSize: 8)),
+      pdfText(pdfPair('Authorised signature', 'التوقيع المعتمد'), style: const pw.TextStyle(fontSize: 8)),
     ],
-  ));
-  return doc.save();
+  )));
 }

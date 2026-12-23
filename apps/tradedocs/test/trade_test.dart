@@ -4,8 +4,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:tradedocs/docs.dart';
 import 'package:tradedocs/hs.dart';
 
+import '../../../packages/site_core/test/support/languages.dart';
+
 void main() {
-  TestWidgetsFlutterBinding.ensureInitialized();
+  setUpAll(() => useLanguage('en'));
   test('HS search in English and Arabic', () {
     expect(searchHs('rebar').first.code, '7214');
     expect(searchHs('بلاط سيراميك').first.code, '6907');

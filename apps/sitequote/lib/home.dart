@@ -416,7 +416,6 @@ class _QuickEstimateSheetState extends State<QuickEstimateSheet> {
     for (final i in b.inputs) {
       _v.putIfAbsent(i.$1, () => i.$4);
     }
-    final ar = Strings.isArabic;
     return Padding(
       padding: EdgeInsets.fromLTRB(16, 16, 16, 16 + MediaQuery.of(context).viewInsets.bottom),
       child: Column(
@@ -427,7 +426,7 @@ class _QuickEstimateSheetState extends State<QuickEstimateSheet> {
           const SizedBox(height: 12),
           Wrap(spacing: 6, runSpacing: 6, children: [
             for (var i = 0; i < builders.length; i++)
-              ChoiceChip(label: Text(ar ? builders[i].ar : builders[i].en), selected: _b == i, onSelected: (_) => setState(() => _b = i)),
+              ChoiceChip(label: Text(pick(builders[i].en, builders[i].ar)), selected: _b == i, onSelected: (_) => setState(() => _b = i)),
           ]),
           const SizedBox(height: 12),
           for (final i in b.inputs)
@@ -438,11 +437,11 @@ class _QuickEstimateSheetState extends State<QuickEstimateSheet> {
                 initialValue: _n(_v[i.$1]!).replaceAll(',', ''),
                 keyboardType: const TextInputType.numberWithOptions(decimal: true),
                 inputFormatters: numberInput,
-                decoration: InputDecoration(labelText: ar ? i.$3 : i.$2),
+                decoration: InputDecoration(labelText: pick(i.$2, i.$3)),
                 onChanged: (t) => _v[i.$1] = double.tryParse(t) ?? 0,
               ),
             ),
-          FilledButton(onPressed: () => Navigator.pop(context, b.build(_v, ar)), child: Text(tr('generate'))),
+          FilledButton(onPressed: () => Navigator.pop(context, b.build(_v)), child: Text(tr('generate'))),
         ],
       ),
     );

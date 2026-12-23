@@ -41,7 +41,6 @@ class _HomePageState extends State<HomePage> {
 
   @override
   Widget build(BuildContext context) {
-    final ar = Strings.isArabic;
     return SiteScaffold(
       config: config,
       body: _tab == 1
@@ -51,8 +50,8 @@ class _HomePageState extends State<HomePage> {
                 ListTile(
                   leading: ToolPicture(g.id, width: 76, height: 58),
                   contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-                  title: Text(ar ? g.ar : g.en),
-                  subtitle: Text(ar ? g.useAr : g.useEn),
+                  title: Text(pick(g.en, g.ar)),
+                  subtitle: Text(pick(g.useEn, g.useAr)),
                   trailing: const Icon(Icons.chevron_right),
                   onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => GuidePage(guide: g))),
                 ),
@@ -101,7 +100,6 @@ class _GuidePageState extends State<GuidePage> {
   @override
   Widget build(BuildContext context) {
     final g = widget.guide;
-    final ar = Strings.isArabic;
     final t = Theme.of(context).textTheme;
     var query = _pro ? g.proQuery : g.diyQuery;
     if (g.cordless && !_cordless) query = 'corded ${query.replaceAll(RegExp(r'cordless ', caseSensitive: false), '')}';
@@ -109,11 +107,11 @@ class _GuidePageState extends State<GuidePage> {
     return SiteScaffold(
       config: config,
       showSettings: false,
-      title: ar ? g.ar : g.en,
+      title: pick(g.en, g.ar),
       body: ListView(padding: const EdgeInsets.all(16), children: [
         ToolPicture(g.id, height: 170),
         const SizedBox(height: 12),
-        Text('${tr('for_what')}: ${ar ? g.useAr : g.useEn}'),
+        Text('${tr('for_what')}: ${pick(g.useEn, g.useAr)}'),
         const SizedBox(height: 16),
         Text(tr('how_often'), style: t.titleSmall),
         SegmentedButton<bool>(
@@ -135,8 +133,8 @@ class _GuidePageState extends State<GuidePage> {
         for (final s in g.specs)
           ListTile(
             contentPadding: EdgeInsets.zero,
-            title: Text(ar ? s.$2 : s.$1),
-            trailing: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 200), child: Text(specValue(_pro ? s.$4 : s.$3, ar), textAlign: TextAlign.end)),
+            title: Text(pick(s.$1, s.$2)),
+            trailing: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 200), child: Text(specValue(_pro ? s.$4 : s.$3), textAlign: TextAlign.end)),
           ),
         const SizedBox(height: 16),
         Text(tr('shop'), style: t.titleMedium),
@@ -165,7 +163,7 @@ class RentView extends StatefulWidget {
 
 String daysAYear(int n) => Strings.isArabic
     ? '${arabicCount(n, one: 'يوم واحد', two: 'يومين', few: 'أيام', many: 'يوماً')} سنوياً'
-    : '$n ${n == 1 ? 'day' : 'days'} a year';
+    : pluralForm(pick('{n} day a year|{n} days a year', ''), n).replaceFirst('{n}', '$n');
 
 class _RentViewState extends State<RentView> {
   final _v = {'price': 1500.0, 'resale': 30.0, 'years': 3.0, 'maint': 100.0, 'days': 20.0, 'rent_day': 40.0};

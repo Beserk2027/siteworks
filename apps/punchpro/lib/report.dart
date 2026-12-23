@@ -15,7 +15,7 @@ const prioAr = ['منخفضة', 'متوسطة', 'عالية'];
 
 /// Handover / snag report with a summary, the plan with pins and each item.
 Future<Uint8List> buildReport(Project p, {bool openOnly = false}) async {
-  final doc = pw.Document(theme: await PdfFonts.theme());
+  final theme = await PdfFonts.theme();
   final items = openOnly ? p.defects.where((d) => d.status != Status.closed).toList() : p.defects;
   pw.MemoryImage? img(String? b64) {
     if (b64 == null) return null;
@@ -27,16 +27,16 @@ Future<Uint8List> buildReport(Project p, {bool openOnly = false}) async {
   }
 
   final plan = img(p.plan);
-  doc.addPage(pw.MultiPage(
+  return buildPdfBytes(() => pw.Document(theme: theme)..addPage(pw.MultiPage(
     pageFormat: PdfPageFormat.a4,
     margin: const pw.EdgeInsets.all(28),
     footer: (c) => pw.Align(alignment: pw.Alignment.centerRight, child: pdfText('${c.pageNumber} / ${c.pagesCount}', style: const pw.TextStyle(fontSize: 8))),
     build: (c) => [
-      pdfText('Snag & handover report  ·  تقرير الملاحظات والتسليم', style: pw.TextStyle(fontSize: 16, fontWeight: pw.FontWeight.bold)),
+      pdfText(pdfPair('Snag & handover report', 'تقرير الملاحظات والتسليم', separator: '  ·  '), style: pw.TextStyle(fontSize: 16, fontWeight: pw.FontWeight.bold)),
       pdfText('${p.name}${p.client.isEmpty ? '' : '  ·  ${p.client}'}'),
       pdfText(DateFormat('dd/MM/yyyy').format(DateTime.now()), style: const pw.TextStyle(fontSize: 9)),
       pw.SizedBox(height: 8),
-      pdfText('Open ${p.count(Status.open)}  ·  In progress ${p.count(Status.progress)}  ·  Closed ${p.count(Status.closed)}  ·  Total ${p.defects.length}'),
+      pdfText('${[for (final s in Status.values) '${pdfPair(statusEn[s]!, statusAr[s]!)}: ${p.count(s)}'].join('  ·  ')}  ·  ${pdfPair('Total', 'الإجمالي')}: ${p.defects.length}'),
       if (plan != null) ...[
         pw.SizedBox(height: 10),
         pw.SizedBox(
@@ -69,8 +69,8 @@ Future<Uint8List> buildReport(Project p, {bool openOnly = false}) async {
             pw.Expanded(
               child: pw.Column(crossAxisAlignment: pw.CrossAxisAlignment.start, children: [
                 pdfText('#${p.defects.indexOf(d) + 1}  ${d.title}', style: pw.TextStyle(fontWeight: pw.FontWeight.bold)),
-                pdfText('${d.location}  ·  ${trades[d.trade].$1} / ${trades[d.trade].$2}', style: const pw.TextStyle(fontSize: 9)),
-                pdfText('${statusEn[d.status]} / ${statusAr[d.status]}  ·  ${prioEn[d.priority]} / ${prioAr[d.priority]}${d.due == null ? '' : '  ·  Due ${DateFormat('dd/MM/yyyy').format(d.due!)}'}',
+                pdfText('${d.location}  ·  ${pdfPair(trades[d.trade].$1, trades[d.trade].$2)}', style: const pw.TextStyle(fontSize: 9)),
+                pdfText('${pdfPair(statusEn[d.status]!, statusAr[d.status]!)}  ·  ${pdfPair(prioEn[d.priority], prioAr[d.priority])}${d.due == null ? '' : '  ·  ${pdfPair('Due', 'الاستحقاق')}: ${DateFormat('dd/MM/yyyy').format(d.due!)}'}',
                     style: const pw.TextStyle(fontSize: 9)),
                 if (d.notes.isNotEmpty) pdfText(d.notes, style: const pw.TextStyle(fontSize: 9)),
               ]),
@@ -82,10 +82,9 @@ Future<Uint8List> buildReport(Project p, {bool openOnly = false}) async {
         ),
       pw.SizedBox(height: 30),
       pw.Row(mainAxisAlignment: pw.MainAxisAlignment.spaceBetween, children: [
-        pw.Column(children: [pw.SizedBox(width: 160, child: pw.Divider()), pdfText('Contractor  ·  المقاول', style: const pw.TextStyle(fontSize: 9))]),
-        pw.Column(children: [pw.SizedBox(width: 160, child: pw.Divider()), pdfText('Client / consultant  ·  العميل / الاستشاري', style: const pw.TextStyle(fontSize: 9))]),
+        pw.Column(children: [pw.SizedBox(width: 160, child: pw.Divider()), pdfText(pdfPair('Contractor', 'المقاول', separator: '  ·  '), style: const pw.TextStyle(fontSize: 9))]),
+        pw.Column(children: [pw.SizedBox(width: 160, child: pw.Divider()), pdfText(pdfPair('Client / consultant', 'العميل / الاستشاري', separator: '  ·  '), style: const pw.TextStyle(fontSize: 9))]),
       ]),
     ],
-  ));
-  return doc.save();
+  )));
 }

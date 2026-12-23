@@ -1,6 +1,6 @@
 # Health Kitchen (مطبخ الصحة)
 
-Healthy recipes checked against the user's health conditions, in English and Arabic.
+Healthy recipes checked against the user's health conditions, in 14 languages.
 
 - 100 recipes (breakfast, mains, pasta and noodles, sandwiches and toasts, soups, salads, snacks, desserts) from Middle Eastern, European and Asian cooking, each with a photo and its own YouTube cooking video.
 - 13 conditions and diets: type 2 diabetes, high blood pressure, heart health / cholesterol,

@@ -100,8 +100,7 @@ class _UnitsViewState extends State<UnitsView> {
     final q = quantities[_q];
     final from = q.units[_from.clamp(0, q.units.length - 1)];
     final to = q.units[_to.clamp(0, q.units.length - 1)];
-    final ar = Strings.isArabic;
-    String uname(Unit u) => '${u.symbol} · ${ar ? u.ar : u.en}';
+    String uname(Unit u) => '${u.symbol} · ${pick(u.en, u.ar)}';
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
@@ -111,7 +110,7 @@ class _UnitsViewState extends State<UnitsView> {
           children: [
             for (var i = 0; i < quantities.length; i++)
               ChoiceChip(
-                label: Text(ar ? quantities[i].ar : quantities[i].en),
+                label: Text(pick(quantities[i].en, quantities[i].ar)),
                 selected: _q == i,
                 onSelected: (_) => setState(() {
                   _q = i;
@@ -189,7 +188,7 @@ class SteelView extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       children: [
         Text(tr('rebar_table'), style: t.titleMedium),
-        DataTable(
+        _FittedTable(
           columns: [
             DataColumn(label: Text(tr('diameter'))),
             DataColumn(label: Text(tr('kg_m')), numeric: true),
@@ -206,11 +205,11 @@ class SteelView extends StatelessWidget {
         ),
         const SizedBox(height: 24),
         Text(tr('gauge_table'), style: t.titleMedium),
-        DataTable(
+        _FittedTable(
           columns: [
             DataColumn(label: Text(tr('gauge'))),
-            DataColumn(label: Text(Strings.isArabic ? 'مم' : 'mm'), numeric: true),
-            DataColumn(label: Text(Strings.isArabic ? 'إنش' : 'in'), numeric: true),
+            DataColumn(label: Text(pick('mm', 'مم')), numeric: true),
+            DataColumn(label: Text(pick('in', 'إنش')), numeric: true),
           ],
           rows: [
             for (final e in sheetGauges.entries)
@@ -224,6 +223,25 @@ class SteelView extends StatelessWidget {
       ],
     );
   }
+}
+
+/// A table as wide as the page that shrinks when long headings need more.
+class _FittedTable extends StatelessWidget {
+  const _FittedTable({required this.columns, required this.rows});
+  final List<DataColumn> columns;
+  final List<DataRow> rows;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+        builder: (_, box) => FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: AlignmentDirectional.centerStart,
+          child: ConstrainedBox(
+            constraints: BoxConstraints(minWidth: box.maxWidth),
+            child: DataTable(columns: columns, rows: rows),
+          ),
+        ),
+      );
 }
 
 /// How many identical cartons fit in each container, by volume and weight.
@@ -274,7 +292,7 @@ class _CargoViewState extends State<CargoView> {
             final weightLimited = _v['kg']! > 0 && fit == (c.payloadKg / _v['kg']!).floor();
             return Card(
               child: ListTile(
-                title: Text(Strings.isArabic ? c.ar : c.name),
+                title: Text(pick(c.name, c.ar)),
                 subtitle: Text('${ltr('${n(c.cbm, 1)} m³')} · ${ltr('${n(c.payloadKg, 0)} kg')} · ${tr('limited_by')}: ${tr(weightLimited ? 'by_weight' : 'by_volume')}'),
                 trailing: Text('$fit', style: Theme.of(context).textTheme.titleLarge),
               ),
@@ -372,7 +390,6 @@ class TermsView extends StatelessWidget {
   const TermsView({super.key});
   @override
   Widget build(BuildContext context) {
-    final ar = Strings.isArabic;
     return ListView(
       padding: const EdgeInsets.all(12),
       children: [
@@ -380,8 +397,8 @@ class TermsView extends StatelessWidget {
           Card(
             child: ListTile(
               leading: CircleAvatar(child: Text(t.code, style: const TextStyle(fontSize: 11))),
-              title: Text(ar ? t.ar : t.en),
-              subtitle: Text(ar ? t.riskAr : t.riskEn),
+              title: Text(pick(t.en, t.ar)),
+              subtitle: Text(pick(t.riskEn, t.riskAr)),
             ),
           ),
         Padding(
