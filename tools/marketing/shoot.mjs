@@ -27,7 +27,7 @@ const b = await chromium.launch();
 // The example photos and plan go into the apps as JPEG, as a phone would store them.
 const pg = await b.newPage();
 const img = {};
-for (const f of fs.readdirSync(path.join(here, 'art'), { recursive: true }).filter(f => f.endsWith('.svg') && !f.startsWith('tools'))) {
+for (const f of fs.readdirSync(path.join(here, 'art'), { recursive: true }).filter(f => f.endsWith('.svg') && !/^(tools|calcs)/.test(f))) {
   const n = f.slice(0, -4), png = n === 'logo';
   const s = 'data:image/svg+xml;base64,' + fs.readFileSync(path.join(here, 'art', f)).toString('base64');
   img[n] = await pg.evaluate(async ([s, t]) => { const i = new Image(); i.src = s; await i.decode(); const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; c.getContext('2d').drawImage(i, 0, 0); return c.toDataURL(t, .85).split(',')[1]; }, [s, png ? 'image/png' : 'image/jpeg']);
@@ -43,7 +43,7 @@ for (const [app, list] of Object.entries(shots)) {
     if (process.env.ONLY && !s.id.startsWith(process.env.ONLY)) continue;
     const ctx = await b.newContext({ viewport: { width: 390, height: s.h || 720 }, deviceScaleFactor: 2.5, hasTouch: true, acceptDownloads: true });
     await ctx.addInitScript(o => { if (localStorage.getItem('seeded')) return; localStorage.setItem('seeded', '1'); for (const [k, v] of Object.entries(o)) localStorage.setItem('flutter.' + k, JSON.stringify(v)); },
-      { pro: true, ads_removed: true, disclaimer: 'yes', lang: s.lang || 'en', ...Object.fromEntries(Object.entries((s.data === 'yesterday' ? yesterday : today)[app]).filter(([k]) => !s.clear?.includes(k))), ...(s.data === 'yesterday' ? {} : s.data) });
+      { pro: true, ads_removed: true, disclaimer: 'yes', howto_closed: 'yes', lang: s.lang || 'en', ...Object.fromEntries(Object.entries((s.data === 'yesterday' ? yesterday : today)[app]).filter(([k]) => !s.clear?.includes(k))), ...(s.data === 'yesterday' ? {} : s.data) });
     const p = await ctx.newPage();
     if (routes[app]) await routes[app](p, base, jpg);
     await p.goto(`${base}/${app}/`);

@@ -10,6 +10,8 @@ import 'texts.dart';
 const catIcons = {
   'breakfast': Icons.free_breakfast_outlined,
   'main': Icons.dinner_dining_outlined,
+  'pasta': Icons.ramen_dining_outlined,
+  'sandwich': Icons.lunch_dining_outlined,
   'soup': Icons.soup_kitchen_outlined,
   'salad': Icons.eco_outlined,
   'snack': Icons.cookie_outlined,
@@ -23,6 +25,8 @@ const conditionIcons = {
   'water_drop': Icons.water_drop_outlined,
   'healing': Icons.healing_outlined,
   'grass': Icons.grass,
+  'local_fire_department': Icons.local_fire_department_outlined,
+  'eco': Icons.eco_outlined,
   'monitor_weight': Icons.monitor_weight_outlined,
   'spa': Icons.spa_outlined,
   'pregnant_woman': Icons.pregnant_woman,
@@ -94,43 +98,67 @@ class RecipePhoto extends StatelessWidget {
   }
 }
 
-/// Opens how-to-cook videos for the recipe, with a note that the written
-/// amounts are the ones the health check is for.
-class VideoCard extends StatelessWidget {
-  const VideoCard({super.key, required this.recipe});
+/// The dish photo with a play button. A tap opens the cooking video of this
+/// very dish on YouTube.
+class RecipeVideo extends StatelessWidget {
+  const RecipeVideo({super.key, required this.recipe});
   final Recipe recipe;
 
   @override
   Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
-    return Card(
-      color: cs.primaryContainer,
-      child: InkWell(
-        borderRadius: BorderRadius.circular(12),
-        onTap: () => launchUrl(Uri.parse(recipe.videoUrl), mode: LaunchMode.externalApplication),
-        child: Padding(
-          padding: const EdgeInsets.all(12),
-          child: Row(children: [
-            const CircleAvatar(
-              radius: 24,
-              backgroundColor: Colors.red,
-              child: Icon(Icons.play_arrow_rounded, color: Colors.white, size: 32),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(tr('watch_video'), style: Theme.of(context).textTheme.titleMedium),
-                Text(recipe.video == null ? tr('video_choose') : 'YouTube',
-                    style: Theme.of(context).textTheme.bodySmall),
-                const SizedBox(height: 4),
-                Text(tr('video_note'), style: Theme.of(context).textTheme.bodySmall),
+    final t = Theme.of(context).textTheme;
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Semantics(
+        button: true,
+        label: tr('watch_video'),
+        excludeSemantics: true,
+        child: Material(
+          borderRadius: BorderRadius.circular(14),
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: () => launchUrl(Uri.parse(recipe.videoUrl), mode: LaunchMode.externalApplication),
+            child: AspectRatio(
+              aspectRatio: 16 / 9,
+              child: Stack(fit: StackFit.expand, children: [
+                RecipePhoto(recipe: recipe, radius: 0),
+                const DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [Colors.transparent, Colors.transparent, Colors.black87],
+                      stops: [0, .55, 1],
+                    ),
+                  ),
+                ),
+                const Center(
+                  child: CircleAvatar(
+                    radius: 36,
+                    backgroundColor: Colors.red,
+                    child: Icon(Icons.play_arrow_rounded, color: Colors.white, size: 52),
+                  ),
+                ),
+                PositionedDirectional(
+                  start: 14,
+                  end: 14,
+                  bottom: 10,
+                  child: Row(children: [
+                    Expanded(
+                      child: Text(tr('watch_video'),
+                          style: t.titleMedium?.copyWith(color: Colors.white, fontWeight: FontWeight.w700)),
+                    ),
+                    const Icon(Icons.open_in_new, color: Colors.white, size: 18),
+                  ]),
+                ),
               ]),
             ),
-            const Icon(Icons.open_in_new, size: 18),
-          ]),
+          ),
         ),
       ),
-    );
+      const SizedBox(height: 6),
+      Text(tr('video_note'), style: t.bodySmall),
+      const SizedBox(height: 8),
+    ]);
   }
 }
 
@@ -178,7 +206,15 @@ class RecipeCard extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.all(12),
           child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            RecipePhoto(recipe: recipe, width: 96, height: 72),
+            Stack(alignment: Alignment.center, children: [
+              RecipePhoto(recipe: recipe, width: 96, height: 72),
+              if (recipe.video != null)
+                const CircleAvatar(
+                  radius: 13,
+                  backgroundColor: Colors.red,
+                  child: Icon(Icons.play_arrow_rounded, color: Colors.white, size: 20),
+                ),
+            ]),
             const SizedBox(width: 12),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -253,21 +289,15 @@ class _RecipePageState extends State<RecipePage> {
         ),
         IconButton(tooltip: tr('share_recipe'), icon: const Icon(Icons.share_outlined), onPressed: _share),
       ],
-      body: ListView(padding: const EdgeInsets.all(16), children: [
-        if (Content.photoCredits[r.id] case final Map credit) ...[
-          AspectRatio(aspectRatio: 4 / 3, child: RecipePhoto(recipe: r, radius: 14)),
-          Padding(
-            padding: const EdgeInsets.only(top: 4, bottom: 8),
-            child: InkWell(
-              onTap: credit['page'] == null
-                  ? null
-                  : () => launchUrl(Uri.parse(credit['page'] as String), mode: LaunchMode.externalApplication),
-              child: Text(
-                  '${tr('photo')}: ${(credit['file'] as String? ?? '').startsWith('pexels:') ? 'Pexels' : '${credit['artist']} · ${credit['licence']} · Wikimedia Commons'}. ${tr('photo_note')}',
-                  style: t.labelSmall),
-            ),
-          ),
-        ],
+      // On a computer the page keeps a readable width instead of filling the screen.
+      body: LayoutBuilder(
+        builder: (context, box) => ListView(
+            padding: EdgeInsets.symmetric(vertical: 16, horizontal: box.maxWidth > 752 ? (box.maxWidth - 720) / 2 : 16),
+            children: [
+        if (r.video != null)
+          RecipeVideo(recipe: r)
+        else if (Content.photoCredits.containsKey(r.id))
+          AspectRatio(aspectRatio: 16 / 9, child: RecipePhoto(recipe: r, radius: 14)),
         Text(r.name, style: t.headlineSmall),
         const SizedBox(height: 4),
         Row(children: [
@@ -317,8 +347,6 @@ class _RecipePageState extends State<RecipePage> {
           ),
         const SizedBox(height: 12),
         Text(tr('method'), style: t.titleMedium),
-        const SizedBox(height: 4),
-        VideoCard(recipe: r),
         const SizedBox(height: 4),
         for (var i = 0; i < r.steps.length; i++)
           Padding(
@@ -370,7 +398,19 @@ class _RecipePageState extends State<RecipePage> {
         ],
         const SizedBox(height: 16),
         Text(tr('disclaimer'), style: t.bodySmall),
-      ]),
+        if (Content.photoCredits[r.id] case final Map credit)
+          Padding(
+            padding: const EdgeInsets.only(top: 8),
+            child: InkWell(
+              onTap: credit['page'] == null
+                  ? null
+                  : () => launchUrl(Uri.parse(credit['page'] as String), mode: LaunchMode.externalApplication),
+              child: Text(
+                  '${tr('photo')}: ${(credit['file'] as String? ?? '').startsWith('pexels:') ? 'Pexels' : '${credit['artist']} · ${credit['licence']} · Wikimedia Commons'}. ${tr('photo_note')}',
+                  style: t.labelSmall),
+            ),
+          ),
+      ])),
     );
   }
 }
