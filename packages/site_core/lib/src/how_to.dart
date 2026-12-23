@@ -6,13 +6,86 @@ import 'package:video_player/video_player.dart';
 
 import 'app_config.dart';
 import 'remote_config.dart';
+import 'settings.dart';
 import 'strings.dart';
+
+/// The box at the top of an app's first screen that opens the "How to use"
+/// video. It stays until the user closes it; the play button in the app bar
+/// opens the same page afterwards.
+class HowToBox extends StatelessWidget {
+  const HowToBox({super.key, required this.config});
+  final AppConfig config;
+
+  /// Settings key; any value means the box was closed.
+  static const closedKey = 'howto_closed';
+
+  @override
+  Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: Settings.instance,
+      builder: (context, _) {
+        if (Settings.instance.getString(closedKey) != null) return const SizedBox.shrink();
+        final t = Theme.of(context);
+        final cs = t.colorScheme;
+        final wide = MediaQuery.sizeOf(context).width >= 600;
+        void open() => HowToPage.open(context, config);
+        return Padding(
+          padding: const EdgeInsets.fromLTRB(12, 8, 12, 4),
+          child: Material(
+            color: cs.primary,
+            borderRadius: BorderRadius.circular(16),
+            clipBehavior: Clip.antiAlias,
+            child: InkWell(
+              onTap: open,
+              child: Padding(
+                padding: EdgeInsetsDirectional.fromSTEB(12, wide ? 14 : 8, 4, wide ? 14 : 8),
+                child: Row(children: [
+                  Container(
+                    width: wide ? 56 : 44,
+                    height: wide ? 56 : 44,
+                    decoration: BoxDecoration(color: cs.onPrimary, shape: BoxShape.circle),
+                    child: Icon(Icons.play_arrow_rounded, size: wide ? 42 : 34, color: cs.primary),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      Text(tr('how_watch'),
+                          style: (wide ? t.textTheme.titleLarge : t.textTheme.titleMedium)
+                              ?.copyWith(color: cs.onPrimary, fontWeight: FontWeight.w700)),
+                      Text(tr('how_watch_sub'), style: t.textTheme.bodySmall?.copyWith(color: cs.onPrimary)),
+                    ]),
+                  ),
+                  if (wide)
+                    FilledButton.icon(
+                      style: FilledButton.styleFrom(backgroundColor: cs.onPrimary, foregroundColor: cs.primary),
+                      onPressed: open,
+                      icon: const Icon(Icons.play_arrow_rounded),
+                      label: Text(tr('how_play')),
+                    ),
+                  IconButton(
+                    tooltip: tr('close'),
+                    color: cs.onPrimary,
+                    icon: const Icon(Icons.close),
+                    onPressed: () => Settings.instance.setString(closedKey, 'yes'),
+                  ),
+                ]),
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+}
 
 /// "How to use" page: a short video from the website, with the same steps
 /// written below it. The steps are built in, so they also work offline.
 class HowToPage extends StatefulWidget {
   const HowToPage({super.key, required this.config});
   final AppConfig config;
+
+  static Future<void> open(BuildContext context, AppConfig config) =>
+      Navigator.of(context).push(MaterialPageRoute(builder: (_) => HowToPage(config: config)));
 
   /// The written steps of an app, as (English, Arabic).
   static Future<List<(String, String)>> steps(String appId) async {
@@ -48,7 +121,9 @@ class _HowToPageState extends State<HowToPage> {
     final v = _video = VideoPlayerController.networkUrl(Uri.parse(url));
     try {
       await v.initialize();
-      if (mounted) setState(() => _ready = true);
+      if (!mounted) return;
+      setState(() => _ready = true);
+      await v.play(); // the user has just asked to watch it
     } catch (_) {
       if (mounted) setState(() => _failed = true);
     }

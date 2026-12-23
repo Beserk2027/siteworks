@@ -51,22 +51,17 @@ class Recipe {
         tipAr = j['tip_ar'] as String?,
         sponsor = j['sponsor'] as String?,
         sponsorUrl = j['sponsor_url'] as String?,
-        video = j['video'] as String?;
+        video = Uri.tryParse(j['video'] as String? ?? '')?.queryParameters['v'];
   final String id, en, ar, cat;
   final int mins, serves;
   final List<Line> lines;
   final List<String> stepsEn, stepsAr;
   final String? tipEn, tipAr, sponsor, sponsorUrl;
 
-  /// A chosen how-to video (YouTube link) for this recipe, if any.
+  /// The YouTube id of the cooking video for this dish.
   final String? video;
 
-  /// The chosen video, or a YouTube search for the dish in the user's language.
-  String get videoUrl {
-    if (video != null && video!.isNotEmpty) return video!;
-    final q = Strings.isArabic ? 'طريقة عمل $ar' : '$en recipe';
-    return 'https://www.youtube.com/results?search_query=${Uri.encodeQueryComponent(q)}';
-  }
+  String get videoUrl => 'https://www.youtube.com/watch?v=$video';
 
   String get photo => 'assets/photos/$id.jpg';
 

@@ -65,7 +65,7 @@ void main() {
     for (final r in Content.instance.recipes) {
       expect(File(r.photo).existsSync(), isTrue, reason: r.id);
       expect(credits[r.id]?['licence'], isNotNull, reason: r.id);
-      expect(r.videoUrl, startsWith('https://www.youtube.com/'));
+      expect(r.video, matches(RegExp(r'^[\w-]{11}$')), reason: r.id);
     }
   });
 
