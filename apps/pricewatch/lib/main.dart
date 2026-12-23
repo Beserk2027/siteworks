@@ -5,6 +5,7 @@ import 'home.dart';
 const config = AppConfig(
   appId: 'pricewatch',
   showUnits: false,
+  showCurrency: true,
   appName: 'MaterialPrice Watch',
   appNameAr: 'مراقب أسعار المواد',
   seedColor: 0xFF6A1B9A,

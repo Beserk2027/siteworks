@@ -29,7 +29,6 @@
  "Email": "ای میل",
  "Address": "پتہ",
  "Tax / VAT number": "VAT / TRN نمبر",
- "Currency code": "کرنسی کوڈ",
  "Default VAT %": "طے شدہ VAT %",
  "Standard terms": "معیاری شرائط",
  "Logo": "لوگو",
@@ -102,5 +101,6 @@
  "Area (m²)": "رقبہ (m²)",
  "Post-construction deep cleaning": "تعمیر کے بعد گہری صفائی",
  "Debris removal": "ملبہ اٹھانا",
- "trip": "پھیرا"
+ "trip": "پھیرا",
+ "The rate is left at 0 because this item is priced in {code}.": "ریٹ 0 رکھا گیا ہے کیونکہ اس آئٹم کی قیمت {code} میں ہے۔"
 }

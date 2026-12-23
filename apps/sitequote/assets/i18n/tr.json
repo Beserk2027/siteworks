@@ -29,7 +29,6 @@
  "Email": "E-posta",
  "Address": "Adres",
  "Tax / VAT number": "Vergi / KDV numarası",
- "Currency code": "Para birimi kodu",
  "Default VAT %": "Varsayılan KDV %",
  "Standard terms": "Standart koşullar",
  "Logo": "Logo",
@@ -102,5 +101,6 @@
  "Area (m²)": "Alan (m²)",
  "Post-construction deep cleaning": "İnşaat sonrası derin temizlik",
  "Debris removal": "Moloz kaldırma",
- "trip": "sefer"
+ "trip": "sefer",
+ "The rate is left at 0 because this item is priced in {code}.": "Bu kalemin fiyatı {code} cinsinden olduğu için fiyat 0 bırakıldı."
 }

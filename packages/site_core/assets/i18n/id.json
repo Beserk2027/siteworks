@@ -103,5 +103,10 @@
  "Browse the dramas or pick a genre": "Jelajahi serial atau pilih genre",
  "Open a series to watch its trailer and free episodes": "Buka serial untuk trailer dan episode gratisnya",
  "Tap the bookmark to keep it in My list": "Ketuk penanda untuk menyimpannya di Daftar saya",
- "Are you a creator? Open Creators to publish your own series": "Anda seorang kreator? Buka Kreator untuk menerbitkan serial Anda sendiri"
+ "Are you a creator? Open Creators to publish your own series": "Anda seorang kreator? Buka Kreator untuk menerbitkan serial Anda sendiri",
+ "Currency": "Mata uang",
+ "Search by name or code": "Cari menurut nama atau kode",
+ "Changing the currency does not convert amounts you have already typed.": "Mengganti mata uang tidak mengonversi jumlah yang sudah Anda ketik.",
+ "Use {code}": "Gunakan {code}",
+ "Rates by ExchangeRate-API": "Kurs dari ExchangeRate-API"
 }

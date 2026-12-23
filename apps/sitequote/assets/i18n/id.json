@@ -29,7 +29,6 @@
  "Email": "Email",
  "Address": "Alamat",
  "Tax / VAT number": "Nomor PPN / NPWP",
- "Currency code": "Kode mata uang",
  "Default VAT %": "PPN bawaan %",
  "Standard terms": "Syarat standar",
  "Logo": "Logo",
@@ -102,5 +101,6 @@
  "Area (m²)": "Luas (m²)",
  "Post-construction deep cleaning": "Pembersihan menyeluruh setelah konstruksi",
  "Debris removal": "Pembuangan puing",
- "trip": "rit"
+ "trip": "rit",
+ "The rate is left at 0 because this item is priced in {code}.": "Harga dibiarkan 0 karena item ini dihargai dalam {code}."
 }

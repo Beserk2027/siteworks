@@ -13,7 +13,7 @@ const _s = {
     'ot': 'Overtime hours', 'add_worker': 'Add worker', 'name': 'Name', 'badge': 'ID / badge no.', 'trade': 'Trade', 'wage': 'Daily wage',
     'phone': 'Phone', 'no_workers': 'Add your crew first. Then mark attendance each day in a few taps.', 'month': 'Month',
     'days': 'Days', 'pay': 'Pay', 'total': 'Total', 'share_csv': 'Share as spreadsheet (CSV)', 'pdf': 'PDF', 'hours_day': 'Normal hours per day',
-    'ot_mult': 'Overtime rate (× hourly)', 'off_day': 'Weekly day off', 'off_mult': 'Day-off work rate (×)', 'currency': 'Currency code',
+    'ot_mult': 'Overtime rate (× hourly)', 'off_day': 'Weekly day off', 'off_mult': 'Day-off work rate (×)',
     'all_sites': 'All sites', 'ot_h': 'OT h', 'h': 'h', 'id': 'ID', 'not_marked': 'Not marked', 'inactive': 'Inactive',
   },
   'ar': {
@@ -22,7 +22,7 @@ const _s = {
     'ot': 'ساعات العمل الإضافي', 'add_worker': 'إضافة عامل', 'name': 'الاسم', 'badge': 'رقم الهوية / البطاقة', 'trade': 'المهنة', 'wage': 'الأجر اليومي',
     'phone': 'الهاتف', 'no_workers': 'أضف فريقك أولاً، ثم سجّل الحضور يومياً بضغطات قليلة.', 'month': 'الشهر',
     'days': 'الأيام', 'pay': 'الأجر', 'total': 'الإجمالي', 'share_csv': 'مشاركة كجدول (CSV)', 'pdf': 'PDF', 'hours_day': 'ساعات العمل اليومية',
-    'ot_mult': 'معدل الإضافي (× أجر الساعة)', 'off_day': 'يوم الراحة الأسبوعي', 'off_mult': 'معدل العمل يوم الراحة (×)', 'currency': 'رمز العملة',
+    'ot_mult': 'معدل الإضافي (× أجر الساعة)', 'off_day': 'يوم الراحة الأسبوعي', 'off_mult': 'معدل العمل يوم الراحة (×)',
     'all_sites': 'كل المواقع', 'ot_h': 'ساعات إضافية', 'h': 'س', 'id': 'الرقم', 'not_marked': 'لم يُسجَّل', 'inactive': 'غير نشط',
   },
 };
@@ -235,7 +235,7 @@ class _WorkersViewState extends State<WorkersView> {
       'name': TextEditingController(text: x.name),
       'badge': TextEditingController(text: x.badge),
       'trade': TextEditingController(text: x.trade),
-      'wage': TextEditingController(text: x.dailyWage == 0 ? '' : _n(x.dailyWage).replaceAll(',', '')),
+      'wage': TextEditingController(text: x.dailyWage == 0 ? '' : editNumber(x.dailyWage)),
       'phone': TextEditingController(text: x.phone),
     };
     var active = x.active;
@@ -254,7 +254,7 @@ class _WorkersViewState extends State<WorkersView> {
                     keyboardType: switch (k) { 'wage' => const TextInputType.numberWithOptions(decimal: true), 'phone' => TextInputType.phone, _ => null },
                     inputFormatters: k == 'wage' ? numberInput : null,
                     textDirection: k == 'phone' ? TextDirection.ltr : null,
-                    decoration: InputDecoration(labelText: tr(k)),
+                    decoration: InputDecoration(labelText: k == 'wage' ? '${tr(k)} (${ltr(Settings.instance.currency)})' : tr(k)),
                   ),
                 ),
               if (w != null)
@@ -280,13 +280,14 @@ class _WorkersViewState extends State<WorkersView> {
 
   @override
   Widget build(BuildContext context) {
+    final cur = appCurrency(context);
     return Stack(children: [
       ListView(padding: const EdgeInsets.only(bottom: 88), children: [
         for (final w in _w)
           ListTile(
             title: Text(w.name),
             subtitle: Text([w.trade, w.badge, if (!w.active) tr('inactive')].where((s) => s.isNotEmpty).join(' · ')),
-            trailing: Text(_n(w.dailyWage)),
+            trailing: Text(ltr(moneyText(w.dailyWage, cur, rate: true))),
             onTap: () => _edit(w),
           ),
       ]),
@@ -316,18 +317,19 @@ class _ReportsViewState extends State<ReportsView> {
 
   List<List<String>> _rows(Map<String, Summary> s, List<Worker> ws) => [
         for (final w in ws)
-          if (s[w.id] != null) [w.name, w.badge, _n(s[w.id]!.days), '${s[w.id]!.absent}', '${s[w.id]!.leave}', _n(s[w.id]!.ot), s[w.id]!.pay.toStringAsFixed(2)],
+          if (s[w.id] != null) [w.name, w.badge, _n(s[w.id]!.days), '${s[w.id]!.absent}', '${s[w.id]!.leave}', _n(s[w.id]!.ot), formatMoney(s[w.id]!.pay, Settings.instance.currency).replaceAll(',', '')],
       ];
 
   @override
   Widget build(BuildContext context) {
     final ws = Repo.workers();
     final r = Repo.rules();
+    final cur = appCurrency(context);
     final (from, to) = _range;
     final sum = summarize(Repo.entries(), ws, r, from, to, site: _site);
-    final total = sum.values.fold<double>(0, (a, b) => a + b.pay);
+    final total = sum.values.fold<double>(0, (a, b) => a + roundMoney(b.pay, cur));
     final rows = _rows(sum, ws);
-    final header = [for (final k in ['name', 'id', 'days', 'absent', 'leave', 'ot_h', 'pay']) k == 'pay' ? '${tr(k)} (${r.currency})' : tr(k)];
+    final header = [for (final k in ['name', 'id', 'days', 'absent', 'leave', 'ot_h', 'pay']) k == 'pay' ? '${tr(k)} ($cur)' : tr(k)];
     final title = '${localDate(DateFormat.yMMMM, _month)}${_site == null ? '' : ' · $_site'}';
     return ListView(padding: const EdgeInsets.all(12), children: [
       Row(children: [
@@ -349,7 +351,7 @@ class _ReportsViewState extends State<ReportsView> {
           rows: [for (final row in rows) DataRow(cells: [for (final c in row) DataCell(Text(c))])],
         ),
       ),
-      ListTile(title: Text(tr('total')), trailing: Text(ltr('${r.currency} ${NumberFormat('#,##0.00').format(total)}'), style: Theme.of(context).textTheme.titleMedium)),
+      ListTile(title: Text(tr('total')), trailing: Text(ltr(moneyText(total, cur)), style: Theme.of(context).textTheme.titleMedium)),
       OverflowBar(alignment: MainAxisAlignment.center, children: [
         TextButton.icon(
           icon: const Icon(Icons.table_view_outlined),
@@ -371,12 +373,12 @@ class _ReportsViewState extends State<ReportsView> {
                   pw.TableHelper.fromTextArray(
                     headers: [
                       for (final (en, ar) in heads) pdfText(pdfPair(en, ar, separator: '\n'), style: pw.TextStyle(fontSize: 9, fontWeight: pw.FontWeight.bold)),
-                      pdfText(pdfPair('Pay', 'الأجر', separator: ' (${r.currency})\n'), style: pw.TextStyle(fontSize: 9, fontWeight: pw.FontWeight.bold)),
+                      pdfText(pdfPair('Pay', 'الأجر', separator: ' ($cur)\n'), style: pw.TextStyle(fontSize: 9, fontWeight: pw.FontWeight.bold)),
                     ],
                     data: [for (final row in rows) [for (final c in row) pdfText(c, style: cell)]],
                   ),
                   pw.SizedBox(height: 8),
-                  pdfText('${pdfPair('Total', 'الإجمالي')}: ${r.currency} ${NumberFormat('#,##0.00').format(total)}', style: pw.TextStyle(fontWeight: pw.FontWeight.bold)),
+                  pdfText('${pdfPair('Total', 'الإجمالي')}: ${moneyText(total, cur)}', style: pw.TextStyle(fontWeight: pw.FontWeight.bold)),
                   pdfText(fill(rulesEn), style: small),
                   pdfText(fill(Strings.isEnglish ? rulesAr : pick(rulesEn, rulesAr)), style: small),
                 ])));
@@ -432,13 +434,9 @@ class _RulesPageState extends State<RulesPage> {
         ),
         const SizedBox(height: 10),
         _num('off_mult', r.offDayMultiplier, (v) => r.offDayMultiplier = v),
-        TextFormField(
-          initialValue: r.currency,
-          decoration: InputDecoration(labelText: tr('currency')),
-          onChanged: (t) {
-            r.currency = t.toUpperCase();
-            Repo.saveRules(r);
-          },
+        CurrencyField(
+          value: Settings.instance.currency,
+          onChanged: (v) => setState(() => Settings.instance.currency = v),
         ),
       ]),
     );

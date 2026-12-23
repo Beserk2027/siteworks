@@ -119,7 +119,7 @@ class _DocsViewState extends State<DocsView> {
                   leading: CircleAvatar(child: Text(d.type.prefix, style: const TextStyle(fontSize: 11))),
                   title: Text('${d.number} · ${d.f['buyer']?.split('\n').first ?? ''}'),
                   subtitle: Text('${pick(d.type.en, d.type.ar)} · ${localDate(DateFormat.yMMMd, d.date)}'),
-                  trailing: d.type == DocType.packing ? null : Text(ltr('${d.f['currency']} ${NumberFormat('#,##0').format(d.total)}')),
+                  trailing: d.type == DocType.packing ? null : Text(ltr(moneyText(d.total, d.currency))),
                   onTap: () => _open(d),
                 ),
             ]),
@@ -166,7 +166,7 @@ class _DocPageState extends State<DocPage> {
                   keyboardType: ['desc', 'unit', 'hs_code'].contains(k) ? null : const TextInputType.numberWithOptions(decimal: true),
                   inputFormatters: ['desc', 'unit', 'hs_code'].contains(k) ? null : numberInput,
                   decoration: InputDecoration(
-                    labelText: tr(k),
+                    labelText: k == 'price' ? '${tr(k)} (${ltr(d.currency)})' : tr(k),
                     suffixIcon: k == 'hs_code'
                         ? IconButton(
                             icon: const Icon(Icons.search),
@@ -202,7 +202,6 @@ class _DocPageState extends State<DocPage> {
 
   @override
   Widget build(BuildContext context) {
-    final money = NumberFormat('#,##0.00');
     return SiteScaffold(
       config: config,
       showSettings: false,
@@ -243,7 +242,14 @@ class _DocPageState extends State<DocPage> {
         for (final k in docFields)
           Padding(
             padding: const EdgeInsets.only(bottom: 10),
-            child: TextFormField(
+            child: k == 'currency' ? CurrencyField(
+              label: _label(k),
+              value: d.currency,
+              onChanged: (v) {
+                setState(() => d.f[k] = v);
+                _saveDoc(d);
+              },
+            ) : TextFormField(
               initialValue: d.f[k] ?? '',
               maxLines: ['buyer', 'consignee', 'notes', 'marks'].contains(k) ? 3 : 1,
               minLines: 1,
@@ -270,13 +276,13 @@ class _DocPageState extends State<DocPage> {
               child: ListTile(
                 title: Text(d.lines[i].desc),
                 subtitle: Text('${ltr('HS ${d.lines[i].hs}')} · ${ltr('${d.lines[i].qty} ${d.lines[i].unit}')} · ${d.lines[i].packages} ${tr('pkg')} · ${d.lines[i].grossKg} ${tr('kg')}'),
-                trailing: Text(money.format(d.lines[i].amount)),
+                trailing: Text(formatMoney(d.amountOf(d.lines[i]), d.currency)),
                 onTap: () => _line(d.lines[i]),
               ),
             ),
           ),
         ListTile(
-          title: Text(ltr('${d.f['currency'] ?? ''} ${money.format(d.total)}'), style: Theme.of(context).textTheme.titleMedium),
+          title: Text(ltr(moneyText(d.total, d.currency)), style: Theme.of(context).textTheme.titleMedium),
           subtitle: Text('${d.packages} ${tr('pkg')} · ${d.net} / ${d.gross} ${tr('kg')}'),
         ),
       ]),
@@ -327,10 +333,15 @@ class _LandedViewState extends State<LandedView> {
     final r = landedCost(
         goods: _v['goods']!, freight: _v['freight']!, insurancePct: _v['insurance']!, dutyPct: _v['duty']!, vatPct: _v['vat']!,
         otherFees: _v['fees']!, units: _v['units']!, marginPct: _v['margin']!);
-    final f = NumberFormat('#,##0.00');
+    final cur = appCurrency(context);
     Widget row(String k, double v, {bool bold = false}) => ListTile(
-        dense: true, title: Text(tr(k)), trailing: Text(f.format(v), style: bold ? Theme.of(context).textTheme.titleMedium : null));
+        dense: true, title: Text(tr(k)), trailing: Text(ltr(moneyText(v, cur)), style: bold ? Theme.of(context).textTheme.titleMedium : null));
     return ListView(padding: const EdgeInsets.all(16), children: [
+      CurrencyField(
+        value: cur,
+        onChanged: (v) => setState(() => Settings.instance.currency = v),
+      ),
+      const SizedBox(height: 10),
       for (final k in _v.keys)
         Padding(
           padding: const EdgeInsets.only(bottom: 10),

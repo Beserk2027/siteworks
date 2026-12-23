@@ -103,5 +103,10 @@
  "Browse the dramas or pick a genre": "सीरीज़ देखें या कोई शैली चुनें",
  "Open a series to watch its trailer and free episodes": "ट्रेलर और मुफ़्त एपिसोड के लिए कोई सीरीज़ खोलें",
  "Tap the bookmark to keep it in My list": "उसे मेरी सूची में रखने के लिए बुकमार्क दबाएँ",
- "Are you a creator? Open Creators to publish your own series": "आप खुद सीरीज़ बनाते हैं? अपनी सीरीज़ प्रकाशित करने के लिए क्रिएटर खोलें"
+ "Are you a creator? Open Creators to publish your own series": "आप खुद सीरीज़ बनाते हैं? अपनी सीरीज़ प्रकाशित करने के लिए क्रिएटर खोलें",
+ "Currency": "मुद्रा",
+ "Search by name or code": "नाम या कोड से खोजें",
+ "Changing the currency does not convert amounts you have already typed.": "मुद्रा बदलने से पहले से लिखी गई रकम नहीं बदलती।",
+ "Use {code}": "{code} इस्तेमाल करें",
+ "Rates by ExchangeRate-API": "दरें ExchangeRate-API से"
 }

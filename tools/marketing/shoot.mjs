@@ -43,7 +43,7 @@ for (const [app, list] of Object.entries(shots)) {
     if (process.env.ONLY && !s.id.startsWith(process.env.ONLY)) continue;
     const ctx = await b.newContext({ viewport: { width: 390, height: s.h || 720 }, deviceScaleFactor: 2.5, hasTouch: true, acceptDownloads: true });
     await ctx.addInitScript(o => { if (localStorage.getItem('seeded')) return; localStorage.setItem('seeded', '1'); for (const [k, v] of Object.entries(o)) localStorage.setItem('flutter.' + k, JSON.stringify(v)); },
-      { pro: true, ads_removed: true, disclaimer: 'yes', howto_closed: 'yes', lang: s.lang || 'en', ...Object.fromEntries(Object.entries((s.data === 'yesterday' ? yesterday : today)[app]).filter(([k]) => !s.clear?.includes(k))), ...(s.data === 'yesterday' ? {} : s.data) });
+      { pro: true, ads_removed: true, disclaimer: 'yes', howto_closed: 'yes', lang: s.lang || 'en', [`currency_${app}`]: 'AED', ...Object.fromEntries(Object.entries((s.data === 'yesterday' ? yesterday : today)[app]).filter(([k]) => !s.clear?.includes(k))), ...(s.data === 'yesterday' ? {} : s.data) });
     const p = await ctx.newPage();
     if (routes[app]) await routes[app](p, base, jpg);
     await p.goto(`${base}/${app}/`);

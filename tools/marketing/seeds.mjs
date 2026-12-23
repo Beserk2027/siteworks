@@ -79,11 +79,11 @@ export const seeds = (img, skip = 0) => ({
   },
   pricewatch: {
     pw_prices: J([
-      ...[13.9, 14.2, 14.0, 14.6, 14.4, 13.6].map((p, i) => ({ m: 'Cement 50 kg', s: ['Supplier A', 'Supplier B', 'Supplier C'][i % 3], p, u: 'AED/bag', d: iso(75 - i * 14) })),
-      ...[2480, 2450, 2510, 2390, 2360].map((p, i) => ({ m: 'Rebar 12 mm', s: ['Steel yard 1', 'Steel yard 2'][i % 2], p, u: 'AED/t', d: iso(70 - i * 15) })),
-      ...[3.1, 3.0, 2.9].map((p, i) => ({ m: 'Blocks 20 cm', s: ['Block factory', 'Supplier B', 'Supplier C'][i], p, u: 'AED/pc', d: iso(50 - i * 20) })),
-      ...[62, 58].map((p, i) => ({ m: 'Washed sand', s: ['Quarry 1', 'Quarry 2'][i], p, u: 'AED/m³', d: iso(40 - i * 25) })),
-      ...[41, 38.5].map((p, i) => ({ m: 'Plywood 18 mm', s: ['Timber store', 'Supplier A'][i], p, u: 'AED/sheet', d: iso(30 - i * 20) })),
+      ...[13.9, 14.2, 14.0, 14.6, 14.4, 13.6].map((p, i) => ({ m: 'Cement 50 kg', s: ['Supplier A', 'Supplier B', 'Supplier C'][i % 3], p, u: 'bag', c: 'AED', d: iso(75 - i * 14) })),
+      ...[2480, 2450, 2510, 2390, 2360].map((p, i) => ({ m: 'Rebar 12 mm', s: ['Steel yard 1', 'Steel yard 2'][i % 2], p, u: 't', c: 'AED', d: iso(70 - i * 15) })),
+      ...[3.1, 3.0, 2.9].map((p, i) => ({ m: 'Blocks 20 cm', s: ['Block factory', 'Supplier B', 'Supplier C'][i], p, u: 'pc', c: 'AED', d: iso(50 - i * 20) })),
+      ...[62, 58].map((p, i) => ({ m: 'Washed sand', s: ['Quarry 1', 'Quarry 2'][i], p, u: 'm³', c: 'AED', d: iso(40 - i * 25) })),
+      ...[41, 38.5].map((p, i) => ({ m: 'Plywood 18 mm', s: ['Timber store', 'Supplier A'][i], p, u: 'sheet', c: 'AED', d: iso(30 - i * 20) })),
     ]),
   },
   tradedocs: {

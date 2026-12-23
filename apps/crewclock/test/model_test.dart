@@ -1,5 +1,8 @@
 import 'package:crewclock/model.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:site_core/site_core.dart';
+
+import '../../../packages/site_core/test/support/languages.dart';
 
 void main() {
   test('pay with overtime, half day and day off', () {
@@ -18,5 +21,15 @@ void main() {
     expect(s.absent, 1);
     expect(s.ot, 2);
     expect(s.pay, closeTo(265, 1e-9));
+  });
+  test('the currency of an older version is kept', () async {
+    await useLanguage('en');
+    await const JsonStore('cc_rules').saveObject({'h': 9, 'c': 'AED'});
+    await Repo.migrate();
+    expect(Settings.instance.currency, 'AED');
+    expect(Repo.rules().hoursPerDay, 9);
+    Settings.instance.currency = 'JPY';
+    await Repo.migrate();
+    expect(Settings.instance.currency, 'JPY');
   });
 }

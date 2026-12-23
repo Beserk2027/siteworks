@@ -37,6 +37,7 @@ dev_dependencies:
 flutter:
   assets:
     - assets/howto.json
+    - assets/currencies.json
     - assets/i18n/
   fonts:
     - family: NotoSans

@@ -29,7 +29,6 @@
  "Email": "电子邮件",
  "Address": "地址",
  "Tax / VAT number": "VAT / TRN 编号",
- "Currency code": "货币代码",
  "Default VAT %": "默认 VAT %",
  "Standard terms": "默认条款",
  "Logo": "标志",
@@ -102,5 +101,6 @@
  "Area (m²)": "面积 (m²)",
  "Post-construction deep cleaning": "施工后深度清洁",
  "Debris removal": "清运垃圾",
- "trip": "趟"
+ "trip": "趟",
+ "The rate is left at 0 because this item is priced in {code}.": "单价保留为 0，因为此项目以 {code} 计价。"
 }

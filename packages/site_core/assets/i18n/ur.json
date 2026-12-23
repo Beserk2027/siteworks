@@ -103,5 +103,10 @@
  "Browse the dramas or pick a genre": "سیریز دیکھیں یا کوئی صنف چنیں",
  "Open a series to watch its trailer and free episodes": "ٹریلر اور مفت اقساط کے لیے کوئی سیریز کھولیں",
  "Tap the bookmark to keep it in My list": "اسے میری فہرست میں رکھنے کے لیے بک مارک دبائیں",
- "Are you a creator? Open Creators to publish your own series": "آپ خود سیریز بناتے ہیں؟ اپنی سیریز شائع کرنے کے لیے تخلیق کار کھولیں"
+ "Are you a creator? Open Creators to publish your own series": "آپ خود سیریز بناتے ہیں؟ اپنی سیریز شائع کرنے کے لیے تخلیق کار کھولیں",
+ "Currency": "کرنسی",
+ "Search by name or code": "نام یا کوڈ سے تلاش کریں",
+ "Changing the currency does not convert amounts you have already typed.": "کرنسی بدلنے سے پہلے سے لکھی گئی رقمیں تبدیل نہیں ہوتیں۔",
+ "Use {code}": "{code} استعمال کریں",
+ "Rates by ExchangeRate-API": "شرحیں ExchangeRate-API سے"
 }

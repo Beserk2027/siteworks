@@ -103,5 +103,10 @@
  "Browse the dramas or pick a genre": "Просматривайте сериалы или выберите жанр",
  "Open a series to watch its trailer and free episodes": "Откройте сериал, чтобы увидеть трейлер и бесплатные серии",
  "Tap the bookmark to keep it in My list": "Нажмите на закладку, чтобы сохранить его в «Мой список»",
- "Are you a creator? Open Creators to publish your own series": "Вы сами снимаете? Откройте «Авторам», чтобы опубликовать свой сериал"
+ "Are you a creator? Open Creators to publish your own series": "Вы сами снимаете? Откройте «Авторам», чтобы опубликовать свой сериал",
+ "Currency": "Валюта",
+ "Search by name or code": "Поиск по названию или коду",
+ "Changing the currency does not convert amounts you have already typed.": "При смене валюты уже введённые суммы не пересчитываются.",
+ "Use {code}": "Использовать {code}",
+ "Rates by ExchangeRate-API": "Курсы: ExchangeRate-API"
 }

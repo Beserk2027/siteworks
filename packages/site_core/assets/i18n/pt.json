@@ -103,5 +103,10 @@
  "Browse the dramas or pick a genre": "Explore as séries ou escolha um gênero",
  "Open a series to watch its trailer and free episodes": "Abra uma série para ver o trailer e os episódios grátis",
  "Tap the bookmark to keep it in My list": "Toque no marcador para guardar em Minha lista",
- "Are you a creator? Open Creators to publish your own series": "Você é criador? Abra Criadores para publicar sua própria série"
+ "Are you a creator? Open Creators to publish your own series": "Você é criador? Abra Criadores para publicar sua própria série",
+ "Currency": "Moeda",
+ "Search by name or code": "Buscar por nome ou código",
+ "Changing the currency does not convert amounts you have already typed.": "Trocar a moeda não converte os valores já digitados.",
+ "Use {code}": "Usar {code}",
+ "Rates by ExchangeRate-API": "Taxas de ExchangeRate-API"
 }

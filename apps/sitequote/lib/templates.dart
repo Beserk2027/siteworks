@@ -70,10 +70,11 @@ final builders = <EstimateBuilder>[
       ]),
 ];
 
-/// Fills rates from the user's library where the description matches.
-List<LineItem> applyLibraryRates(List<LineItem> items, List<LibItem> lib) {
+/// Fills rates from the user's library where the description and the currency
+/// match.
+List<LineItem> applyLibraryRates(List<LineItem> items, List<LibItem> lib, String currency) {
   for (final i in items) {
-    for (final l in lib) {
+    for (final l in lib.where((l) => l.currency == currency)) {
       if (l.desc.trim().toLowerCase() == i.desc.trim().toLowerCase()) i.rate = l.rate;
     }
   }

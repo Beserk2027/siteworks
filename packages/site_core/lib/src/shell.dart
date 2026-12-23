@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/foundation.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -7,6 +9,8 @@ import 'unlock.dart';
 import 'ads.dart';
 import 'app_config.dart';
 import 'billing.dart';
+import 'currency.dart';
+import 'currency_page.dart';
 import 'how_to.dart';
 import 'language_page.dart';
 import 'languages.dart';
@@ -17,19 +21,56 @@ import 'strings.dart';
 import 'theme.dart';
 
 /// Loads settings, ads and billing, then runs the app.
-Future<void> runSiteApp(AppConfig config, WidgetBuilder home) async {
+///
+/// [prepare] runs once the settings are loaded and before anything is shown,
+/// for example to bring data of an older version up to date.
+Future<void> runSiteApp(AppConfig config, WidgetBuilder home, {Future<void> Function()? prepare}) async {
   WidgetsFlutterBinding.ensureInitialized();
   await Settings.load();
+  Settings.instance.appId = config.appId;
+  await prepare?.call();
   await Ads.init(config);
   await Billing.instance.init(config);
   if (config.isPaidApp) License.remote.refresh().then((_) => License.revalidate(config));
   runApp(SiteApp(config: config, home: home));
 }
 
-class SiteApp extends StatelessWidget {
+class SiteApp extends StatefulWidget {
   const SiteApp({super.key, required this.config, required this.home});
   final AppConfig config;
   final WidgetBuilder home;
+
+  @override
+  State<SiteApp> createState() => _SiteAppState();
+}
+
+class _SiteAppState extends State<SiteApp> {
+  AppConfig get config => widget.config;
+  WidgetBuilder get home => widget.home;
+
+  // A browser fetches fonts that are not bundled (Chinese) after the first
+  // screen is laid out, and Flutter keeps some widths measured without them,
+  // which cuts texts short. Phones have these fonts from the start.
+  int _fontsLoaded = 0;
+  Timer? _fontsTimer;
+
+  void _onFonts() {
+    _fontsTimer?.cancel();
+    _fontsTimer = Timer(const Duration(milliseconds: 200), () => setState(() => _fontsLoaded++));
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    if (kIsWeb) PaintingBinding.instance.systemFonts.addListener(_onFonts);
+  }
+
+  @override
+  void dispose() {
+    if (kIsWeb) PaintingBinding.instance.systemFonts.removeListener(_onFonts);
+    _fontsTimer?.cancel();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -40,12 +81,13 @@ class SiteApp extends StatelessWidget {
         return MaterialApp(
           title: appTitle(config),
           debugShowCheckedModeBanner: false,
-          theme: buildTheme(config.seedColor, Brightness.light),
-          darkTheme: buildTheme(config.seedColor, Brightness.dark),
+          theme: buildTheme(config.seedColor, Brightness.light, fontsLoaded: _fontsLoaded),
+          darkTheme: buildTheme(config.seedColor, Brightness.dark, fontsLoaded: _fontsLoaded),
           locale: Locale(lang),
           supportedLocales: [for (final l in appLanguages) Locale(l.$1)],
           localizationsDelegates: GlobalMaterialLocalizations.delegates,
           home: Builder(builder: home),
+          builder: (_, child) => CurrencyScope(currency: Settings.instance.currency, child: child!),
         );
       },
     );
@@ -164,6 +206,14 @@ class _SettingsPageState extends State<SettingsPage> {
               trailing: const Icon(Icons.chevron_right),
               onTap: () => LanguagePage.open(context),
             ),
+            if (c.showCurrency)
+              ListTile(
+                leading: const Icon(Icons.payments_outlined),
+                title: Text(tr('currency')),
+                subtitle: Text(currencyLabel(s.currency)),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () async => s.currency = await CurrencyPage.open(context, s.currency) ?? s.currency,
+              ),
             if (c.showUnits)
             ListTile(
               leading: const Icon(Icons.straighten),

@@ -8,8 +8,6 @@ import 'package:site_core/site_core.dart';
 
 import 'model.dart';
 
-String money(double v) => NumberFormat('#,##0.00').format(v);
-
 /// Builds a quotation or invoice PDF with labels in English and the chosen
 /// language (Arabic when that is English).
 Future<Uint8List> buildPdf(QuoteDoc d, Company c, {bool watermark = false}) async {
@@ -34,10 +32,10 @@ Future<Uint8List> buildPdf(QuoteDoc d, Company c, {bool watermark = false}) asyn
   pw.Widget totalRow(String en, String ar, double v, {bool bold = false, String after = ''}) => pw.Row(
         mainAxisAlignment: pw.MainAxisAlignment.end,
         children: [
-          pw.SizedBox(width: 160, child: pdfText('${pdfPair(en, ar)}$after', style: pw.TextStyle(fontSize: 9, fontWeight: bold ? pw.FontWeight.bold : null))),
+          pw.SizedBox(width: 150, child: pdfText('${pdfPair(en, ar)}$after', style: pw.TextStyle(fontSize: 9, fontWeight: bold ? pw.FontWeight.bold : null))),
           pw.SizedBox(
-              width: 90,
-              child: pdfText('${c.currency} ${money(v)}',
+              width: 135,
+              child: pdfText(moneyText(v, d.currency),
                   textAlign: pw.TextAlign.right,
                   style: pw.TextStyle(fontSize: bold ? 11 : 9, fontWeight: bold ? pw.FontWeight.bold : null))),
         ],
@@ -91,8 +89,8 @@ Future<Uint8List> buildPdf(QuoteDoc d, Company c, {bool watermark = false}) asyn
           1: pw.FlexColumnWidth(),
           2: pw.FixedColumnWidth(52),
           3: pw.FixedColumnWidth(50),
-          4: pw.FixedColumnWidth(65),
-          5: pw.FixedColumnWidth(75),
+          4: pw.FixedColumnWidth(75),
+          5: pw.FixedColumnWidth(85),
         },
         children: [
           pw.TableRow(
@@ -106,7 +104,7 @@ Future<Uint8List> buildPdf(QuoteDoc d, Company c, {bool watermark = false}) asyn
             pw.TableRow(children: [
               cell('${i + 1}'), cell(d.items[i].desc), cell(d.items[i].unit),
               cell(NumberFormat('#,##0.##').format(d.items[i].qty), right: true),
-              cell(money(d.items[i].rate), right: true), cell(money(d.items[i].total), right: true),
+              cell(formatMoney(d.items[i].rate, d.currency, rate: true), right: true), cell(formatMoney(d.lineTotal(d.items[i]), d.currency), right: true),
             ]),
         ],
       ),

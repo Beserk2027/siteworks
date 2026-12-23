@@ -4,6 +4,7 @@ import 'home.dart';
 
 const config = AppConfig(
   appId: 'buildcalc',
+  showCurrency: true,
   appName: 'BuildCalc Suite',
   appNameAr: 'حاسبة البناء',
   seedColor: 0xFFE07A1F,

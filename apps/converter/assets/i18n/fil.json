@@ -1,7 +1,7 @@
 {
  "Units": "Mga yunit",
  "Steel": "Bakal",
- "Cargo": "Kargamento",
+ "Cargo": "Kargo",
  "Currency": "Currency",
  "Terms": "Incoterms",
  "Value": "Halaga",
@@ -26,7 +26,6 @@
  "Amount": "Halaga",
  "Rates updated": "Na-update ang palitan",
  "No rates yet. Connect to the internet once to download them.": "Wala pang palitan. Kumonekta sa internet nang isang beses para i-download.",
- "Rates by ExchangeRate-API": "Palitan mula sa ExchangeRate-API",
  "Short summaries for quick reference. Use the official ICC rules in contracts.": "Maiikling buod para sa mabilis na sanggunian. Gamitin ang opisyal na tuntunin ng ICC para sa mga kontrata.",
  "in": "pulgada",
  "Length": "Haba",

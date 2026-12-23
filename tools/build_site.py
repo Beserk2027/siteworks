@@ -140,7 +140,7 @@ NETWORK = {
     'crewclock': ['licence key check with Payhip when you unlock the full version'],
     'sitesafe': ['advertising (Google AdMob, Android app only)'],
     'toolpick': ['a small settings file from this website with store links; opening a store link takes you to that store, which has its own privacy policy'],
-    'pricewatch': ['the monthly price file and supplier list from this website'],
+    'pricewatch': ['the monthly price file and supplier list from this website', 'daily currency rates from ExchangeRate-API (open.er-api.com); no personal data is sent'],
     'tradedocs': ['a small file from this website with partner links; partner sites have their own privacy policies'],
     'sitebook': ['licence key check with Payhip for your subscription, about once a week'],
     'siteask': ['sending the messages you type to an AI service to get the answer (see "AI answers" below)', 'advertising (Google AdMob, Android app only)', 'licence key check with Payhip if you buy Pro', 'a small settings file from this website with expert packs and partner suggestions'],
