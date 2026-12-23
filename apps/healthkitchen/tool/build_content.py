@@ -12,6 +12,7 @@ here = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, here)
 from ingredients import ING  # noqa: E402
 from recipes import R  # noqa: E402
+import recipes_more  # noqa: E402,F401  (adds recipes 49 to 100 to R)
 
 NUTRIENTS = ['kcal', 'carb', 'sugar', 'fiber', 'protein', 'fat', 'sat', 'na', 'k', 'p', 'fe']
 
@@ -48,7 +49,7 @@ CONDITIONS = [
    sources=[['NHLBI – DASH eating plan', 'https://www.nhlbi.nih.gov/education/dash-eating-plan'],
             ['American Heart Association – Sodium', 'https://www.heart.org/en/healthy-living/healthy-eating/eat-smart/sodium']]),
  dict(id='heart', icon='monitor_heart', en='Heart health / high cholesterol', ar='صحة القلب / ارتفاع الكوليسترول',
-   rules=[dict(n='sat', max=5), dict(n='na', max=700), dict(n='fiber', min=3, soft=True)],
+   rules=[dict(n='sat', max=5), dict(n='na', max=700), dict(flag='c'), dict(n='fiber', min=3, soft=True)],
    tips_en=['Keep saturated fat low: about 6% of daily calories (around 13 g a day on 2,000 kcal).',
             'Swap butter and ghee for olive oil; choose lean meat, skinless poultry, fish and beans.',
             'Eat oily fish such as salmon twice a week.',
@@ -157,6 +158,29 @@ CONDITIONS = [
             'احرص على الكالسيوم من المشروبات المدعمة والتوفو والسمسم والخضار الورقية والأسماك المعلبة بعظامها.'],
    sources=[['NHS – Lactose intolerance', 'https://www.nhs.uk/conditions/lactose-intolerance/'],
             ['NIDDK – Lactose intolerance: eating and diet', 'https://www.niddk.nih.gov/health-information/digestive-diseases/lactose-intolerance/eating-diet-nutrition']]),
+ dict(id='reflux', icon='local_fire_department', en='Acid reflux / heartburn (GERD)', ar='ارتجاع المريء / الحموضة',
+   rules=[dict(flag='r'), dict(n='fat', max=20)],
+   tips_en=['Common triggers are fatty or greasy food, spicy food, tomato sauces, chocolate, peppermint, coffee, fizzy drinks and alcohol. Triggers differ: keep a note of yours.',
+            'Eat smaller meals, and finish eating 3 hours before you lie down or go to bed.',
+            'Losing weight if you are overweight, stopping smoking and raising the head of your bed can all help.',
+            'See a doctor if heartburn happens most days, lasts 3 weeks, or comes with trouble swallowing, weight loss or vomiting.'],
+   tips_ar=['من المحفزات الشائعة: الطعام الدهني أو المقلي، والطعام الحار، وصلصات الطماطم، والشوكولاتة، والنعناع، والقهوة، والمشروبات الغازية والكحول. تختلف المحفزات من شخص لآخر، فدوّن ما يزعجك.',
+            'تناول وجبات أصغر، وأنهِ طعامك قبل 3 ساعات من الاستلقاء أو النوم.',
+            'يساعد إنقاص الوزن عند زيادته، والإقلاع عن التدخين، ورفع رأس السرير.',
+            'راجع الطبيب إذا تكررت الحموضة معظم الأيام، أو استمرت 3 أسابيع، أو صاحبتها صعوبة في البلع أو فقدان وزن أو قيء.'],
+   sources=[['NIDDK – Eating, diet and nutrition for GER and GERD', 'https://www.niddk.nih.gov/health-information/digestive-diseases/acid-reflux-ger-gerd-adults/eating-diet-nutrition'],
+            ['NHS – Heartburn and acid reflux', 'https://www.nhs.uk/conditions/heartburn-and-acid-reflux/']]),
+ dict(id='vegetarian', icon='eco', en='Vegetarian (no meat or fish)', ar='نباتي (دون لحوم أو أسماك)',
+   rules=[dict(flag='m')],
+   tips_en=['Get protein from beans, lentils, chickpeas, tofu, eggs, dairy, nuts and seeds.',
+            'Pair iron-rich beans, lentils and greens with vitamin C (lemon, tomato, peppers) to absorb more iron.',
+            'Vitamin B12 comes only from animal foods: eat eggs and dairy, or fortified foods, or take a supplement.',
+            'Use vegetable stock instead of chicken stock in these recipes.'],
+   tips_ar=['احصل على البروتين من الفاصولياء والعدس والحمص والتوفو والبيض والألبان والمكسرات والبذور.',
+            'تناول البقوليات والخضار الورقية الغنية بالحديد مع فيتامين ج (الليمون والطماطم والفلفل) لامتصاص حديد أكثر.',
+            'فيتامين ب12 يأتي من الأطعمة الحيوانية فقط: تناول البيض والألبان أو الأطعمة المدعمة، أو خذ مكملاً.',
+            'استخدم مرق الخضار بدل مرق الدجاج في هذه الوصفات.'],
+   sources=[['NHS – The vegetarian diet', 'https://www.nhs.uk/live-well/eat-well/how-to-eat-a-balanced-diet/the-vegetarian-diet/']]),
 ]
 
 ingredients = {}
