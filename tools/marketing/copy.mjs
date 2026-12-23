@@ -34,7 +34,7 @@ export const apps = {
     shots: [['feed', 'News from every region in one feed'], ['top', 'Compare how outlets tell one story'], ['social', 'X, Facebook, Instagram, TikTok and more in one place'], ['how-1', 'Pick a topic to filter the news'], ['ar', 'Use it in Arabic or English', 1]],
     end: 'No account needed. English and Arabic.' },
   healthkitchen: { name: 'Health Kitchen', bg: '#2c5a1e', deep: '#1b3a11', tint: '#e6f3dc', accent: '#ffb03b',
-    head: 'Cook food that suits your health', sub: 'Recipes checked against 11 health conditions, with a weekly plan and shopping list.', ar: 'اطبخ ما يناسب صحتك',
+    head: 'Cook food that suits your health', sub: 'Recipes checked against 13 health conditions, with a weekly plan and shopping list.', ar: 'اطبخ ما يناسب صحتك',
     hook: ['The doctor said watch what you eat.', 'So what is for dinner?'],
     photo: 'apps/healthkitchen/assets/photos/salmon_sweet_potato.jpg', second: 'plan', // Pexels License
     shots: [['recipe', 'See if a dish suits you, and why'], ['video', 'Watch how to cook it, or read the steps'], ['plan', 'A week of meals, planned for you'], ['list', 'Recipes that fit your health'], ['ar', 'Works fully in Arabic', 1], ['shopping', 'Your shopping list, ready to go']],
