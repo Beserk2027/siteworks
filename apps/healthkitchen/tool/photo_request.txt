@@ -1,1 +1,1 @@
---review --all --queries tool/review_queries.json
+--review --all --queries tool/review_commons.json
