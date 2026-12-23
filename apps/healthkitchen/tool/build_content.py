@@ -165,6 +165,10 @@ for k, v in ING.items():
     assert len(vals) == 11, k
     ingredients[k] = dict(en=en, ar=ar, n=dict(zip(NUTRIENTS, vals)), f=flags.split())
 
+# The cooking video of each dish: a YouTube id, opened when the photo is tapped.
+with open(os.path.join(here, 'videos.json'), encoding='utf-8') as f:
+    VIDEOS = json.load(f)
+
 recipes = []
 ids = set()
 for r in R:
@@ -181,6 +185,7 @@ for r in R:
                ing=lines, steps_en=[s[0] for s in r['steps']], steps_ar=[s[1] for s in r['steps']])
     if r['tip']:
         out['tip_en'], out['tip_ar'] = r['tip']
+    out['video'] = 'https://www.youtube.com/watch?v=' + VIDEOS[r['id']]
     recipes.append(out)
 
 content = dict(version=1, ingredients=ingredients, recipes=recipes, conditions=CONDITIONS)

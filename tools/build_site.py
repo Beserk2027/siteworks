@@ -63,6 +63,9 @@ h2.sec{font-size:22px;margin:32px 0 12px}
 .btns{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap;padding-top:10px}
 a.btn{text-decoration:none;font-size:14px;padding:8px 12px;border-radius:8px;background:#1d2330;color:#fff}
 a.btn.alt{background:#fff;color:#1d2330;border:1px solid #c9ced8}
+.card .top{position:relative} .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:rgba(214,40,40,.94);box-shadow:0 2px 12px rgba(0,0,0,.35)} .play::after{content:"";position:absolute;left:25px;top:19px;border-left:22px solid #fff;border-top:13px solid transparent;border-bottom:13px solid transparent}
+a.btn.watch{background:#d62828}
+dialog{border:0;border-radius:16px;padding:14px;max-width:min(92vw,460px);box-sizing:border-box} dialog::backdrop{background:rgba(10,14,24,.7)} dialog video{max-height:74vh;width:auto;max-width:100%;margin:auto} dialog .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;font-weight:600} dialog button{font:inherit;border:0;border-radius:8px;padding:8px 14px;background:#eef1f6;cursor:pointer}
 footer{text-align:center;font-size:13px;color:#667;padding:24px}
 article{background:#fff;border-radius:14px;padding:24px;line-height:1.6}
 """
@@ -76,20 +79,37 @@ cards = []
 for a in apps:
     i = a['id']
     pic = media[i]['banner']
-    top = f'<a class="top" href="about/{i}.html"><img src="{pic}" alt="{html.escape(a["name"])}" loading="lazy"></a>' if pic else f'<img src="icons/{i}.png" alt="">'
+    how = media[i]['how']
+    watch = f' data-video="{how}" data-name="{html.escape(a["name"])} · {html.escape(a["ar"])}"' if how else ''
+    play = '<span class="play" aria-hidden="true"></span>' if how else ''
+    top = f'<a class="top" href="about/{i}.html"{watch} aria-label="Watch how {html.escape(a["name"])} works"><img src="{pic}" alt="{html.escape(a["name"])}" loading="lazy">{play}</a>' if pic else f'<img src="icons/{i}.png" alt="">'
     cards.append(f"""<div class="card">{top}
 <h2>{html.escape(a['name'])}</h2><div class="ar">{html.escape(a['ar'])}</div>
 <span class="tag">{html.escape(a['model'])}</span>
 <p>{html.escape(a['en_desc'])}</p><p class="ar">{html.escape(a['ar_desc'])}</p>
 <div class="btns"><a class="btn" href="{i}/">Open app · افتح</a>
-<a class="btn alt" href="about/{i}.html">See how it works · شاهد</a>
+<a class="btn watch" href="about/{i}.html"{watch}>▶ Watch how it works · شاهد</a>
+<a class="btn alt" href="about/{i}.html">Pictures and details · التفاصيل</a>
 {f'<a class="btn alt" href="{apk_base}/{i}.apk">Android APK</a>' if apk_base else ''}
 <a class="btn alt" href="privacy/{i}.html">Privacy</a></div></div>""")
 open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(page('SiteWorks apps', f"""
 <header><h1>SiteWorks apps</h1><p>Practical tools for contracting and trading companies, and for everyday life · أدوات عملية لشركات المقاولات والتجارة وللحياة اليومية</p><p style="margin-top:14px"><a href="market/" style="color:#fff">DevSouq: apps from independent developers · ديف سوق: تطبيقات من مطورين مستقلين</a></p></header>
 <main><div class="grid">{''.join(cards)}</div>
 <p style="font-size:14px;color:#556;margin-top:24px">Open any app in your browser, then choose "Install" or "Add to Home screen" to use it like a phone app, even offline.
-افتح أي تطبيق في المتصفح ثم اختر «تثبيت» أو «إضافة إلى الشاشة الرئيسية» لاستخدامه كتطبيق، حتى دون إنترنت.</p></main>"""))
+افتح أي تطبيق في المتصفح ثم اختر «تثبيت» أو «إضافة إلى الشاشة الرئيسية» لاستخدامه كتطبيق، حتى دون إنترنت.</p></main>
+<dialog id="watch"><div class="bar"><span></span><button type="button">Close · إغلاق</button></div><video controls playsinline></video></dialog>
+<script>
+// The watch buttons play the video here; without this script they open the app's page.
+const d = document.getElementById('watch'), v = d.querySelector('video');
+document.querySelectorAll('[data-video]').forEach(a => a.addEventListener('click', e => {{
+  if (e.ctrlKey || e.metaKey) return;
+  e.preventDefault();
+  d.querySelector('span').textContent = a.dataset.name;
+  v.src = a.dataset.video; d.showModal(); v.play().catch(() => {{}});
+}}));
+d.addEventListener('close', () => {{ v.pause(); v.removeAttribute('src'); v.load(); }});
+d.addEventListener('click', e => {{ if (e.target === d || e.target.tagName === 'BUTTON') d.close(); }});
+</script>"""))
 
 # One page per app: promo video, pictures, and how to use it (watch or read).
 os.makedirs(os.path.join(out, 'about'), exist_ok=True)
@@ -129,7 +149,7 @@ NETWORK = {
     'globeline': ['advertising (Google AdMob, Android app only)',
                'news headlines from this website and from the news sites, YouTube channels and social accounts you choose to follow; opening a story takes you to the publisher, which has its own privacy policy',
                'licence key check with Payhip when you buy Pro'],
-    'healthkitchen': ['advertising (Google AdMob, Android app only)', 'recipe updates and partner links from this website; no personal or health data is sent', 'licence key check with Payhip when you unlock the full version'],
+    'healthkitchen': ['advertising (Google AdMob, Android app only)', 'recipe updates and partner links from this website; no personal or health data is sent', 'opening a cooking video takes you to YouTube, which has its own privacy policy', 'licence key check with Payhip when you unlock the full version'],
 }
 AI_NOTE = {
     'siteask': '<h3>AI answers</h3><p>When you send a message, the conversation of that chat (your messages, earlier answers and the selected expert\'s instructions) is sent to an AI service to write the answer. By default it goes through our relay on Cloudflare Workers to one of these services: Google Gemini API, Groq, Cerebras, OpenRouter or Cloudflare Workers AI. Our relay does not store your messages. Those services process them under their own terms; free AI services may keep messages and use them to improve their products, and staff may review them. <b>Do not type passwords, bank details, ID numbers or other sensitive personal information.</b> If you add your own key, messages go straight from your device to the service you chose, under your own account. Your chats are saved only on your device.</p>',

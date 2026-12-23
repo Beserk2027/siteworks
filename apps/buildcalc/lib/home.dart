@@ -116,16 +116,43 @@ class _CatalogViewState extends State<CatalogView> {
         Expanded(
           child: items.isEmpty
               ? Center(child: Text(tr('no_match')))
-              : ListView.builder(
+              // One column on a phone, as many as fit on a tablet or laptop.
+              : GridView.builder(
+                  padding: const EdgeInsets.fromLTRB(12, 8, 12, 16),
+                  gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+                      maxCrossAxisExtent: 480, mainAxisExtent: 92, crossAxisSpacing: 12, mainAxisSpacing: 8),
                   itemCount: items.length,
                   itemBuilder: (context, i) {
                     final c = items[i];
-                    return ListTile(
-                      title: Text(nameOf(c)),
-                      subtitle: Text(Strings.isArabic ? c.category.ar : c.category.en),
-                      trailing: const Icon(Icons.chevron_right),
-                      onTap: () => Navigator.of(context).push(
-                          MaterialPageRoute(builder: (_) => CalcPage(calc: c))),
+                    return Card(
+                      margin: EdgeInsets.zero,
+                      clipBehavior: Clip.antiAlias,
+                      child: InkWell(
+                        onTap: () => Navigator.of(context).push(
+                            MaterialPageRoute(builder: (_) => CalcPage(calc: c))),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 10),
+                          child: Row(children: [
+                            Image.asset('assets/calcs/${c.id}.png', width: 72, height: 72, excludeFromSemantics: true),
+                            const SizedBox(width: 14),
+                            Expanded(
+                              child: Column(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(nameOf(c),
+                                      style: Theme.of(context).textTheme.titleMedium,
+                                      maxLines: 2,
+                                      overflow: TextOverflow.ellipsis),
+                                  Text(Strings.isArabic ? c.category.ar : c.category.en,
+                                      style: Theme.of(context).textTheme.bodySmall, maxLines: 1),
+                                ],
+                              ),
+                            ),
+                            const Icon(Icons.chevron_right),
+                          ]),
+                        ),
+                      ),
                     );
                   },
                 ),

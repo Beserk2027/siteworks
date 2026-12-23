@@ -129,7 +129,7 @@ export const shots = {
   healthkitchen: [
     { id: 'recipe', do: async u => { await u.tap(/Search/); await u.type('salmon'); await u.tap(/^Baked salmon/); } },
     { id: 'list', do: async u => { await u.tap(/^Main meals/); } },
-    { id: 'video', do: async u => { await u.tap(/Search/); await u.type('salmon'); await u.tap(/^Baked salmon/); await u.scroll(2600); } },
+    { id: 'video', do: async u => { await u.tap(/Search/); await u.type('tabbouleh'); await u.tap(/^Tabbouleh/); } },
     { id: 'plan', do: async u => { await u.tap(/^Meal plan/); } },
     { id: 'shopping', do: async u => { await u.tap(/^Shopping/); } },
     { id: 'health', do: async u => { await u.tap(/^My health/); } },
@@ -137,7 +137,7 @@ export const shots = {
     { id: 'how', how: true, clear: ['conditions', 'plan'], do: async u => {
       await u.tap(/^My health/); await u.tap(/^Type 2 diabetes/); await u.tap(/^High blood pressure/); await u.next();
       await u.tap(/^Recipes/); await u.tap(/^Main meals/); await u.next();
-      await u.tap(/^Baked salmon/); await u.scroll(2600); await u.next();
+      await u.tap(/^Baked salmon/); await u.next();
       await u.xy(28, 28); await u.tap(/^Meal plan/); await u.tap(/^Plan my week/); await u.next();
       await u.tap(/^Shopping/);
     } },
@@ -146,7 +146,7 @@ export const shots = {
     { id: 'home' },
     { id: 'slab', do: async u => { await u.tap(/^Concrete slab/); } },
     { id: 'tiles', do: async u => { await u.tap(/Search/); await u.type('tile'); await u.tap(/^(Floor|Wall|Tiles|Tiling).*\n/i); } },
-    { id: 'list', do: async u => { await u.tap(/^Concrete slab/); await u.tap(/Add to list/); await u.xy(28, 28); await u.tap(/^Block or brick/); await u.scroll(3000); await u.tap(/Add to list/); await u.xy(28, 28); await u.tap(/^My list/); await u.p.waitForTimeout(8500); } },
+    { id: 'list', do: async u => { await u.tap(/^Concrete slab/); await u.tap(/Add to list/); await u.xy(28, 28); await u.scroll(300); await u.tap(/^Block or brick/); await u.scroll(3000); await u.tap(/Add to list/); await u.xy(28, 28); await u.tap(/^My list/); await u.p.waitForTimeout(8500); } },
     { id: 'ar', lang: 'ar' },
     { id: 'how', how: true, do: async u => {
       await u.tap(/Search/); await u.type('slab'); await u.next();
