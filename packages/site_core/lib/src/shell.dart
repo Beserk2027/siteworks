@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/foundation.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -26,10 +28,42 @@ Future<void> runSiteApp(AppConfig config, WidgetBuilder home) async {
   runApp(SiteApp(config: config, home: home));
 }
 
-class SiteApp extends StatelessWidget {
+class SiteApp extends StatefulWidget {
   const SiteApp({super.key, required this.config, required this.home});
   final AppConfig config;
   final WidgetBuilder home;
+
+  @override
+  State<SiteApp> createState() => _SiteAppState();
+}
+
+class _SiteAppState extends State<SiteApp> {
+  AppConfig get config => widget.config;
+  WidgetBuilder get home => widget.home;
+
+  // A browser fetches fonts that are not bundled (Chinese) after the first
+  // screen is laid out, and Flutter keeps some widths measured without them,
+  // which cuts texts short. Phones have these fonts from the start.
+  int _fontsLoaded = 0;
+  Timer? _fontsTimer;
+
+  void _onFonts() {
+    _fontsTimer?.cancel();
+    _fontsTimer = Timer(const Duration(milliseconds: 200), () => setState(() => _fontsLoaded++));
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    if (kIsWeb) PaintingBinding.instance.systemFonts.addListener(_onFonts);
+  }
+
+  @override
+  void dispose() {
+    if (kIsWeb) PaintingBinding.instance.systemFonts.removeListener(_onFonts);
+    _fontsTimer?.cancel();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -40,8 +74,8 @@ class SiteApp extends StatelessWidget {
         return MaterialApp(
           title: appTitle(config),
           debugShowCheckedModeBanner: false,
-          theme: buildTheme(config.seedColor, Brightness.light),
-          darkTheme: buildTheme(config.seedColor, Brightness.dark),
+          theme: buildTheme(config.seedColor, Brightness.light, fontsLoaded: _fontsLoaded),
+          darkTheme: buildTheme(config.seedColor, Brightness.dark, fontsLoaded: _fontsLoaded),
           locale: Locale(lang),
           supportedLocales: [for (final l in appLanguages) Locale(l.$1)],
           localizationsDelegates: GlobalMaterialLocalizations.delegates,
