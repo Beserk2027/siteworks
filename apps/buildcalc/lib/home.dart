@@ -109,7 +109,7 @@ class _CatalogViewState extends State<CatalogView> {
             children: [
               _chip(null, tr('all')),
               for (final c in Category.values)
-                _chip(c, Strings.isArabic ? c.ar : c.en),
+                _chip(c, pick(c.en, c.ar)),
             ],
           ),
         ),
@@ -144,7 +144,7 @@ class _CatalogViewState extends State<CatalogView> {
                                       style: Theme.of(context).textTheme.titleMedium,
                                       maxLines: 2,
                                       overflow: TextOverflow.ellipsis),
-                                  Text(Strings.isArabic ? c.category.ar : c.category.en,
+                                  Text(pick(c.category.en, c.category.ar),
                                       style: Theme.of(context).textTheme.bodySmall, maxLines: 1),
                                 ],
                               ),
@@ -221,7 +221,7 @@ class _CalcPageState extends State<CalcPage> {
     final m = _metric;
     return [
       for (final f in widget.calc.fields)
-        '${Strings.isArabic ? f.ar : f.en}: ${f.choices != null ? (Strings.isArabic ? f.choices![_si[f.key]!.round()].ar : f.choices![_si[f.key]!.round()].en) : outText(Out(f.en, f.ar, _si[f.key]!, f.kind, decimals: 2), m)}',
+        '${pick(f.en, f.ar)}: ${f.choices != null ? pick(f.choices![_si[f.key]!.round()].en, f.choices![_si[f.key]!.round()].ar) : outText(Out(f.en, f.ar, _si[f.key]!, f.kind, decimals: 2), m)}',
       '—',
       for (final o in _results) '${outName(o)}: ${outText(o, m)}',
     ];
@@ -257,7 +257,7 @@ class _CalcPageState extends State<CalcPage> {
                   for (var i = 0; i < f.choices!.length; i++)
                     DropdownMenuItem(
                         value: i,
-                        child: Text(Strings.isArabic ? f.choices![i].ar : f.choices![i].en)),
+                        child: Text(pick(f.choices![i].en, f.choices![i].ar))),
                 ],
                 onChanged: (i) => setState(() => _si[f.key] = (i ?? 0).toDouble()),
               )
@@ -327,9 +327,8 @@ class _SavedListViewState extends State<SavedListView> {
 
   Future<void> _pdf() async {
     final theme = await PdfFonts.theme();
-    final doc = pw.Document(theme: theme);
-    doc.addPage(pw.MultiPage(
-      textDirection: Strings.isArabic ? pw.TextDirection.rtl : pw.TextDirection.ltr,
+    final bytes = await buildPdfBytes(() => pw.Document(theme: theme)..addPage(pw.MultiPage(
+      textDirection: Strings.isRtl ? pw.TextDirection.rtl : pw.TextDirection.ltr,
       build: (_) => [
         pw.Header(level: 0, child: pdfText('${appTitle(config)} · ${tr('qty_list')}', style: const pw.TextStyle(fontSize: 18))),
         for (final i in _items) ...[
@@ -339,8 +338,8 @@ class _SavedListViewState extends State<SavedListView> {
         ],
         pdfText(tr('guidance'), style: const pw.TextStyle(fontSize: 9)),
       ],
-    ));
-    await sharePdf(await doc.save(), 'quantity-list.pdf');
+    )));
+    await sharePdf(bytes, 'quantity-list.pdf');
   }
 
   @override

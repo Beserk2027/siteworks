@@ -144,7 +144,6 @@ class _HowToPageState extends State<HowToPage> {
   @override
   Widget build(BuildContext context) {
     final t = Theme.of(context);
-    final ar = Strings.isArabic;
     final v = _video;
     return Scaffold(
       appBar: AppBar(title: Text(tr('how_to'))),
@@ -179,7 +178,7 @@ class _HowToPageState extends State<HowToPage> {
             ListTile(
               contentPadding: EdgeInsets.zero,
               leading: CircleAvatar(child: Text('${i + 1}')),
-              title: Text(ar ? _steps[i].$2 : _steps[i].$1),
+              title: Text(pick(_steps[i].$1, _steps[i].$2)),
             ),
         ]),
       ),

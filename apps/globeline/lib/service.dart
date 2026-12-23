@@ -124,7 +124,7 @@ class FeedService extends ChangeNotifier {
       name: (name?.trim().isNotEmpty ?? false) ? name!.trim() : cleanText(title ?? url),
       type: type,
       url: url,
-      lang: Strings.isArabic ? 'ar' : 'en',
+      lang: Settings.instance.languageCode,
       custom: true,
     );
     await _custom.save([..._custom.load(), s.toJson()]);
@@ -230,11 +230,14 @@ class FeedService extends ChangeNotifier {
 
   // ----- preferences
 
-  /// Languages of the stories to show. Starts with English and Arabic, or
-  /// Arabic alone for readers who chose the Arabic interface first.
+  /// Languages of the stories to show. Starts with the language of the
+  /// interface, with English where few or no built-in sources use it.
   Set<String> get contentLangs {
     final v = Settings.instance.getString('mj_langs');
-    if (v == null) return Strings.isArabic ? {'ar'} : {'en', 'ar'};
+    if (v == null) {
+      final lang = Settings.instance.languageCode;
+      return switch (lang) { 'ar' => {'ar'}, 'en' => {'en', 'ar'}, _ => {lang, 'en'} };
+    }
     return v.split(',').where((s) => s.isNotEmpty).toSet();
   }
 

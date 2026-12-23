@@ -360,16 +360,27 @@ class _ReportsViewState extends State<ReportsView> {
           icon: const Icon(Icons.picture_as_pdf_outlined),
           label: Text(tr('pdf')),
           onPressed: () async {
-            final doc = pw.Document(theme: await PdfFonts.theme());
-            doc.addPage(pw.MultiPage(build: (_) => [
-                  pw.Header(text: pdfLine('Attendance and wages  ·  الحضور والأجور  ·  $title')),
-                  pw.TableHelper.fromTextArray(headers: [for (final h in ['Name\nالاسم', 'ID\nالرقم', 'Days\nالأيام', 'Absent\nغياب', 'Leave\nإجازة', 'OT hours\nساعات إضافية', 'Pay (${r.currency})\nالأجر']) pdfLine(h)], data: [for (final row in rows) [for (final c in row) pdfLine(c)]], cellStyle: const pw.TextStyle(fontSize: 9)),
+            final theme = await PdfFonts.theme();
+            const small = pw.TextStyle(fontSize: 8), cell = pw.TextStyle(fontSize: 9);
+            const heads = [('Name', 'الاسم'), ('ID', 'الرقم'), ('Days', 'الأيام'), ('Absent', 'غياب'), ('Leave', 'إجازة'), ('OT hours', 'ساعات إضافية')];
+            const rulesEn = 'Rules: {h} h/day, overtime ×{ot}, day off ×{off}', rulesAr = 'القواعد: {h} ساعات يومياً، الإضافي ×{ot}، يوم الراحة ×{off}';
+            final values = {'h': _n(r.hoursPerDay), 'ot': _n(r.otMultiplier), 'off': _n(r.offDayMultiplier)};
+            String fill(String t) => values.entries.fold(t, (a, e) => a.replaceAll('{${e.key}}', e.value));
+            final bytes = await buildPdfBytes(() => pw.Document(theme: theme)..addPage(pw.MultiPage(build: (_) => [
+                  pw.Header(child: pdfText('${pdfPair('Attendance and wages', 'الحضور والأجور', separator: '  ·  ')}  ·  $title', style: const pw.TextStyle(fontSize: 15))),
+                  pw.TableHelper.fromTextArray(
+                    headers: [
+                      for (final (en, ar) in heads) pdfText(pdfPair(en, ar, separator: '\n'), style: pw.TextStyle(fontSize: 9, fontWeight: pw.FontWeight.bold)),
+                      pdfText(pdfPair('Pay', 'الأجر', separator: ' (${r.currency})\n'), style: pw.TextStyle(fontSize: 9, fontWeight: pw.FontWeight.bold)),
+                    ],
+                    data: [for (final row in rows) [for (final c in row) pdfText(c, style: cell)]],
+                  ),
                   pw.SizedBox(height: 8),
-                  pdfText('Total / الإجمالي: ${r.currency} ${NumberFormat('#,##0.00').format(total)}', style: pw.TextStyle(fontWeight: pw.FontWeight.bold)),
-                  pw.Text('Rules: ${_n(r.hoursPerDay)} h/day, overtime ×${_n(r.otMultiplier)}, day off ×${_n(r.offDayMultiplier)}', style: const pw.TextStyle(fontSize: 8)),
-                  pdfText('القواعد: ${_n(r.hoursPerDay)} ساعات يومياً، الإضافي ×${_n(r.otMultiplier)}، يوم الراحة ×${_n(r.offDayMultiplier)}', style: const pw.TextStyle(fontSize: 8)),
-                ]));
-            await sharePdf(await doc.save(), 'attendance-$from.pdf');
+                  pdfText('${pdfPair('Total', 'الإجمالي')}: ${r.currency} ${NumberFormat('#,##0.00').format(total)}', style: pw.TextStyle(fontWeight: pw.FontWeight.bold)),
+                  pdfText(fill(rulesEn), style: small),
+                  pdfText(fill(Strings.isEnglish ? rulesAr : pick(rulesEn, rulesAr)), style: small),
+                ])));
+            await sharePdf(bytes, 'attendance-$from.pdf');
           },
         ),
       ]),

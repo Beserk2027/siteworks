@@ -2,8 +2,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:punchpro/model.dart';
 import 'package:punchpro/report.dart';
 
+import '../../../packages/site_core/test/support/languages.dart';
+
 void main() {
-  TestWidgetsFlutterBinding.ensureInitialized();
+  setUpAll(() => useLanguage('en'));
   String trade(String t) => trades[suggestTrade(t)].$1;
   test('trade suggestions', () {
     expect(trade('Water leak under sink'), 'Plumbing');

@@ -1,3 +1,5 @@
+import 'package:site_core/site_core.dart';
+
 /// Buying guides written for this app. They describe types and specs, not
 /// brands, so they stay correct as models change.
 class ToolGuide {
@@ -102,7 +104,7 @@ const _specAr = {
   'Auto range': 'مدى تلقائي', 'True RMS, clamp for current': 'قياس True RMS مع كلاّبة للتيار',
 };
 
-String specValue(String value, bool arabic) => arabic ? _specAr[value] ?? value : value;
+String specValue(String value) => pick(value, _specAr[value] ?? '');
 
 /// Default store search links. {q} is replaced by the search words. The
 /// affiliate tag is added once the partner account exists; the remote config

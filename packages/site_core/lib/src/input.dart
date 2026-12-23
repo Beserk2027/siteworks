@@ -3,8 +3,9 @@ import 'package:material_ui/material_ui.dart';
 
 import 'strings.dart';
 
-/// Turns Arabic-Indic (٠-٩) and Persian (۰-۹) digits, and the Arabic decimal
-/// and thousands marks, into the plain digits the apps calculate with.
+/// Turns Arabic-Indic (٠-٩), Persian and Urdu (۰-۹), Hindi (०-९) and Bengali
+/// (০-৯) digits, and the Arabic decimal and thousands marks, into the plain
+/// digits the apps calculate with.
 String latinDigits(String text) {
   final b = StringBuffer();
   for (final c in text.runes) {
@@ -12,6 +13,10 @@ String latinDigits(String text) {
       b.writeCharCode(c - 0x0660 + 0x30);
     } else if (c >= 0x06F0 && c <= 0x06F9) {
       b.writeCharCode(c - 0x06F0 + 0x30);
+    } else if (c >= 0x0966 && c <= 0x096F) {
+      b.writeCharCode(c - 0x0966 + 0x30);
+    } else if (c >= 0x09E6 && c <= 0x09EF) {
+      b.writeCharCode(c - 0x09E6 + 0x30);
     } else if (c == 0x066B) {
       b.write('.');
     } else if (c != 0x066C) {
@@ -21,7 +26,7 @@ String latinDigits(String text) {
   return b.toString();
 }
 
-/// Number fields: accepts digits typed on an Arabic or English keyboard and
+/// Number fields: accepts digits typed on any of those keyboards and
 /// drops everything that is not part of a number.
 class NumberInputFormatter extends TextInputFormatter {
   const NumberInputFormatter({this.signed = false});

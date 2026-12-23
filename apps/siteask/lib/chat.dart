@@ -80,25 +80,22 @@ class _ChatPageState extends State<ChatPage> {
   Future<void> _exportPdf() async {
     if (!await requirePro(context, config)) return;
     final theme = await PdfFonts.theme();
-    final doc = pw.Document(theme: theme);
-    final ar = Strings.isArabic;
-    doc.addPage(pw.MultiPage(
-      textDirection: ar ? pw.TextDirection.rtl : pw.TextDirection.ltr,
+    final bytes = await buildPdfBytes(() => pw.Document(theme: theme)..addPage(pw.MultiPage(
+      textDirection: Strings.isRtl ? pw.TextDirection.rtl : pw.TextDirection.ltr,
       build: (_) => [
-        pw.Header(level: 0, child: pdfText('${widget.expert.name(ar)}: ${_chat.title}', style: const pw.TextStyle(fontSize: 18))),
+        pw.Header(level: 0, child: pdfText('${widget.expert.name}: ${_chat.title}', style: const pw.TextStyle(fontSize: 18))),
         for (final m in _chat.messages) ...[
-          pdfText(m.role == 'user' ? (ar ? 'السؤال' : 'Question') : 'SiteAsk', style: pw.TextStyle(fontWeight: pw.FontWeight.bold)),
+          pdfText(m.role == 'user' ? pick('Question', 'السؤال') : 'SiteAsk', style: pw.TextStyle(fontWeight: pw.FontWeight.bold)),
           for (final l in m.text.split('\n')) pdfText(l),
           pw.SizedBox(height: 10),
         ],
       ],
-    ));
-    await sharePdf(await doc.save(), 'siteask-${_chat.id}.pdf');
+    )));
+    await sharePdf(bytes, 'siteask-${_chat.id}.pdf');
   }
 
   @override
   Widget build(BuildContext context) {
-    final ar = Strings.isArabic;
     final e = widget.expert;
     final msgs = _chat.messages;
     final lastAnswer = msgs.isNotEmpty && msgs.last.role == 'assistant' ? msgs.last.text : null;
@@ -108,7 +105,7 @@ class _ChatPageState extends State<ChatPage> {
     return SiteScaffold(
       config: config,
       showSettings: false,
-      title: e.name(ar),
+      title: e.name,
       actions: [
         if (msgs.isNotEmpty) ...[
           IconButton(tooltip: tr('export_pdf'), icon: const Icon(Icons.picture_as_pdf_outlined), onPressed: _exportPdf),
@@ -125,7 +122,7 @@ class _ChatPageState extends State<ChatPage> {
       body: Column(children: [
         Expanded(
           child: ListView(controller: _scroll, padding: const EdgeInsets.all(12), children: [
-            if (msgs.isEmpty) ..._intro(context, e, ar),
+            if (msgs.isEmpty) ..._intro(context, e),
             for (final m in msgs) _Bubble(message: m),
             if (sponsor != null) SponsorCard(sponsor: sponsor),
             if (_busy)
@@ -145,13 +142,13 @@ class _ChatPageState extends State<ChatPage> {
     );
   }
 
-  List<Widget> _intro(BuildContext context, Expert e, bool ar) {
+  List<Widget> _intro(BuildContext context, Expert e) {
     final scheme = Theme.of(context).colorScheme;
     return [
       const SizedBox(height: 12),
       Icon(iconFor(e.icon), size: 40, color: scheme.primary),
       const SizedBox(height: 8),
-      Text(e.desc(ar), textAlign: TextAlign.center, style: Theme.of(context).textTheme.titleMedium),
+      Text(e.desc, textAlign: TextAlign.center, style: Theme.of(context).textTheme.titleMedium),
       if (e.sponsor != null)
         TextButton(
           onPressed: e.sponsorUrl == null
@@ -160,7 +157,7 @@ class _ChatPageState extends State<ChatPage> {
           child: Text('${tr('sponsored_by')} ${e.sponsor}'),
         ),
       const SizedBox(height: 16),
-      for (final s in e.starters(ar))
+      for (final s in e.starters)
         Padding(
           padding: const EdgeInsets.only(bottom: 8),
           child: OutlinedButton(
@@ -286,11 +283,10 @@ class SponsorCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final ar = Strings.isArabic;
     final scheme = Theme.of(context).colorScheme;
-    String pick(String k) => ((ar ? sponsor['${k}_ar'] : null) ?? sponsor['${k}_en'] ?? '') as String;
+    String text(String k) => pick(sponsor['${k}_en'] as String? ?? '', sponsor['${k}_ar'] as String? ?? '');
     final url = (sponsor['url'] as String?) ?? '';
-    final label = (ar ? remote.data['disclosure_ar'] : remote.data['disclosure']) as String? ?? '';
+    final label = pick(remote.data['disclosure'] as String? ?? '', remote.data['disclosure_ar'] as String? ?? '');
     return Card(
       margin: const EdgeInsets.only(bottom: 8),
       color: scheme.tertiaryContainer,
@@ -303,8 +299,8 @@ class SponsorCard extends StatelessWidget {
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(label, style: TextStyle(fontSize: 11, color: scheme.onTertiaryContainer)),
             const SizedBox(height: 4),
-            Text(pick('title'), style: TextStyle(fontWeight: FontWeight.bold, color: scheme.onTertiaryContainer)),
-            if (pick('text').isNotEmpty) Text(pick('text'), style: TextStyle(color: scheme.onTertiaryContainer)),
+            Text(text('title'), style: TextStyle(fontWeight: FontWeight.bold, color: scheme.onTertiaryContainer)),
+            if (text('text').isNotEmpty) Text(text('text'), style: TextStyle(color: scheme.onTertiaryContainer)),
           ]),
         ),
       ),

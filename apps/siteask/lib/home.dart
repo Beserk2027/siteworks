@@ -12,8 +12,8 @@ import 'store.dart';
 const strings = {
   'en': {
     'experts': 'Experts', 'chats': 'Chats', 'no_chats': 'Your conversations will appear here. They stay on this phone.',
-    'left_today': 'messages left today', 'unlimited': 'Using your own key: no daily limit',
-    'type_here': 'Ask in English or Arabic…', 'send': 'Send', 'thinking': 'Thinking…',
+    'left_today': '{n} message left today|{n} messages left today', 'unlimited': 'Using your own key: no daily limit',
+    'type_here': 'Ask in your own language…', 'send': 'Send', 'thinking': 'Thinking…',
     'err_limit': 'You have used today\'s free messages.', 'err_network': 'No connection. Check the internet and try again.',
     'err_busy': 'The AI service is busy right now. Try again in a minute.', 'err_key': 'Your key was refused. Check it in Settings → Your own AI key.',
     'err_setup': 'The free AI service is not switched on yet. Add your own free key in Settings to start now.',
@@ -27,8 +27,8 @@ const strings = {
   },
   'ar': {
     'experts': 'الخبراء', 'chats': 'المحادثات', 'no_chats': 'ستظهر محادثاتك هنا، وهي محفوظة على هذا الهاتف فقط.',
-    'left_today': 'رسالة متبقية اليوم', 'unlimited': 'تستخدم مفتاحك الخاص: بلا حد يومي',
-    'type_here': 'اسأل بالعربية أو الإنجليزية…', 'send': 'إرسال', 'thinking': 'جارٍ التفكير…',
+    'unlimited': 'تستخدم مفتاحك الخاص: بلا حد يومي',
+    'type_here': 'اسأل بلغتك…', 'send': 'إرسال', 'thinking': 'جارٍ التفكير…',
     'err_limit': 'استخدمت رسائلك المجانية لهذا اليوم.', 'err_network': 'لا يوجد اتصال. تحقق من الإنترنت وحاول مجدداً.',
     'err_busy': 'خدمة الذكاء الاصطناعي مشغولة الآن. حاول بعد دقيقة.', 'err_key': 'تم رفض مفتاحك. تحقق منه في الإعدادات ← مفتاحك الخاص.',
     'err_setup': 'الخدمة المجانية غير مفعّلة بعد. أضف مفتاحك المجاني في الإعدادات للبدء الآن.',
@@ -109,7 +109,6 @@ class _HomePageState extends State<HomePage> {
   }
 
   Widget _experts(BuildContext context) {
-    final ar = Strings.isArabic;
     final scheme = Theme.of(context).colorScheme;
     final list = experts;
     return ListView(padding: const EdgeInsets.all(12), children: [
@@ -127,9 +126,9 @@ class _HomePageState extends State<HomePage> {
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Icon(iconFor(e.icon), color: scheme.primary),
                   const SizedBox(height: 8),
-                  Text(e.name(ar), style: const TextStyle(fontWeight: FontWeight.bold)),
+                  Text(e.name, style: const TextStyle(fontWeight: FontWeight.bold)),
                   const SizedBox(height: 2),
-                  Text(e.desc(ar), style: TextStyle(fontSize: 12, color: scheme.onSurfaceVariant), maxLines: 2, overflow: TextOverflow.ellipsis),
+                  Text(e.desc, style: TextStyle(fontSize: 12, color: scheme.onSurfaceVariant), maxLines: 2, overflow: TextOverflow.ellipsis),
                   if (e.sponsor != null)
                     Padding(
                       padding: const EdgeInsets.only(top: 4),
@@ -165,7 +164,6 @@ class _HomePageState extends State<HomePage> {
       return Center(child: Padding(padding: const EdgeInsets.all(24), child: Text(tr('no_chats'), textAlign: TextAlign.center)));
     }
     final byId = {for (final e in experts) e.id: e};
-    final ar = Strings.isArabic;
     return ListView(children: [
       for (final c in chats)
         Dismissible(
@@ -193,7 +191,7 @@ class _HomePageState extends State<HomePage> {
           child: ListTile(
             leading: Icon(iconFor(byId[c.expertId]?.icon ?? 'chat')),
             title: Text(c.title, maxLines: 1, overflow: TextOverflow.ellipsis),
-            subtitle: Text(byId[c.expertId]?.name(ar) ?? ''),
+            subtitle: Text(byId[c.expertId]?.name ?? ''),
             onTap: () => _open(byId[c.expertId] ?? experts.first, chat: c),
           ),
         ),
@@ -228,7 +226,7 @@ class _QuotaBarState extends State<QuotaBar> {
           children: [
             Text(Strings.isArabic
                     ? '${arabicCount(Quota.left, one: 'رسالة واحدة', two: 'رسالتان', few: 'رسائل', many: 'رسالة')} متبقية اليوم'
-                    : '${Quota.left} ${tr('left_today')}', style: TextStyle(color: scheme.onPrimaryContainer, fontWeight: FontWeight.bold)),
+                    : pluralForm(tr('left_today'), Quota.left).replaceFirst('{n}', '${Quota.left}'), style: TextStyle(color: scheme.onPrimaryContainer, fontWeight: FontWeight.bold)),
             if (!pro) MoreMessagesButtons(onChanged: () => mounted ? setState(() {}) : null),
           ],
         ),

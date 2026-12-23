@@ -21,7 +21,7 @@ class Ingredient {
   final String id, en, ar;
   final Map<String, double> per100;
   final Set<String> flags;
-  String get name => Strings.isArabic ? ar : en;
+  String get name => pick(en, ar);
 }
 
 class Line {
@@ -65,9 +65,9 @@ class Recipe {
 
   String get photo => 'assets/photos/$id.jpg';
 
-  String get name => Strings.isArabic ? ar : en;
-  List<String> get steps => Strings.isArabic ? stepsAr : stepsEn;
-  String? get tip => Strings.isArabic ? tipAr : tipEn;
+  String get name => pick(en, ar);
+  List<String> get steps => pickAll(stepsEn, stepsAr);
+  String? get tip => tipEn == null ? null : pick(tipEn!, tipAr ?? '');
 }
 
 class Rule {
@@ -99,8 +99,8 @@ class Condition {
   final List<Rule> rules;
   final List<String> tipsEn, tipsAr;
   final List<List<String>> sources;
-  String get name => Strings.isArabic ? ar : en;
-  List<String> get tips => Strings.isArabic ? tipsAr : tipsEn;
+  String get name => pick(en, ar);
+  List<String> get tips => pickAll(tipsEn, tipsAr);
 }
 
 /// One rule checked against one recipe.

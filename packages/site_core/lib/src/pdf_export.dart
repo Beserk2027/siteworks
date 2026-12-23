@@ -1,14 +1,17 @@
-import 'package:flutter/services.dart' show rootBundle;
 import 'dart:typed_data';
-import 'package:bidi/bidi.dart';
-import 'package:share_plus/share_plus.dart';
 
+import 'package:bidi/bidi.dart';
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 import 'package:printing/printing.dart';
+import 'package:share_plus/share_plus.dart';
+
+import 'pdf_picture_text.dart';
 
 /// Fonts bundled with the app (Noto Sans and Noto Sans Arabic, SIL OFL) so
-/// PDFs show English and Arabic correctly, even offline.
+/// PDFs show Latin, Cyrillic and Arabic text correctly, even offline. Text in
+/// other scripts is drawn by Flutter instead, see [PictureText].
 class PdfFonts {
   static pw.ThemeData? _cached;
   static const _dir = 'packages/site_core/assets/fonts';
@@ -63,12 +66,23 @@ String pdfLine(String text) {
   }).join('\n');
 }
 
-/// Text that may hold English, Arabic or both, and may be long. Lines are broken
-/// at spaces to fit, then each one is put in display order, so numbers,
-/// brackets and joined letters come out right. Text that starts in Arabic is
-/// aligned to the right.
-pw.Widget pdfText(String text, {pw.TextStyle? style, pw.TextAlign? textAlign}) =>
-    _rtlChar.hasMatch(text) ? _ArabicText(text, style, textAlign) : pw.Text(text, style: style, textAlign: textAlign);
+/// Text in any language, which may be long. Arabic lines are broken at spaces
+/// to fit, then each one is put in display order, so numbers, brackets and
+/// joined letters come out right. Text that starts in Arabic is aligned to the
+/// right. Scripts the PDF library cannot set are drawn as sharp pictures; for
+/// those, build the document with [buildPdfBytes].
+pw.Widget pdfText(String text, {pw.TextStyle? style, pw.TextAlign? textAlign}) {
+  if (needsPicture(text)) return PictureText(_markLabels(text), style, textAlign);
+  if (_rtlChar.hasMatch(text)) return _ArabicText(text, style, textAlign);
+  return pw.Text(text, style: style, textAlign: textAlign);
+}
+
+/// In a line that starts in a left-to-right script, keeps the value after a
+/// right-to-left label on its right: "Date / تاریخ: 22/12/2026".
+String _markLabels(String text) => text
+    .split('\n')
+    .map((l) => _startsArabic(l) ? l : l.replaceAllMapped(_labelEnd, (m) => '${m[1]}\u200E${m[2]}'))
+    .join('\n');
 
 bool _startsArabic(String text) => _rtlChar.hasMatch(_letter.firstMatch(text)?.group(0) ?? '');
 

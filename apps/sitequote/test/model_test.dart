@@ -2,6 +2,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:sitequote/model.dart';
 import 'package:sitequote/templates.dart';
 
+import '../../../packages/site_core/test/support/languages.dart';
+
 void main() {
   test('totals with discount and VAT', () {
     final d = QuoteDoc(id: 'x', kind: DocKind.quote, number: 'Q-1', date: DateTime(2026),
@@ -19,11 +21,12 @@ void main() {
     expect(e.items.single.desc, 'Paint');
     expect(e.total, 12);
   });
-  test('every quick estimate builds items', () {
+  test('every quick estimate builds items', () async {
+    await useLanguage('ar');
     for (final b in builders) {
       final v = {for (final i in b.inputs) i.$1: i.$4};
-      expect(b.build(v, false), isNotEmpty, reason: b.en);
-      for (final i in b.build(v, true)) {
+      expect(b.build(v), isNotEmpty, reason: b.en);
+      for (final i in b.build(v)) {
         expect('${i.desc} ${i.unit}', isNot(matches(RegExp('[A-Za-z]'))));
       }
     }

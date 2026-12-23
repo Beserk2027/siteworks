@@ -4,6 +4,8 @@ import 'package:buildcalc/catalog.dart';
 import 'package:buildcalc/model.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../../packages/site_core/test/support/languages.dart';
+
 Calc byId(String id) => catalog.firstWhere((c) => c.id == id);
 double out(String id, String en, [Map<String, double>? over]) {
   final c = byId(id);
@@ -12,6 +14,7 @@ double out(String id, String en, [Map<String, double>? over]) {
 }
 
 void main() {
+  setUpAll(() => useLanguage('en'));
   test('every calculator has a picture', () {
     for (final c in catalog) {
       expect(File('assets/calcs/${c.id}.png').existsSync(), isTrue, reason: c.id);

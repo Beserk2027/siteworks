@@ -138,7 +138,7 @@ class AiClient {
   static Future<String> reply(Expert expert, List<ChatMessage> history) async {
     final own = OwnKey.active;
     if (!own && !Quota.unlimited && Quota.left <= 0) throw AiError('limit');
-    final lang = Strings.isArabic ? 'Arabic' : 'English';
+    final lang = languageEnglishName(Settings.instance.languageCode);
     final messages = [
       {
         'role': 'system',
