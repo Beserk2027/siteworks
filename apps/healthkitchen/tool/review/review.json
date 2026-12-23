@@ -562,11 +562,25 @@
  ],
  "kibbeh_tray": [
   {
-   "file": "pexels:32383589",
-   "thumb": "https://images.pexels.com/photos/32383589/pexels-photo-32383589.jpeg?auto=compress&cs=tinysrgb&w=1920",
-   "page": "https://www.pexels.com/photo/32383589/",
-   "artist": "Pexels",
-   "licence": "Pexels License"
+   "file": "File:Kibbeh3.jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/8/88/Kibbeh3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Kibbeh3.jpg",
+   "artist": "Bazel",
+   "licence": "CC BY-SA 3.0"
+  },
+  {
+   "file": "File:Kibbeh.jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/7/7b/Kibbeh.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Kibbeh.jpg",
+   "artist": "Carioca",
+   "licence": "CC BY-SA 3.0"
+  },
+  {
+   "file": "File:Kebbeh.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Kebbeh.JPG/1920px-Kebbeh.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Kebbeh.JPG",
+   "artist": "Unknown",
+   "licence": "Public domain"
   }
  ],
  "harira": [
@@ -761,11 +775,25 @@
  ],
  "panzanella": [
   {
-   "file": "pexels:7239311",
-   "thumb": "https://images.pexels.com/photos/7239311/pexels-photo-7239311.jpeg?auto=compress&cs=tinysrgb&w=1920",
-   "page": "https://www.pexels.com/photo/7239311/",
-   "artist": "Pexels",
-   "licence": "Pexels License"
+   "file": "File:Italian Panzanella.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Italian_Panzanella.jpg/1920px-Italian_Panzanella.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Italian_Panzanella.jpg",
+   "artist": "Heather Katsoulis",
+   "licence": "CC BY-SA 2.0"
+  },
+  {
+   "file": "File:Panzanella 1 (1).jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/9/94/Panzanella_1_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Panzanella_1_(1).jpg",
+   "artist": "LupoCapra at Italian Wikipedia",
+   "licence": "CC BY-SA 3.0"
+  },
+  {
+   "file": "File:Proper Panzanella Salad, Jamies Italian, Leeds.jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/8/88/Proper_Panzanella_Salad%2C_Jamies_Italian%2C_Leeds.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Proper_Panzanella_Salad,_Jamies_Italian,_Leeds.jpg",
+   "artist": "thefoodplace.co.uk",
+   "licence": "CC BY 2.0"
   }
  ],
  "teriyaki_chicken_bowl": [
@@ -912,18 +940,11 @@
  ],
  "asian_cucumber_salad": [
   {
-   "file": "pexels:10267451",
-   "thumb": "https://images.pexels.com/photos/10267451/pexels-photo-10267451.jpeg?auto=compress&cs=tinysrgb&w=1920",
-   "page": "https://www.pexels.com/photo/10267451/",
-   "artist": "Pexels",
-   "licence": "Pexels License"
-  },
-  {
-   "file": "pexels:6937456",
-   "thumb": "https://images.pexels.com/photos/6937456/pexels-photo-6937456.jpeg?auto=compress&cs=tinysrgb&w=1920",
-   "page": "https://www.pexels.com/photo/6937456/",
-   "artist": "Pexels",
-   "licence": "Pexels License"
+   "file": "File:Pai huang gua.jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/7/78/Pai_huang_gua.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Pai_huang_gua.jpg",
+   "artist": "John",
+   "licence": "CC BY 2.0"
   }
  ],
  "mango_lassi": [
@@ -940,6 +961,100 @@
    "page": "https://www.pexels.com/photo/8211179/",
    "artist": "Pexels",
    "licence": "Pexels License"
+  }
+ ],
+ "mujaddara": [
+  {
+   "file": "File:Mujaddara.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Mujaddara.jpg/1920px-Mujaddara.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Mujaddara.jpg",
+   "artist": "Bazel",
+   "licence": "CC BY-SA 3.0"
+  }
+ ],
+ "molokhia": [
+  {
+   "file": "File:Molokheya hi res.JPG",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/9/96/Molokheya_hi_res.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Molokheya_hi_res.JPG",
+   "artist": "Yosi I",
+   "licence": "CC BY 2.5"
+  },
+  {
+   "file": "File:Molokheya Egypt, 2012.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Molokheya_Egypt%2C_2012.JPG/1920px-Molokheya_Egypt%2C_2012.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Molokheya_Egypt,_2012.JPG",
+   "artist": "Habib M'henni",
+   "licence": "CC BY-SA 3.0"
+  },
+  {
+   "file": "File:Mloukhia 1.JPG",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/6/66/Mloukhia_1.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Mloukhia_1.JPG",
+   "artist": "IssamBarhoumi",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "file": "File:ملوخية.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/%D9%85%D9%84%D9%88%D8%AE%D9%8A%D8%A9.jpg/1280px-%D9%85%D9%84%D9%88%D8%AE%D9%8A%D8%A9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:%D9%85%D9%84%D9%88%D8%AE%D9%8A%D8%A9.jpg",
+   "artist": "Touzrimounir",
+   "licence": "CC BY-SA 4.0"
+  }
+ ],
+ "labneh_zaatar_toast": [
+  {
+   "file": "File:Labneh (9328907408).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Labneh_%289328907408%29.jpg/1920px-Labneh_%289328907408%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Labneh_(9328907408).jpg",
+   "artist": "Karen and Brad Emerson",
+   "licence": "CC BY 2.0"
+  },
+  {
+   "file": "File:Labneh (5196911587).jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/d/da/Labneh_%285196911587%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Labneh_(5196911587).jpg",
+   "artist": "Leslie Seaton from Seattle, WA, USA",
+   "licence": "CC BY 2.0"
+  },
+  {
+   "file": "File:Labneh01.jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Labneh01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Labneh01.jpg",
+   "artist": "No machine-readable author provided. Omernos~commonswiki assumed (based on copyright claims).",
+   "licence": "Public domain"
+  }
+ ],
+ "fattet_hummus": [
+  {
+   "file": "File:فتة حمص سورية بدون لحم.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/%D9%81%D8%AA%D8%A9_%D8%AD%D9%85%D8%B5_%D8%B3%D9%88%D8%B1%D9%8A%D8%A9_%D8%A8%D8%AF%D9%88%D9%86_%D9%84%D8%AD%D9%85.jpg/1920px-%D9%81%D8%AA%D8%A9_%D8%AD%D9%85%D8%B5_%D8%B3%D9%88%D8%B1%D9%8A%D8%A9_%D8%A8%D8%AF%D9%88%D9%86_%D9%84%D8%AD%D9%85.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:%D9%81%D8%AA%D8%A9_%D8%AD%D9%85%D8%B5_%D8%B3%D9%88%D8%B1%D9%8A%D8%A9_%D8%A8%D8%AF%D9%88%D9%86_%D9%84%D8%AD%D9%85.jpg",
+   "artist": "HusseinoK",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "file": "File:Egyptian Fattah.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Egyptian_Fattah.jpg/1920px-Egyptian_Fattah.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Egyptian_Fattah.jpg",
+   "artist": "Oh127",
+   "licence": "CC BY-SA 4.0"
+  }
+ ],
+ "umm_ali": [
+  {
+   "file": "File:Umm Ali.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Umm_Ali.JPG/1920px-Umm_Ali.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Umm_Ali.JPG",
+   "artist": "Miansari66",
+   "licence": "CC0"
+  },
+  {
+   "file": "File:Om ali.jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Om_ali.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Om_ali.jpg",
+   "artist": "Mkevy",
+   "licence": "CC BY-SA 4.0"
   }
  ]
 }
