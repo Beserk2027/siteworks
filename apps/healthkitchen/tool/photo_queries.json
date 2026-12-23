@@ -9,7 +9,7 @@
  "green_smoothie": "pexels:11896074",
  "lemon_chicken_quinoa": "pexels:36904790",
  "salmon_sweet_potato": "pexels:14537687",
- "mujaddara": "pexels:10445962",
+ "mujaddara": "File:Mujaddara.jpg",
  "chicken_freekeh": "pexels:16020573",
  "fish_sayadieh": "File:Fish Sayadieh.jpg",
  "turkey_kofta": "pexels:7340982",
@@ -98,5 +98,12 @@
   "chickpea_spinach_curry": 0.2,
   "kidney_herb_chicken": 0.15,
   "shakshuka": 0.3
- }
+ },
+ "molokhia": "File:Molokheya hi res.JPG",
+ "labneh_zaatar_toast": "File:Labneh01.jpg",
+ "kibbeh_tray": "File:Kibbeh3.jpg",
+ "fattet_hummus": "File:فتة حمص سورية بدون لحم.jpg",
+ "umm_ali": "File:Om ali.jpg",
+ "panzanella": "File:Italian Panzanella.jpg",
+ "asian_cucumber_salad": "File:Pai huang gua.jpg"
 }

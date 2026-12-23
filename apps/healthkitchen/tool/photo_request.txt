@@ -1,1 +1,1 @@
---review --all --queries tool/review_queries.json
+mujaddara molokhia labneh_zaatar_toast kibbeh_tray fattet_hummus umm_ali panzanella asian_cucumber_salad ratatouille chickpea_spinach_curry kidney_herb_chicken shakshuka
