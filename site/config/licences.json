@@ -28,8 +28,8 @@
   },
   "healthkitchen_pro": {
     "provider": "payhip",
-    "secret": "",
-    "buy_url": ""
+    "secret": "prod_sk_71cov_1de26a4b256c81ee6952d7b170f2a1b149c967fa",
+    "buy_url": "https://payhip.com/b/71cov"
   },
   "siteask_pro": {
     "provider": "payhip",
