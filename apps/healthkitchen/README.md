@@ -2,11 +2,12 @@
 
 Healthy recipes checked against the user's health conditions, in English and Arabic.
 
-- 48 recipes (breakfast, mains, soups, salads, snacks, desserts), many Middle Eastern.
-- 11 conditions: type 2 diabetes, high blood pressure, heart health / cholesterol,
+- 100 recipes (breakfast, mains, pasta and noodles, sandwiches and toasts, soups, salads, snacks, desserts) from Middle Eastern, European and Asian cooking, each with a photo and its own YouTube cooking video.
+- 13 conditions and diets: type 2 diabetes, high blood pressure, heart health / cholesterol,
   chronic kidney disease, gout, coeliac, weight management, fatty liver,
-  pregnancy, iron-deficiency anaemia, lactose intolerance.
-- Nutrition per serving is calculated from 90 ingredients (USDA FoodData Central
+  pregnancy, iron-deficiency anaemia, lactose intolerance, acid reflux (GERD),
+  vegetarian.
+- Nutrition per serving is calculated from 118 ingredients (USDA FoodData Central
   values per 100 g), then checked against simple per-serving limits taken from
   public guidance (CDC, ADA, NHLBI DASH, AHA, NIDDK, NKF, NHS, WHO, NIH ODS).
   Each condition page lists its sources.
