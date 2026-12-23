@@ -9,6 +9,7 @@ const config = AppConfig(
   appNameAr: 'محوّل الوحدات والتجارة',
   seedColor: 0xFF1F6FE0,
   adsEnabled: true,
+  bannerAdUnitId: 'ca-app-pub-1635442727740491/2348464022',
   removeAdsProductId: 'converter_remove_ads',
   privacyPolicyUrl: 'privacy/converter.html',
 );

@@ -11,6 +11,7 @@ const config = AppConfig(
   appNameAr: 'سايت آسك للذكاء الاصطناعي',
   seedColor: 0xFF5E35B1,
   adsEnabled: true,
+  bannerAdUnitId: 'ca-app-pub-1635442727740491/1909480324',
   proProductId: 'siteask_pro',
   privacyPolicyUrl: 'privacy/siteask.html',
 );

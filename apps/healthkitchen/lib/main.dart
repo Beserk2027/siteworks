@@ -9,6 +9,7 @@ const config = AppConfig(
   appNameAr: 'مطبخ الصحة',
   seedColor: 0xFF2E7D32,
   adsEnabled: true,
+  bannerAdUnitId: 'ca-app-pub-1635442727740491/3173451379',
   proProductId: 'healthkitchen_pro',
   privacyPolicyUrl: 'privacy/healthkitchen.html',
 );
