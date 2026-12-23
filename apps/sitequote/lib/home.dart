@@ -214,6 +214,9 @@ class _EditorPageState extends State<EditorPage> {
   }
 
   Widget _text(String label, String value, ValueChanged<String> on, {bool number = false, int lines = 1}) => Padding(
+        // Without a key, adding an item gives each box below it the text of
+        // the next one.
+        key: ValueKey(label),
         padding: const EdgeInsets.only(bottom: 10),
         child: TextFormField(
           initialValue: value,

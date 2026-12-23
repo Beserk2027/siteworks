@@ -48,11 +48,12 @@ export const shots = {
     { id: 'list' },
     { id: 'doc', do: async u => { await u.tap(/Q-2026-0012/); } },
     { id: 'total', do: async u => { await u.tap(/Q-2026-0012/); await u.scroll(3000); } },
+    { id: 'currency', do: async u => { await u.tap(/Q-2026-0012/); await u.tap(/^Currency/); } },
     { id: 'pdf', noshot: true, do: async u => { await u.tap(/Q-2026-0012/); await u.pdf('sitequote.pdf', () => u.tap(/^PDF$/, { el: 1 })); } },
     { id: 'ar', lang: 'ar' },
     { id: 'how', how: true, do: async u => {
       await u.tap(/New quote/); await u.tap(/Client name/); await u.type('Villa 21 owner'); await u.next();
-      await u.xy(354, 242); await u.tap(/^Add item/); await u.tap(/^Description/); await u.type('Supply and fix floor tiles'); await u.tap(/^Unit/); await u.type('m²'); await u.tap(/^Qty/); await u.type('85', true); await u.tap(/^Rate/); await u.type('95', true); await u.tap(/^Save$/); await u.next();
+      await u.xy(354, 292); await u.tap(/^Add item/); await u.tap(/^Description/); await u.type('Supply and fix floor tiles'); await u.tap(/^Unit/); await u.type('m²'); await u.tap(/^Qty/); await u.type('85', true); await u.tap(/^Rate/); await u.type('95', true); await u.tap(/^Save$/); await u.next();
       await u.tap(/^Discount/); await u.type('5', true); await u.tap(/^VAT/); await u.type('5', true); await u.scroll(3000); await u.next();
       await u.tap(/^PDF$/, { el: 1 });
     } },
@@ -75,6 +76,7 @@ export const shots = {
     { id: 'today' },
     { id: 'workers', do: async u => { await u.tap(/^Workers/); } },
     { id: 'report', do: async u => { await u.tap(/^Reports/); } },
+    { id: 'currency', do: async u => { await u.xy(222, 28); await u.tap(/^Currency/); } },
     { id: 'pdf', noshot: true, do: async u => { await u.tap(/^Reports/); await u.scroll(3000); await u.pdf('crewclock.pdf', () => u.tap(/^PDF$/, { el: 1 })); } },
     { id: 'ar', lang: 'ar' },
     { id: 'how', how: true, clear: ['cc_entries'], do: async u => {
@@ -108,7 +110,7 @@ export const shots = {
     { id: 'ar', lang: 'ar' },
     { id: 'how', how: true, do: async u => {
       await u.tap(/^Quotation writer/); await u.next();
-      await u.tap(/Ask in English/); await u.type('Quote for painting a 3-bedroom apartment'); await u.xy(362, 690); await u.p.waitForTimeout(1200); await u.next();
+      await u.tap(/^Ask in/); await u.type('Quote for painting a 3-bedroom apartment'); await u.xy(362, 690); await u.p.waitForTimeout(1200); await u.next();
       await u.next();
     } },
   ],
@@ -198,10 +200,11 @@ export const shots = {
   pricewatch: [
     { id: 'mine', do: async u => { await u.tap(/^My prices/); } },
     { id: 'open', do: async u => { await u.tap(/^My prices/); await u.tap(/Cement/); } },
-    { id: 'add', do: async u => { await u.tap(/^My prices/); await u.tap(/Log a price/, { el: 1 }); await u.tap(/^Material/); await u.type('Rebar 12 mm'); await u.tap(/^Supplier$/); await u.type('Steel yard 2'); await u.tap(/^Price$/); await u.type('2340'); await u.tap(/^Unit/); await u.type('AED/t'); } },
+    { id: 'add', do: async u => { await u.tap(/^My prices/); await u.tap(/Log a price/, { el: 1 }); await u.tap(/^Material/); await u.type('Rebar 12 mm'); await u.tap(/^Supplier$/); await u.type('Steel yard 2'); await u.tap(/^Price$/); await u.type('2340'); await u.tap(/^Unit/); await u.type('t'); } },
+    { id: 'currency', do: async u => { await u.tap(/^Currency/); } },
     { id: 'ar', lang: 'ar', do: async u => { await u.tap(/^أسعاري/); } },
     { id: 'how', how: true, do: async u => {
-      await u.tap(/^My prices/); await u.tap(/Log a price/, { el: 1 }); await u.tap(/^Material/); await u.type('Rebar 12 mm'); await u.tap(/^Supplier$/); await u.type('Steel yard 2'); await u.tap(/^Price$/); await u.type('2340'); await u.tap(/^Unit/); await u.type('AED/t'); await u.next();
+      await u.tap(/^My prices/); await u.tap(/Log a price/, { el: 1 }); await u.tap(/^Material/); await u.type('Rebar 12 mm'); await u.tap(/^Supplier$/); await u.type('Steel yard 2'); await u.tap(/^Price$/); await u.type('2340'); await u.tap(/^Unit/); await u.type('t'); await u.next();
       await u.tap(/^Save$/); await u.next();
       await u.tap(/Rebar/);
     } },
@@ -211,6 +214,7 @@ export const shots = {
     { id: 'doc', do: async u => { await u.tap(/PI-2026-0007/); } },
     { id: 'hs', do: async u => { await u.tap(/^HS codes/); await u.tap(/Describe/); await u.type('tiles'); } },
     { id: 'landed', do: async u => { await u.tap(/^Landed cost/); await u.scroll(3000); } },
+    { id: 'currency', do: async u => { await u.tap(/PI-2026-0007/); await u.tap(/^Currency/); } },
     { id: 'pdf', noshot: true, do: async u => { await u.tap(/PI-2026-0007/); await u.pdf('tradedocs.pdf', () => u.tap(/^PDF$/, { el: 1 })); } },
     { id: 'ar', lang: 'ar' },
     { id: 'how', how: true, do: async u => {

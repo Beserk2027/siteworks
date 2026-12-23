@@ -109,14 +109,24 @@ class _MarketViewState extends State<MarketView> {
         child: CurrencyField(value: cur, onChanged: (v) => setState(() => Settings.instance.currency = v)),
       ),
       for (final s in list)
-        ListTile(
-          title: Text(pick(s.en, s.ar)),
-          subtitle: SizedBox(height: 32, child: Sparkline(values: [for (final p in s.points.skip(s.points.length > 24 ? s.points.length - 24 : 0)) p.$2])),
-          trailing: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.end, children: [
-            Text(ltr('${_nf.format(s.latest ?? 0)} ${s.unit}')),
-            if (converted[s.id] != null) Text(ltr(converted[s.id]!), style: const TextStyle(fontSize: 12)),
-            Text('${tr('m1')} ${_pct(s.change(1))}', style: TextStyle(fontSize: 12, color: _pctColor(s.change(1)))),
-            Text('${tr('y1')} ${_pct(s.change(12))}', style: TextStyle(fontSize: 12, color: _pctColor(s.change(12)))),
+        // Not a ListTile, which would keep its height and cut the prices off
+        // when the converted price adds a line or the phone uses large text.
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+          child: Row(children: [
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text(pick(s.en, s.ar), style: Theme.of(context).textTheme.bodyLarge),
+                SizedBox(height: 32, child: Sparkline(values: [for (final p in s.points.skip(s.points.length > 24 ? s.points.length - 24 : 0)) p.$2])),
+              ]),
+            ),
+            const SizedBox(width: 16),
+            Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
+              Text(ltr('${_nf.format(s.latest ?? 0)} ${s.unit}'), style: Theme.of(context).textTheme.labelMedium),
+              if (converted[s.id] != null) Text(ltr(converted[s.id]!), style: const TextStyle(fontSize: 12)),
+              Text('${tr('m1')} ${_pct(s.change(1))}', style: TextStyle(fontSize: 12, color: _pctColor(s.change(1)))),
+              Text('${tr('y1')} ${_pct(s.change(12))}', style: TextStyle(fontSize: 12, color: _pctColor(s.change(12)))),
+            ]),
           ]),
         ),
       Padding(
