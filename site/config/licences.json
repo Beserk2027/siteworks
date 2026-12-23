@@ -17,8 +17,8 @@
   },
   "globeline_pro": {
     "provider": "payhip",
-    "secret": "",
-    "buy_url": ""
+    "secret": "prod_sk_aJA8U_278bcc3842adf18138ea0c38852012c4d2d0df86",
+    "buy_url": "https://payhip.com/b/aJA8U"
   },
   "sitebook_pro": {
     "provider": "payhip",
