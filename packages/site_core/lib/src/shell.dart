@@ -90,9 +90,8 @@ class SiteScaffold extends StatelessWidget {
           if (home)
             IconButton(
               tooltip: tr('how_to'),
-              icon: const Icon(Icons.help_outline),
-              onPressed: () => Navigator.of(context).push(MaterialPageRoute(
-                  builder: (_) => HowToPage(config: config))),
+              icon: const Icon(Icons.play_circle_outline),
+              onPressed: () => HowToPage.open(context, config),
             ),
           if (showSettings)
             IconButton(
@@ -103,7 +102,11 @@ class SiteScaffold extends StatelessWidget {
             ),
         ],
       ),
-      body: SafeArea(child: body),
+      body: SafeArea(
+        child: home
+            ? Column(children: [HowToBox(config: config), Expanded(child: body)])
+            : body,
+      ),
       floatingActionButton: floatingActionButton,
       bottomNavigationBar: Column(
         mainAxisSize: MainAxisSize.min,

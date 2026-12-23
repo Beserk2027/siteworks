@@ -214,7 +214,7 @@ class _HomePageState extends State<HomePage> {
 
 // ---------------------------------------------------------------- Recipes
 
-const categories = ['all', 'breakfast', 'main', 'soup', 'salad', 'snack', 'dessert'];
+const categories = ['all', 'breakfast', 'main', 'pasta', 'sandwich', 'soup', 'salad', 'snack', 'dessert'];
 
 class RecipesTab extends StatefulWidget {
   const RecipesTab({super.key});
@@ -261,6 +261,7 @@ class _RecipesTabState extends State<RecipesTab> {
           scrollDirection: Axis.horizontal,
           child: Row(children: [
             for (final k in categories)
+              if (k == 'all' || c.recipes.any((r) => r.cat == k))
               Padding(
                 padding: const EdgeInsetsDirectional.only(end: 6),
                 child: ChoiceChip(
@@ -401,7 +402,7 @@ Map<String, String> autoPlan(Map<String, String> current, {int days = 7, Random?
   final random = rnd ?? Random();
   final good = c.recipes.where((r) => c.misfits(r, sel).isEmpty).toList();
   List<Recipe> pool(String meal) {
-    final cats = meal == 'b' ? ['breakfast'] : meal == 'l' ? ['salad', 'soup', 'main'] : ['main'];
+    final cats = meal == 'b' ? ['breakfast'] : meal == 'l' ? ['salad', 'soup', 'main', 'pasta', 'sandwich'] : ['main', 'pasta'];
     final p = good.where((r) => cats.contains(r.cat)).toList();
     return p.isEmpty ? c.recipes.where((r) => cats.contains(r.cat)).toList() : p;
   }

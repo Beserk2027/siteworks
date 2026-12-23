@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:buildcalc/catalog.dart';
 import 'package:buildcalc/model.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -10,6 +12,12 @@ double out(String id, String en, [Map<String, double>? over]) {
 }
 
 void main() {
+  test('every calculator has a picture', () {
+    for (final c in catalog) {
+      expect(File('assets/calcs/${c.id}.png').existsSync(), isTrue, reason: c.id);
+    }
+  });
+
   test('every calculator runs on its defaults with finite results', () {
     for (final c in catalog) {
       for (final o in c.compute(c.defaults())) {
