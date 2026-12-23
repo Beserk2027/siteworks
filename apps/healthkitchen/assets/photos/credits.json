@@ -5,6 +5,12 @@
   "licence": "Pexels License",
   "page": "https://www.pexels.com/photo/5202159/"
  },
+ "asian_cucumber_salad": {
+  "file": "File:Pai huang gua.jpg",
+  "artist": "John",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Pai_huang_gua.jpg"
+ },
  "avocado_egg_toast": {
   "file": "pexels:37389028",
   "artist": "Pexels",
@@ -197,6 +203,12 @@
   "licence": "Pexels License",
   "page": "https://www.pexels.com/photo/12814859/"
  },
+ "fattet_hummus": {
+  "file": "File:فتة حمص سورية بدون لحم.jpg",
+  "artist": "HusseinoK",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:%D9%81%D8%AA%D8%A9_%D8%AD%D9%85%D8%B5_%D8%B3%D9%88%D8%B1%D9%8A%D8%A9_%D8%A8%D8%AF%D9%88%D9%86_%D9%84%D8%AD%D9%85.jpg"
+ },
  "fattoush": {
   "file": "pexels:38399725",
   "artist": "Pexels",
@@ -257,6 +269,12 @@
   "licence": "Pexels License",
   "page": "https://www.pexels.com/photo/35440206/"
  },
+ "kibbeh_tray": {
+  "file": "File:Kibbeh3.jpg",
+  "artist": "Bazel",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kibbeh3.jpg"
+ },
  "kidney_herb_chicken": {
   "file": "pexels:10821321",
   "artist": "Pexels",
@@ -268,6 +286,12 @@
   "artist": "Pexels",
   "licence": "Pexels License",
   "page": "https://www.pexels.com/photo/10445962/"
+ },
+ "labneh_zaatar_toast": {
+  "file": "File:Labneh01.jpg",
+  "artist": "No machine-readable author provided. Omernos~commonswiki assumed (based on copyright claims).",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Labneh01.jpg"
  },
  "lemon_chicken_quinoa": {
   "file": "pexels:36904790",
@@ -329,6 +353,12 @@
   "licence": "Pexels License",
   "page": "https://www.pexels.com/photo/15881377/"
  },
+ "molokhia": {
+  "file": "File:Molokheya hi res.JPG",
+  "artist": "Yosi I",
+  "licence": "CC BY 2.5",
+  "page": "https://commons.wikimedia.org/wiki/File:Molokheya_hi_res.JPG"
+ },
  "muhammara": {
   "file": "pexels:30737874",
   "artist": "Pexels",
@@ -336,10 +366,10 @@
   "page": "https://www.pexels.com/photo/30737874/"
  },
  "mujaddara": {
-  "file": "pexels:10445962",
-  "artist": "Pexels",
-  "licence": "Pexels License",
-  "page": "https://www.pexels.com/photo/10445962/"
+  "file": "File:Mujaddara.jpg",
+  "artist": "Bazel",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Mujaddara.jpg"
  },
  "oat_banana_cookies": {
   "file": "pexels:5436476",
@@ -358,6 +388,12 @@
   "artist": "Pexels",
   "licence": "Pexels License",
   "page": "https://www.pexels.com/photo/34723308/"
+ },
+ "panzanella": {
+  "file": "File:Italian Panzanella.jpg",
+  "artist": "Heather Katsoulis",
+  "licence": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Italian_Panzanella.jpg"
  },
  "pasta_primavera": {
   "file": "pexels:769969",
@@ -544,6 +580,12 @@
   "artist": "Pexels",
   "licence": "Pexels License",
   "page": "https://www.pexels.com/photo/7340982/"
+ },
+ "umm_ali": {
+  "file": "File:Om ali.jpg",
+  "artist": "Mkevy",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Om_ali.jpg"
  },
  "yogurt_bark": {
   "file": "pexels:17927967",
