@@ -188,7 +188,7 @@ class SteelView extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       children: [
         Text(tr('rebar_table'), style: t.titleMedium),
-        DataTable(
+        _FittedTable(
           columns: [
             DataColumn(label: Text(tr('diameter'))),
             DataColumn(label: Text(tr('kg_m')), numeric: true),
@@ -205,7 +205,7 @@ class SteelView extends StatelessWidget {
         ),
         const SizedBox(height: 24),
         Text(tr('gauge_table'), style: t.titleMedium),
-        DataTable(
+        _FittedTable(
           columns: [
             DataColumn(label: Text(tr('gauge'))),
             DataColumn(label: Text(pick('mm', 'مم')), numeric: true),
@@ -223,6 +223,25 @@ class SteelView extends StatelessWidget {
       ],
     );
   }
+}
+
+/// A table as wide as the page that shrinks when long headings need more.
+class _FittedTable extends StatelessWidget {
+  const _FittedTable({required this.columns, required this.rows});
+  final List<DataColumn> columns;
+  final List<DataRow> rows;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+        builder: (_, box) => FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: AlignmentDirectional.centerStart,
+          child: ConstrainedBox(
+            constraints: BoxConstraints(minWidth: box.maxWidth),
+            child: DataTable(columns: columns, rows: rows),
+          ),
+        ),
+      );
 }
 
 /// How many identical cartons fit in each container, by volume and weight.

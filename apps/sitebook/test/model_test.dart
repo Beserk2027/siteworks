@@ -2,8 +2,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:sitebook/model.dart';
 import 'package:sitebook/report.dart';
 
+import '../../../packages/site_core/test/support/languages.dart';
+
 void main() {
-  TestWidgetsFlutterBinding.ensureInitialized();
+  setUpAll(() => useLanguage('en'));
   test('range filter and report', () async {
     final all = [
       DiaryEntry(id: 'a', siteId: 's', date: DateTime(2026, 12, 1, 9), crew: [3, 2, 0, 0, 0, 0, 0, 1], work: 'Blockwork level 1', progress: 20),

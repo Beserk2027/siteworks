@@ -5,8 +5,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:sitequote/model.dart';
 import 'package:sitequote/pdf.dart';
 
+import '../../../packages/site_core/test/support/languages.dart';
+
 void main() {
-  TestWidgetsFlutterBinding.ensureInitialized();
+  setUpAll(() => useLanguage('en'));
   test('builds a PDF', () async {
     final d = QuoteDoc(id: 'x', kind: DocKind.quote, number: 'Q-2026-0001', date: DateTime(2026, 12, 19),
         client: 'Al Noor Trading', project: 'Villa 12 fit-out', vatPct: 5,
