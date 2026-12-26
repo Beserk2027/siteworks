@@ -8,7 +8,6 @@ const config = AppConfig(
   appName: 'SiteSafe Toolbox',
   appNameAr: 'صندوق السلامة للموقع',
   seedColor: 0xFFF2A900,
-  adsEnabled: true,
   bannerAdUnitId: 'ca-app-pub-1635442727740491/4548599450',
   removeAdsProductId: 'sitesafe_remove_ads',
   privacyPolicyUrl: 'privacy/sitesafe.html',

@@ -108,5 +108,21 @@
  "Search by name or code": "Ad veya koda göre ara",
  "Changing the currency does not convert amounts you have already typed.": "Para birimini değiştirmek, daha önce yazdığınız tutarları çevirmez.",
  "Use {code}": "{code} kullan",
- "Rates by ExchangeRate-API": "Kurlar: ExchangeRate-API"
+ "Rates by ExchangeRate-API": "Kurlar: ExchangeRate-API",
+ "Watch a short ad and continue for free": "Kısa bir reklam izleyin ve ücretsiz devam edin",
+ "Ad privacy choices": "Reklam gizlilik seçenekleri",
+ "Our app": "Uygulamamız",
+ "Sponsored": "Sponsorlu",
+ "Make a quotation PDF in a minute": "Bir dakikada PDF teklif hazırlayın",
+ "Attendance and wage sheets in seconds": "Saniyeler içinde puantaj ve ücret cetvelleri",
+ "Snag lists with photos on the plan": "Plan üzerinde fotoğraflı eksik listeleri",
+ "Your daily site diary in two minutes": "İki dakikada günlük şantiye defteri",
+ "AI help with quotes, emails and site questions": "Teklif, e-posta ve şantiye soruları için yapay zekâ",
+ "Healthy recipes with photos and videos": "Fotoğraflı ve videolu sağlıklı tarifler",
+ "SiteQuote": "SiteQuote",
+ "CrewClock": "CrewClock",
+ "PunchPro": "PunchPro",
+ "SiteBook": "SiteBook",
+ "SiteAsk AI": "SiteAsk AI",
+ "Health Kitchen": "Health Kitchen"
 }

@@ -6,7 +6,6 @@ import 'ai.dart';
 import 'chat.dart';
 import 'experts.dart';
 import 'main.dart';
-import 'rewarded.dart';
 import 'store.dart';
 
 const strings = {
@@ -73,7 +72,6 @@ class _HomePageState extends State<HomePage> {
   void initState() {
     super.initState();
     Strings.register(strings);
-    Rewarded.preload();
   }
 
   Future<void> _open(Expert e, {Chat? chat, String? starter}) async {
@@ -242,18 +240,22 @@ class MoreMessagesButtons extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Wrap(spacing: 4, children: [
-      if (Rewarded.available)
-        TextButton.icon(
-          icon: const Icon(Icons.play_circle_outline, size: 18),
-          label: Text(tr('watch_ad')),
-          onPressed: () async {
-            final ok = await Rewarded.show();
-            if (ok && context.mounted) {
-              showNote(context, tr('reward_ok'));
-            }
-            onChanged?.call();
-          },
-        ),
+      ValueListenableBuilder(
+        valueListenable: Rewarded.ready,
+        builder: (context, ready, _) => ready
+            ? TextButton.icon(
+                icon: const Icon(Icons.play_circle_outline, size: 18),
+                label: Text(tr('watch_ad')),
+                onPressed: () async {
+                  if (await Rewarded.show()) {
+                    await Quota.addBonus((remote.data['reward_bonus'] as num? ?? 10).toInt());
+                    if (context.mounted) showNote(context, tr('reward_ok'));
+                  }
+                  onChanged?.call();
+                },
+              )
+            : const SizedBox.shrink(),
+      ),
       TextButton.icon(
         icon: const Icon(Icons.workspace_premium_outlined, size: 18),
         label: Text(tr('go_pro')),

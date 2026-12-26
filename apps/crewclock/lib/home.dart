@@ -229,7 +229,7 @@ class _WorkersViewState extends State<WorkersView> {
   final List<Worker> _w = Repo.workers();
 
   Future<void> _edit(Worker? w) async {
-    if (w == null && _w.length >= freeWorkers && !await requirePro(context, config)) return;
+    if (w == null && _w.length >= freeWorkers + workerBonus.earned && !await requirePro(context, config, bonus: workerBonus)) return;
     final x = w ?? Worker(id: newId());
     final f = {
       'name': TextEditingController(text: x.name),

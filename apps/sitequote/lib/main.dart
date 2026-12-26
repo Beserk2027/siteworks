@@ -14,7 +14,7 @@ const config = AppConfig(
   privacyPolicyUrl: 'privacy/sitequote.html',
 );
 
-/// Free version: 3 new documents a month, with a small footer line.
-const freeDocs = MonthlyQuota('docs', 3);
+/// Free version: 3 new documents a month and up to 2 more for watching ads, with a small footer line.
+const freeDocs = MonthlyQuota('docs', 3, bonus: AdBonus('docs', max: 2, monthly: true));
 
 void main() => runSiteApp(config, (_) => const HomePage(), prepare: Repo.migrate);

@@ -61,7 +61,7 @@ class _HomePageState extends State<HomePage> {
   }
 
   Future<void> _newQuote() async {
-    if (!freeDocs.available && !await requirePro(context, config)) return;
+    if (!freeDocs.available && !await requirePro(context, config, bonus: freeDocs.bonus)) return;
     final c = Repo.company();
     final d = QuoteDoc(id: newId(), kind: DocKind.quote, number: Repo.nextNumber(DocKind.quote), date: DateTime.now(), currency: Settings.instance.currency, vatPct: c.vatPct);
     if (!mounted) return;
@@ -162,7 +162,7 @@ class _EditorPageState extends State<EditorPage> {
   }
 
   Future<void> _toInvoice() async {
-    if (!freeDocs.available && !await requirePro(context, config)) return;
+    if (!freeDocs.available && !await requirePro(context, config, bonus: freeDocs.bonus)) return;
     final inv = QuoteDoc.fromJson({...d.toJson(), 'id': newId()})
       ..kind = DocKind.invoice
       ..number = Repo.nextNumber(DocKind.invoice)

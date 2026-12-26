@@ -1,0 +1,8 @@
+{
+  "_help": "The line under the home screen of every app for people who have not bought it, when no Google ad is shown. Our own apps are built in. partners: links we earn from, shown first; apps lists the app ids it appears in, and play is true only if Google Play builds may show it (never for a site that sells digital goods). An entry with an empty url is hidden. play_links: the Google Play address of each of our apps once it is published, for example {\"sitequote\": \"https://play.google.com/store/apps/details?id=...\"}; Google Play builds only suggest apps listed here.",
+  "partners": [
+    {"title_en": "Wise", "title_ar": "Wise", "text_en": "Pay suppliers abroad and get paid in other currencies", "text_ar": "ادفع لمورديك في الخارج واستلم أموالك بعملات أخرى", "apps": ["tradedocs", "converter", "sitequote"], "play": true, "url": ""},
+    {"title_en": "Payhip", "title_ar": "Payhip", "text_en": "Open your own online store for free and sell your series", "text_ar": "افتح متجرك الإلكتروني مجاناً وبع مسلسلك", "apps": ["hikaya"], "play": false, "url": ""}
+  ],
+  "play_links": {}
+}

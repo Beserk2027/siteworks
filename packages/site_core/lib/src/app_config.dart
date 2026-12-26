@@ -11,8 +11,8 @@ class AppConfig {
     required this.appName,
     required this.appNameAr,
     required this.seedColor,
-    this.adsEnabled = false,
-    this.bannerAdUnitId = testBannerAdUnitId,
+    this.bannerAdUnitId = '',
+    this.rewardedAdUnitId = '',
     this.removeAdsProductId,
     this.proProductId,
     this.privacyPolicyUrl,
@@ -29,12 +29,12 @@ class AppConfig {
   final String appNameAr;
   final int seedColor;
 
-  /// Whether this app shows banner ads (ad-supported apps).
-  final bool adsEnabled;
+  /// AdMob units for people who have not bought the app: the banner, and the
+  /// video they can choose to watch at a free limit. An empty one is off. Each
+  /// app also needs its own AdMob App ID in AndroidManifest.xml.
+  final String bannerAdUnitId, rewardedAdUnitId;
 
-  /// AdMob banner unit. Defaults to Google's public test unit until the real
-  /// one is created in the AdMob account.
-  final String bannerAdUnitId;
+  bool get adsEnabled => bannerAdUnitId.isNotEmpty || rewardedAdUnitId.isNotEmpty;
 
   /// Play Billing product that removes ads, if offered.
   final String? removeAdsProductId;
@@ -62,7 +62,4 @@ class AppConfig {
   final bool showCurrency;
 
   bool get isPaidApp => proProductId != null;
-
-  /// Google's documented test banner unit for Android.
-  static const testBannerAdUnitId = 'ca-app-pub-3940256099942544/6300978111';
 }

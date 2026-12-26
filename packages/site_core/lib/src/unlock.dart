@@ -4,39 +4,45 @@ import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import 'ads.dart';
 import 'app_config.dart';
 import 'billing.dart';
+import 'json_store.dart';
 import 'license.dart';
 import 'settings.dart';
 import 'strings.dart';
 
 /// Shows the ways to unlock the paid version: Google Play (when enabled on
 /// Android), or buying on the web and entering the licence key.
-Future<void> showUnlockSheet(BuildContext context, AppConfig config,
-    {String? reason}) {
-  return showModalBottomSheet(
+///
+/// With [bonus], a person can also watch an ad to continue once; the sheet
+/// then returns true.
+Future<bool?> showUnlockSheet(BuildContext context, AppConfig config,
+    {String? reason, AdBonus? bonus}) {
+  return showModalBottomSheet<bool>(
     context: context,
     isScrollControlled: true,
     builder: (ctx) => Padding(
       padding: EdgeInsets.fromLTRB(
           16, 16, 16, 16 + MediaQuery.of(ctx).viewInsets.bottom),
-      child: _UnlockBody(config: config, reason: reason),
+      child: _UnlockBody(config: config, reason: reason, bonus: bonus),
     ),
   );
 }
 
 /// True when the user may use a paid feature; otherwise opens the unlock
-/// sheet and returns false.
-Future<bool> requirePro(BuildContext context, AppConfig config) async {
+/// sheet and returns false, or true when the user earned a [bonus] there.
+Future<bool> requirePro(BuildContext context, AppConfig config, {AdBonus? bonus}) async {
   if (Settings.instance.proUnlocked) return true;
-  await showUnlockSheet(context, config, reason: tr('free_limit'));
-  return Settings.instance.proUnlocked;
+  final earned = await showUnlockSheet(context, config, reason: tr('free_limit'), bonus: bonus);
+  return earned == true || Settings.instance.proUnlocked;
 }
 
 class _UnlockBody extends StatefulWidget {
-  const _UnlockBody({required this.config, this.reason});
+  const _UnlockBody({required this.config, this.reason, this.bonus});
   final AppConfig config;
   final String? reason;
+  final AdBonus? bonus;
   @override
   State<_UnlockBody> createState() => _UnlockBodyState();
 }
@@ -90,6 +96,12 @@ class _UnlockBodyState extends State<_UnlockBody> {
     _sub?.cancel();
     _key.dispose();
     super.dispose();
+  }
+
+  Future<void> _watch() async {
+    if (!await Rewarded.show()) return;
+    await widget.bonus!.add();
+    if (mounted) Navigator.of(context).pop(true);
   }
 
   Future<void> _activate() async {
@@ -147,6 +159,20 @@ class _UnlockBodyState extends State<_UnlockBody> {
             child: Text(tr('activate')),
           ),
         ],
+        if (widget.bonus?.available ?? false)
+          ValueListenableBuilder(
+            valueListenable: Rewarded.ready,
+            builder: (context, ready, _) => ready
+                ? Padding(
+                    padding: const EdgeInsets.only(top: 8),
+                    child: TextButton.icon(
+                      icon: const Icon(Icons.play_circle_outline),
+                      label: Text(tr('watch_one_more')),
+                      onPressed: _watch,
+                    ),
+                  )
+                : const SizedBox.shrink(),
+          ),
         if (_msg != null) ...[
           const SizedBox(height: 8),
           Text(_msg!),

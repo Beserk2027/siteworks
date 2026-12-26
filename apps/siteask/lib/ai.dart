@@ -14,7 +14,6 @@ final remote = RemoteConfig(configUrl('siteask.json'), {
   'free_daily': 20,
   'pro_daily': 200,
   'reward_bonus': 10,
-  'rewarded_unit': 'ca-app-pub-1635442727740491/1184069514',
   'providers': defaultProviders,
   'experts': <dynamic>[],
   'sponsors': <dynamic>[],

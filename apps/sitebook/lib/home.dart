@@ -43,7 +43,7 @@ class _HomePageState extends State<HomePage> {
 
   Future<void> _newSite() async {
     final sites = Repo.sites();
-    if (sites.length >= freeSites && !await requirePro(context, config)) return;
+    if (sites.length >= freeSites + siteBonus.earned && !await requirePro(context, config, bonus: siteBonus)) return;
     final n = TextEditingController(), c = TextEditingController();
     if (!mounted) return;
     final ok = await showDialog<bool>(
@@ -128,7 +128,7 @@ class _SitePageState extends State<SitePage> {
       ]),
     );
     if (choice == null || !mounted) return;
-    if (choice > 0 && !await requirePro(context, config)) return;
+    if (choice > 0 && !await requirePro(context, config, bonus: reportBonus)) return;
     DateTime from = now.subtract(const Duration(days: freeReportDays - 1)), to = now;
     if (choice == 1) from = DateTime(now.year, now.month);
     if (choice == 2) {

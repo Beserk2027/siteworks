@@ -67,15 +67,19 @@ class Settings extends ChangeNotifier {
     notifyListeners();
   }
 
-  bool get adsRemoved => _prefs.getBool('ads_removed') ?? false;
+  /// Key of something bought. The web apps share one storage, and buying one
+  /// app must not unlock the others there.
+  String ownKey(String key) => kIsWeb ? '${key}_$appId' : key;
+
+  bool get adsRemoved => _prefs.getBool(ownKey('ads_removed')) ?? false;
   set adsRemoved(bool v) {
-    _prefs.setBool('ads_removed', v);
+    _prefs.setBool(ownKey('ads_removed'), v);
     notifyListeners();
   }
 
-  bool get proUnlocked => _prefs.getBool('pro') ?? false;
+  bool get proUnlocked => _prefs.getBool(ownKey('pro')) ?? false;
   set proUnlocked(bool v) {
-    _prefs.setBool('pro', v);
+    _prefs.setBool(ownKey('pro'), v);
     notifyListeners();
   }
 

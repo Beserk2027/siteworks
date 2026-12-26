@@ -96,3 +96,6 @@ class Repo {
 }
 
 const freeWorkers = 5;
+
+/// Up to 2 more workers for watching ads.
+const workerBonus = AdBonus('workers', max: 2);

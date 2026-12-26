@@ -15,6 +15,7 @@ import 'how_to.dart';
 import 'language_page.dart';
 import 'languages.dart';
 import 'license.dart';
+import 'offers.dart';
 import 'remote_config.dart';
 import 'settings.dart';
 import 'strings.dart';
@@ -29,10 +30,12 @@ Future<void> runSiteApp(AppConfig config, WidgetBuilder home, {Future<void> Func
   await Settings.load();
   Settings.instance.appId = config.appId;
   await prepare?.call();
-  await Ads.init(config);
   await Billing.instance.init(config);
   if (config.isPaidApp) License.remote.refresh().then((_) => License.revalidate(config));
+  Offers.nextStart();
   runApp(SiteApp(config: config, home: home));
+  // After the first screen, so that a consent form has something behind it.
+  Ads.init(config);
 }
 
 class SiteApp extends StatefulWidget {
@@ -155,7 +158,7 @@ class SiteScaffold extends StatelessWidget {
       floatingActionButton: floatingActionButton,
       bottomNavigationBar: Column(
         mainAxisSize: MainAxisSize.min,
-        children: [?bottom, BannerSlot(config: config)],
+        children: [?bottom, BannerSlot(config: config, offers: home)],
       ),
     );
   }
@@ -174,6 +177,7 @@ class _SettingsPageState extends State<SettingsPage> {
   // Products Google Play offers now. In a Play build, an offer that is not
   // set up in Play Console yet stays hidden instead of leading nowhere.
   final _offered = <String>{};
+  bool _adChoices = false;
 
   bool _offers(String? id) => id != null && (!widget.config.usePlayBilling || kIsWeb || _offered.contains(id));
 
@@ -187,6 +191,9 @@ class _SettingsPageState extends State<SettingsPage> {
         });
       }
     }
+    Ads.privacyChoices.then((v) {
+      if (v && mounted) setState(() => _adChoices = true);
+    });
     Billing.instance.results.listen((ok) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
@@ -262,6 +269,12 @@ class _SettingsPageState extends State<SettingsPage> {
                 leading: const Icon(Icons.restore),
                 title: Text(tr('restore')),
                 onTap: Billing.instance.restore,
+              ),
+            if (_adChoices)
+              ListTile(
+                leading: const Icon(Icons.tune),
+                title: Text(tr('ad_choices')),
+                onTap: Ads.showPrivacyChoices,
               ),
             if (c.privacyPolicyUrl != null && sitePage(c.privacyPolicyUrl!) != null)
               ListTile(
