@@ -77,6 +77,23 @@ class _ChatPageState extends State<ChatPage> {
     _toEnd();
   }
 
+  Future<void> _report(ChatMessage answer, String question) async {
+    final yes = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(tr('report')),
+        content: Text(tr('report_ask')),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(tr('cancel'))),
+          FilledButton(onPressed: () => Navigator.pop(ctx, true), child: Text(tr('report_send'))),
+        ],
+      ),
+    );
+    if (yes != true) return;
+    final ok = await AiClient.report(expert: widget.expert.id, question: question, answer: answer.text);
+    if (mounted) showNote(context, tr(ok ? 'report_ok' : 'report_fail'));
+  }
+
   Future<void> _exportPdf() async {
     if (!await requirePro(context, config)) return;
     final theme = await PdfFonts.theme();
@@ -123,7 +140,8 @@ class _ChatPageState extends State<ChatPage> {
         Expanded(
           child: ListView(controller: _scroll, padding: const EdgeInsets.all(12), children: [
             if (msgs.isEmpty) ..._intro(context, e),
-            for (final m in msgs) _Bubble(message: m),
+            for (final (i, m) in msgs.indexed)
+              _Bubble(message: m, onReport: () => _report(m, i > 0 ? msgs[i - 1].text : '')),
             if (sponsor != null) SponsorCard(sponsor: sponsor),
             if (_busy)
               Padding(
@@ -201,8 +219,9 @@ class _ChatPageState extends State<ChatPage> {
 bool _rtl(String t) => RegExp(r'[\u0600-\u06FF]').hasMatch(t.length > 80 ? t.substring(0, 80) : t);
 
 class _Bubble extends StatelessWidget {
-  const _Bubble({required this.message});
+  const _Bubble({required this.message, required this.onReport});
   final ChatMessage message;
+  final VoidCallback onReport;
 
   @override
   Widget build(BuildContext context) {
@@ -240,6 +259,12 @@ class _Bubble extends StatelessWidget {
                   tooltip: tr('share'),
                   icon: const Icon(Icons.share_outlined, size: 18),
                   onPressed: () => shareText(_plain(message.text)),
+                ),
+                IconButton(
+                  visualDensity: VisualDensity.compact,
+                  tooltip: tr('report'),
+                  icon: const Icon(Icons.flag_outlined, size: 18),
+                  onPressed: onReport,
                 ),
               ]),
           ]),

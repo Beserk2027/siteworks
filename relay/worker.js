@@ -36,7 +36,8 @@ export default {
     if (request.method === 'OPTIONS') return new Response(null, { headers: CORS });
     const url = new URL(request.url);
     if (request.method === 'GET' && url.pathname === '/') return json({ ok: true, service: 'siteask-relay' });
-    if (request.method !== 'POST' || url.pathname !== '/v1/chat/completions') return json({ error: 'not found' }, 404);
+    const report = url.pathname === '/v1/report';
+    if (request.method !== 'POST' || !(report || url.pathname === '/v1/chat/completions')) return json({ error: 'not found' }, 404);
     if (request.headers.get('X-SiteAsk') !== '1') return json({ error: 'forbidden' }, 403);
 
     // Per-address limit through the free Rate Limiting binding, if set up.
@@ -48,6 +49,18 @@ export default {
 
     let body;
     try { body = await request.json(); } catch { return json({ error: 'bad request' }, 400); }
+
+    // A person flagged an answer in the app. Kept for 90 days in the REPORTS
+    // store (Cloudflare dashboard > Storage > KV). No address or account is saved.
+    if (report) {
+      const cut = (v, n) => (typeof v === 'string' ? v.slice(0, n) : '');
+      const entry = { expert: cut(body.expert, 80), question: cut(body.question, 4000), answer: cut(body.answer, 12000), at: new Date().toISOString() };
+      if (!entry.answer) return json({ error: 'bad request' }, 400);
+      if (!env.REPORTS) return json({ error: 'not set up' }, 503);
+      await env.REPORTS.put(`${entry.at}-${crypto.randomUUID().slice(0, 8)}`, JSON.stringify(entry), { expirationTtl: 90 * 86400 });
+      return json({ ok: true });
+    }
+
     const messages = Array.isArray(body.messages) ? body.messages : [];
     const clean = messages
       .filter((m) => m && ['system', 'user', 'assistant'].includes(m.role) && typeof m.content === 'string')

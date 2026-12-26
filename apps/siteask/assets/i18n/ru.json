@@ -84,5 +84,10 @@
  "SiteSafe Toolbox.": "SiteSafe Toolbox.",
  "Daily site diary in two minutes": "Дневник объекта за две минуты",
  "SiteBook builds the weekly client report for you.": "SiteBook составит еженедельный отчёт клиенту за вас.",
- "Suggested · SiteWorks app or partner": "Рекомендация · приложение SiteWorks или партнёра"
+ "Suggested · SiteWorks app or partner": "Рекомендация · приложение SiteWorks или партнёра",
+ "Report this answer": "Пожаловаться на этот ответ",
+ "Is this answer offensive, harmful or wrong? Your question and this answer will be sent to us to check.": "Этот ответ оскорбительный, вредный или неверный? Ваш вопрос и этот ответ будут отправлены нам на проверку.",
+ "Send report": "Отправить жалобу",
+ "Thank you. The report was sent.": "Спасибо. Жалоба отправлена.",
+ "The report could not be sent. Check your connection and try again.": "Не удалось отправить жалобу. Проверьте подключение и попробуйте снова."
 }
