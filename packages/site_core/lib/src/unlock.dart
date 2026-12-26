@@ -54,6 +54,7 @@ class _UnlockBodyState extends State<_UnlockBody> {
 
   // Google Play: the price of the product, once Play has answered.
   String? _price;
+  bool _yearly = false;
   bool _asked = false;
   StreamSubscription<bool>? _sub;
 
@@ -75,10 +76,12 @@ class _UnlockBodyState extends State<_UnlockBody> {
         setState(() => _msg = tr('purchase_failed'));
       }
     });
-    Billing.instance.priceOf(widget.config.proProductId!).then((p) {
+    Billing.instance.priceOf(widget.config.proProductId!).then((p) async {
+      final yearly = p != null && await Billing.instance.isYearly(widget.config.proProductId!);
       if (!mounted) return;
       setState(() {
         _price = p;
+        _yearly = yearly;
         _asked = true;
         if (p == null) _msg = tr('store_unavailable');
       });
@@ -147,6 +150,13 @@ class _UnlockBodyState extends State<_UnlockBody> {
                 mode: LaunchMode.externalApplication),
             child: Text(tr('buy_full')),
           ),
+        // Google Play wants the price, the period and how to cancel shown
+        // before a plan is bought.
+        if (play && _yearly && _price != null) ...[
+          const SizedBox(height: 8),
+          Text(tr('yearly_terms').replaceFirst('{price}', _price!),
+              style: Theme.of(context).textTheme.bodySmall),
+        ],
         if (!play) ...[
           const SizedBox(height: 16),
           TextField(

@@ -99,6 +99,17 @@ class Billing {
     }
   }
 
+  /// Whether Play sells the product as a yearly plan rather than once.
+  Future<bool> isYearly(String productId) async {
+    try {
+      if (!await available()) return false;
+      final res = await _iap.queryProductDetails({productId});
+      return res.productDetails.any((p) => p is GooglePlayProductDetails && p.subscriptionIndex != null);
+    } catch (_) {
+      return false;
+    }
+  }
+
   /// Starts the Play purchase sheet. Returns false if the product is unknown
   /// or the store is unavailable.
   Future<bool> buy(String productId) async {
