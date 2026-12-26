@@ -12,6 +12,7 @@ export 'src/exchange_rates.dart';
 export 'src/theme.dart';
 export 'src/settings.dart';
 export 'src/ads.dart';
+export 'src/offers.dart';
 export 'src/billing.dart';
 export 'src/license.dart';
 export 'src/json_store.dart';

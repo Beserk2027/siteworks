@@ -8,7 +8,6 @@ const config = AppConfig(
   appName: 'BuildCalc Suite',
   appNameAr: 'حاسبة البناء',
   seedColor: 0xFFE07A1F,
-  adsEnabled: true,
   bannerAdUnitId: 'ca-app-pub-1635442727740491/9672933626',
   removeAdsProductId: 'buildcalc_remove_ads',
   privacyPolicyUrl: 'privacy/buildcalc.html',

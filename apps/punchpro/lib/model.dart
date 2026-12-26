@@ -112,4 +112,9 @@ class Repo {
 
 /// Free version limits.
 const freeProjects = 1;
+
+/// One more project, and twice 5 more items a project, for watching ads.
+const projectBonus = AdBonus('projects', max: 1);
+const defectBonus = AdBonus('defects', max: 2);
+int get freeDefectsNow => freeDefects + 5 * defectBonus.earned;
 const freeDefects = 15;

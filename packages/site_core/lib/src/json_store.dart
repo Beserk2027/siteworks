@@ -39,9 +39,14 @@ String newId() => DateTime.now().microsecondsSinceEpoch.toRadixString(36);
 
 /// Counts uses of a limited free feature per calendar month.
 class MonthlyQuota {
-  const MonthlyQuota(this.key, this.limit);
+  const MonthlyQuota(this.key, this.free, {this.bonus});
   final String key;
-  final int limit;
+  final int free;
+
+  /// More uses this month, earned by watching ads.
+  final AdBonus? bonus;
+
+  int get limit => free + (bonus?.earned ?? 0);
 
   String get _k {
     final now = DateTime.now();
@@ -51,4 +56,22 @@ class MonthlyQuota {
   int get used => Settings.instance.getInt(_k);
   bool get available => Settings.instance.proUnlocked || used < limit;
   Future<void> use() => Settings.instance.setInt(_k, used + 1);
+}
+
+/// Extra free use earned by watching ads: at most [max] times, for good or
+/// [monthly]. Kept small, so that buying stays the better choice.
+class AdBonus {
+  const AdBonus(this.key, {required this.max, this.monthly = false});
+  final String key;
+  final int max;
+  final bool monthly;
+
+  String get _k {
+    final now = DateTime.now();
+    return 'adbonus_$key${monthly ? '_${now.year}_${now.month}' : ''}';
+  }
+
+  int get earned => Settings.instance.getInt(_k);
+  bool get available => earned < max;
+  Future<void> add() => Settings.instance.setInt(_k, earned + 1);
 }

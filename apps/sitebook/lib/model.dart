@@ -67,4 +67,8 @@ List<DiaryEntry> inRange(List<DiaryEntry> all, DateTime from, DateTime to) {
 
 /// Free plan: one site and weekly reports for the last 7 days only.
 const freeSites = 1;
+
+/// One more site, and 2 longer reports a month, for watching ads.
+const siteBonus = AdBonus('sites', max: 1);
+const reportBonus = AdBonus('reports', max: 2, monthly: true);
 const freeReportDays = 7;

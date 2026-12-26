@@ -12,3 +12,7 @@ binding = "AI"
 name = "LIMITER"
 namespace_id = "1001"
 simple = { limit = 12, period = 60 }
+
+# Answers that people reported in the app. Created at the first deploy.
+[[kv_namespaces]]
+binding = "REPORTS"

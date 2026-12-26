@@ -6,13 +6,13 @@ import 'ai.dart';
 import 'chat.dart';
 import 'experts.dart';
 import 'main.dart';
-import 'rewarded.dart';
 import 'store.dart';
 
 const strings = {
   'en': {
     'experts': 'Experts', 'chats': 'Chats', 'no_chats': 'Your conversations will appear here. They stay on this phone.',
     'left_today': '{n} message left today|{n} messages left today', 'unlimited': 'Using your own key: no daily limit',
+    'report': 'Report this answer', 'report_ask': 'Is this answer offensive, harmful or wrong? Your question and this answer will be sent to us to check.', 'report_send': 'Send report', 'report_ok': 'Thank you. The report was sent.', 'report_fail': 'The report could not be sent. Check your connection and try again.',
     'type_here': 'Ask in your own language…', 'send': 'Send', 'thinking': 'Thinking…',
     'err_limit': 'You have used today\'s free messages.', 'err_network': 'No connection. Check the internet and try again.',
     'err_busy': 'The AI service is busy right now. Try again in a minute.', 'err_key': 'Your key was refused. Check it in Settings → Your own AI key.',
@@ -28,6 +28,7 @@ const strings = {
   'ar': {
     'experts': 'الخبراء', 'chats': 'المحادثات', 'no_chats': 'ستظهر محادثاتك هنا، وهي محفوظة على هذا الهاتف فقط.',
     'unlimited': 'تستخدم مفتاحك الخاص: بلا حد يومي',
+    'report': 'الإبلاغ عن هذه الإجابة', 'report_ask': 'هل هذه الإجابة مسيئة أو ضارة أو خاطئة؟ سيُرسل سؤالك وهذه الإجابة إلينا لمراجعتهما.', 'report_send': 'إرسال البلاغ', 'report_ok': 'شكراً لك. تم إرسال البلاغ.', 'report_fail': 'تعذر إرسال البلاغ. تحقق من الاتصال وحاول مرة أخرى.',
     'type_here': 'اسأل بلغتك…', 'send': 'إرسال', 'thinking': 'جارٍ التفكير…',
     'err_limit': 'استخدمت رسائلك المجانية لهذا اليوم.', 'err_network': 'لا يوجد اتصال. تحقق من الإنترنت وحاول مجدداً.',
     'err_busy': 'خدمة الذكاء الاصطناعي مشغولة الآن. حاول بعد دقيقة.', 'err_key': 'تم رفض مفتاحك. تحقق منه في الإعدادات ← مفتاحك الخاص.',
@@ -73,7 +74,6 @@ class _HomePageState extends State<HomePage> {
   void initState() {
     super.initState();
     Strings.register(strings);
-    Rewarded.preload();
   }
 
   Future<void> _open(Expert e, {Chat? chat, String? starter}) async {
@@ -242,18 +242,22 @@ class MoreMessagesButtons extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Wrap(spacing: 4, children: [
-      if (Rewarded.available)
-        TextButton.icon(
-          icon: const Icon(Icons.play_circle_outline, size: 18),
-          label: Text(tr('watch_ad')),
-          onPressed: () async {
-            final ok = await Rewarded.show();
-            if (ok && context.mounted) {
-              showNote(context, tr('reward_ok'));
-            }
-            onChanged?.call();
-          },
-        ),
+      ValueListenableBuilder(
+        valueListenable: Rewarded.ready,
+        builder: (context, ready, _) => ready
+            ? TextButton.icon(
+                icon: const Icon(Icons.play_circle_outline, size: 18),
+                label: Text(tr('watch_ad')),
+                onPressed: () async {
+                  if (await Rewarded.show()) {
+                    await Quota.addBonus((remote.data['reward_bonus'] as num? ?? 10).toInt());
+                    if (context.mounted) showNote(context, tr('reward_ok'));
+                  }
+                  onChanged?.call();
+                },
+              )
+            : const SizedBox.shrink(),
+      ),
       TextButton.icon(
         icon: const Icon(Icons.workspace_premium_outlined, size: 18),
         label: Text(tr('go_pro')),

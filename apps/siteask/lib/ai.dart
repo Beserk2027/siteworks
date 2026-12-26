@@ -14,7 +14,6 @@ final remote = RemoteConfig(configUrl('siteask.json'), {
   'free_daily': 20,
   'pro_daily': 200,
   'reward_bonus': 10,
-  'rewarded_unit': 'ca-app-pub-1635442727740491/1184069514',
   'providers': defaultProviders,
   'experts': <dynamic>[],
   'sponsors': <dynamic>[],
@@ -186,6 +185,23 @@ class AiClient {
     }
   }
 
+  /// Sends an answer the user flagged to our relay, without leaving the app.
+  /// Google Play requires this of apps with AI answers.
+  static Future<bool> report({required String expert, required String question, required String answer}) async {
+    final relay = (remote.data['relay'] as String? ?? '').trim();
+    if (relay.isEmpty) return false;
+    try {
+      final res = await http
+          .post(Uri.parse('${relay.replaceAll(RegExp(r'/+$'), '')}/v1/report'),
+              headers: {'Content-Type': 'application/json', 'X-SiteAsk': '1'},
+              body: jsonEncode({'expert': expert, 'question': question, 'answer': answer}))
+          .timeout(const Duration(seconds: 30));
+      return res.statusCode == 200;
+    } catch (_) {
+      return false;
+    }
+  }
+
   /// Removes hidden reasoning blocks some free models return.
   static String _clean(String t) => t.replaceAll(RegExp(r'<think>[\s\S]*?</think>'), '').trim();
 }
@@ -195,6 +211,9 @@ Map<String, dynamic>? sponsorFor(String text) {
   final lower = text.toLowerCase();
   for (final raw in (remote.data['sponsors'] as List?) ?? const []) {
     final s = (raw as Map).cast<String, dynamic>();
+    // These cards open our website, which sells full versions on Payhip.
+    // Google Play doesn't allow that link.
+    if (playBuild && !((s['url'] as String?) ?? '').startsWith('http')) continue;
     final words = ((s['keywords'] as List?) ?? const []).cast<String>();
     if (words.any((w) => lower.contains(w.toLowerCase()))) return s;
   }

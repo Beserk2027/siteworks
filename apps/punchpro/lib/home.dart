@@ -63,7 +63,7 @@ class _HomePageState extends State<HomePage> {
   }
 
   Future<void> _new() async {
-    if (Repo.all().length >= freeProjects && !await requirePro(context, config)) return;
+    if (Repo.all().length >= freeProjects + projectBonus.earned && !await requirePro(context, config, bonus: projectBonus)) return;
     final p = Project(id: newId());
     final name = TextEditingController(), client = TextEditingController();
     if (!mounted) return;
@@ -145,8 +145,8 @@ class _ProjectPageState extends State<ProjectPage> {
   }
 
   Future<void> _edit(Defect? d) async {
-    if (d == null && p.defects.length >= freeDefects && !Settings.instance.proUnlocked) {
-      if (!await requirePro(context, config)) return;
+    if (d == null && p.defects.length >= freeDefectsNow && !Settings.instance.proUnlocked) {
+      if (!await requirePro(context, config, bonus: defectBonus)) return;
     }
     final item = d ?? Defect(id: newId());
     if (!mounted) return;

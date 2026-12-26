@@ -36,6 +36,7 @@ class Strings {
       'purchase_failed': 'Purchase not completed',
       'store_unavailable': 'The store is not available on this device',
       'guidance': 'Results are estimates. Check them before ordering or building.',
+      'yearly_terms': '{price} a year. It renews each year until you cancel. You can cancel at any time in Google Play, under Subscriptions.',
       'buy_full': 'Buy the full version',
       'enter_key': 'Enter licence key',
       'licence_key': 'Licence key',
@@ -64,6 +65,10 @@ class Strings {
       'currency_note': 'Changing the currency does not convert amounts you have already typed.',
       'currency_use': 'Use {code}',
       'rates_by': 'Rates by ExchangeRate-API',
+      'watch_one_more': 'Watch a short ad and continue for free',
+      'ad_choices': 'Ad privacy choices',
+      'offer_own': 'Our app',
+      'offer_partner': 'Sponsored',
     },
     'ar': {
       'settings': 'الإعدادات',
@@ -90,6 +95,7 @@ class Strings {
       'purchase_failed': 'لم تكتمل عملية الشراء',
       'store_unavailable': 'المتجر غير متاح على هذا الجهاز',
       'guidance': 'النتائج تقديرية. تحقق منها قبل الطلب أو التنفيذ.',
+      'yearly_terms': '{price} في السنة. يتجدد كل سنة حتى تلغيه. يمكنك الإلغاء في أي وقت من «الاشتراكات» في Google Play.',
       'buy_full': 'شراء النسخة الكاملة',
       'enter_key': 'إدخال مفتاح الترخيص',
       'licence_key': 'مفتاح الترخيص',
@@ -118,6 +124,10 @@ class Strings {
       'currency_note': 'تغيير العملة لا يحوّل المبالغ التي أدخلتها من قبل.',
       'currency_use': 'استخدم {code}',
       'rates_by': 'الأسعار من ExchangeRate-API',
+      'watch_one_more': 'شاهد إعلاناً قصيراً وتابع مجاناً',
+      'ad_choices': 'خيارات خصوصية الإعلانات',
+      'offer_own': 'من تطبيقاتنا',
+      'offer_partner': 'إعلان',
     },
   };
 

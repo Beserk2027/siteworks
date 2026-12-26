@@ -75,9 +75,9 @@ class License {
     when ??= purchased is num ? DateTime.fromMillisecondsSinceEpoch(purchased.toInt() * 1000) : null;
     // Unknown date format: fall back to when this phone first activated the key.
     when ??= DateTime.fromMillisecondsSinceEpoch(
-        Settings.instance.getInt('license_first') == 0
+        Settings.instance.getInt(Settings.instance.ownKey('license_first')) == 0
             ? DateTime.now().millisecondsSinceEpoch
-            : Settings.instance.getInt('license_first'));
+            : Settings.instance.getInt(Settings.instance.ownKey('license_first')));
     return DateTime.now().difference(when).inDays < days;
   }
 
@@ -97,11 +97,11 @@ class License {
     try {
       if (!await _check(config, trimmed)) return LicenseResult.invalid;
       final s = Settings.instance;
-      if (s.getString('license_key') != trimmed || s.getInt('license_first') == 0) {
-        await s.setInt('license_first', DateTime.now().millisecondsSinceEpoch);
+      if (s.getString(s.ownKey('license_key')) != trimmed || s.getInt(s.ownKey('license_first')) == 0) {
+        await s.setInt(s.ownKey('license_first'), DateTime.now().millisecondsSinceEpoch);
       }
-      await s.setString('license_key', trimmed);
-      await s.setInt('license_checked', DateTime.now().millisecondsSinceEpoch);
+      await s.setString(s.ownKey('license_key'), trimmed);
+      await s.setInt(s.ownKey('license_checked'), DateTime.now().millisecondsSinceEpoch);
       s.proUnlocked = true;
       s.adsRemoved = true;
       return LicenseResult.ok;
@@ -115,13 +115,13 @@ class License {
   /// keep the current state.
   static Future<void> revalidate(AppConfig config, {Duration every = const Duration(days: 7)}) async {
     final s = Settings.instance;
-    final key = s.getString('license_key');
+    final key = s.getString(s.ownKey('license_key'));
     if (key == null || key.isEmpty || !_configured(config)) return;
-    final last = DateTime.fromMillisecondsSinceEpoch(s.getInt('license_checked'));
+    final last = DateTime.fromMillisecondsSinceEpoch(s.getInt(s.ownKey('license_checked')));
     if (DateTime.now().difference(last) < every) return;
     try {
       final ok = await _check(config, key, count: false);
-      await s.setInt('license_checked', DateTime.now().millisecondsSinceEpoch);
+      await s.setInt(s.ownKey('license_checked'), DateTime.now().millisecondsSinceEpoch);
       if (!ok) {
         s.proUnlocked = false;
         s.adsRemoved = false;

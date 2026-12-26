@@ -84,5 +84,10 @@
  "SiteSafe Toolbox.": "SiteSafe Toolbox.",
  "Daily site diary in two minutes": "İki dakikada şantiye günlüğü",
  "SiteBook builds the weekly client report for you.": "SiteBook haftalık müşteri raporunu sizin için hazırlar.",
- "Suggested · SiteWorks app or partner": "Öneri · SiteWorks veya ortak uygulaması"
+ "Suggested · SiteWorks app or partner": "Öneri · SiteWorks veya ortak uygulaması",
+ "Report this answer": "Bu yanıtı bildir",
+ "Is this answer offensive, harmful or wrong? Your question and this answer will be sent to us to check.": "Bu yanıt rahatsız edici, zararlı veya yanlış mı? Sorunuz ve bu yanıt incelenmek üzere bize gönderilecek.",
+ "Send report": "Bildirimi gönder",
+ "Thank you. The report was sent.": "Teşekkürler. Bildirim gönderildi.",
+ "The report could not be sent. Check your connection and try again.": "Bildirim gönderilemedi. Bağlantınızı kontrol edip tekrar deneyin."
 }
