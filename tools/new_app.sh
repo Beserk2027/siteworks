@@ -15,5 +15,7 @@ if 'site_core' not in s:
 open(p,'w').write(s)
 PY
 rm -f test/widget_test.dart
+# Same release rules as the other apps: without them the app closes at start.
+[ -f android/app/proguard-rules.pro ] || cp ../buildcalc/android/app/proguard-rules.pro android/app/proguard-rules.pro
 flutter pub get >/dev/null 2>&1
 echo "created $name"
