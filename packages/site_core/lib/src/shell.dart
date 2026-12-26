@@ -171,9 +171,22 @@ class SettingsPage extends StatefulWidget {
 }
 
 class _SettingsPageState extends State<SettingsPage> {
+  // Products Google Play offers now. In a Play build, an offer that is not
+  // set up in Play Console yet stays hidden instead of leading nowhere.
+  final _offered = <String>{};
+
+  bool _offers(String? id) => id != null && (!widget.config.usePlayBilling || kIsWeb || _offered.contains(id));
+
   @override
   void initState() {
     super.initState();
+    if (widget.config.usePlayBilling && !kIsWeb) {
+      for (final id in [widget.config.proProductId, widget.config.removeAdsProductId].nonNulls) {
+        Billing.instance.priceOf(id).then((p) {
+          if (p != null && mounted) setState(() => _offered.add(id));
+        });
+      }
+    }
     Billing.instance.results.listen((ok) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
@@ -228,7 +241,7 @@ class _SettingsPageState extends State<SettingsPage> {
               ),
             ),
             ...widget.extra,
-            if (c.isPaidApp)
+            if (c.isPaidApp && (s.proUnlocked || _offers(c.proProductId)))
               ListTile(
                 leading: const Icon(Icons.workspace_premium_outlined),
                 title: Text(tr('full_version')),
@@ -237,14 +250,14 @@ class _SettingsPageState extends State<SettingsPage> {
               ),
             if (c.adsEnabled &&
                 Ads.started &&
-                c.removeAdsProductId != null &&
+                _offers(c.removeAdsProductId) &&
                 !s.adsRemoved)
               ListTile(
                 leading: const Icon(Icons.block),
                 title: Text(tr('remove_ads')),
                 onTap: () => _buy(c.removeAdsProductId!),
               ),
-            if (c.usePlayBilling && !kIsWeb)
+            if (c.usePlayBilling && !kIsWeb && (c.isPaidApp || c.removeAdsProductId != null))
               ListTile(
                 leading: const Icon(Icons.restore),
                 title: Text(tr('restore')),

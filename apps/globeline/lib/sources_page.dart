@@ -79,6 +79,13 @@ class SourcesPage extends StatelessWidget {
                 ),
             ],
             const Divider(),
+            // Google Play asks news apps for a contact web address in the app.
+            if (sitePage('privacy/globeline.html#contact') case final url?)
+              ListTile(
+                leading: const Icon(Icons.contact_support_outlined),
+                title: Text(tr('contact')),
+                onTap: () => launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication),
+              ),
             ListTile(
               leading: const Icon(Icons.campaign_outlined),
               title: Text(tr('advertise')),

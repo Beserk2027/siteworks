@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -44,8 +46,48 @@ class _UnlockBodyState extends State<_UnlockBody> {
   bool _busy = false;
   String? _msg;
 
+  // Google Play: the price of the product, once Play has answered.
+  String? _price;
+  bool _asked = false;
+  StreamSubscription<bool>? _sub;
+
+  bool get _play =>
+      widget.config.usePlayBilling &&
+      !kIsWeb &&
+      defaultTargetPlatform == TargetPlatform.android &&
+      widget.config.proProductId != null;
+
+  @override
+  void initState() {
+    super.initState();
+    if (!_play) return;
+    _sub = Billing.instance.results.listen((ok) {
+      if (!mounted) return;
+      if (Settings.instance.proUnlocked) {
+        Navigator.of(context).pop();
+      } else if (!ok) {
+        setState(() => _msg = tr('purchase_failed'));
+      }
+    });
+    Billing.instance.priceOf(widget.config.proProductId!).then((p) {
+      if (!mounted) return;
+      setState(() {
+        _price = p;
+        _asked = true;
+        if (p == null) _msg = tr('store_unavailable');
+      });
+    });
+  }
+
+  Future<void> _buy() async {
+    if (!await Billing.instance.buy(widget.config.proProductId!) && mounted) {
+      setState(() => _msg = tr('store_unavailable'));
+    }
+  }
+
   @override
   void dispose() {
+    _sub?.cancel();
     _key.dispose();
     super.dispose();
   }
@@ -69,10 +111,7 @@ class _UnlockBodyState extends State<_UnlockBody> {
   @override
   Widget build(BuildContext context) {
     final c = widget.config;
-    final play = c.usePlayBilling &&
-        !kIsWeb &&
-        defaultTargetPlatform == TargetPlatform.android &&
-        c.proProductId != null;
+    final play = _play;
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -85,8 +124,10 @@ class _UnlockBodyState extends State<_UnlockBody> {
         const SizedBox(height: 16),
         if (play)
           FilledButton(
-            onPressed: () => Billing.instance.buy(c.proProductId!),
-            child: Text(tr('buy_full')),
+            onPressed: _price == null ? null : _buy,
+            child: Text(_price == null
+                ? (_asked ? tr('buy_full') : '…')
+                : '${tr('buy_full')} · $_price'),
           )
         else if (License.buyUrl(c) != null)
           FilledButton(

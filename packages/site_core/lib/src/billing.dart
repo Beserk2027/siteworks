@@ -39,8 +39,12 @@ class Billing {
 
   Future<String?> priceOf(String productId) async {
     if (!await available()) return null;
-    final res = await _iap.queryProductDetails({productId});
-    return res.productDetails.isEmpty ? null : res.productDetails.first.price;
+    try {
+      final res = await _iap.queryProductDetails({productId});
+      return res.productDetails.isEmpty ? null : res.productDetails.first.price;
+    } catch (_) {
+      return null;
+    }
   }
 
   /// Starts the Play purchase sheet. Returns false if the product is unknown
