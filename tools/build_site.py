@@ -133,23 +133,22 @@ for a in apps:
     open(os.path.join(out, 'about', f'{i}.html'), 'w', encoding='utf-8').write(page(a['name'], body, head=head))
 
 NETWORK = {
-    'buildcalc': ['advertising (Google AdMob, Android app only)'],
-    'converter': ['advertising (Google AdMob, Android app only)', 'daily currency rates from ExchangeRate-API (open.er-api.com); no personal data is sent'],
+    'buildcalc': [],
+    'converter': ['daily currency rates from ExchangeRate-API (open.er-api.com); no personal data is sent'],
     'sitequote': ['licence key check with Payhip when you unlock the full version'],
     'punchpro': ['licence key check with Payhip when you unlock the full version'],
     'crewclock': ['licence key check with Payhip when you unlock the full version'],
-    'sitesafe': ['advertising (Google AdMob, Android app only)'],
+    'sitesafe': [],
     'toolpick': ['a small settings file from this website with store links; opening a store link takes you to that store, which has its own privacy policy'],
     'pricewatch': ['the monthly price file and supplier list from this website', 'daily currency rates from ExchangeRate-API (open.er-api.com); no personal data is sent'],
     'tradedocs': ['a small file from this website with partner links; partner sites have their own privacy policies'],
     'sitebook': ['licence key check with Payhip for your subscription, about once a week'],
-    'siteask': ['sending the messages you type to an AI service to get the answer (see "AI answers" below)', 'advertising (Google AdMob, Android app only)', 'licence key check with Payhip if you buy Pro', 'a small settings file from this website with expert packs and partner suggestions'],
+    'siteask': ['sending the messages you type to an AI service to get the answer (see "AI answers" below)', 'licence key check with Payhip if you buy Pro', 'a small settings file from this website with expert packs and partner suggestions'],
     'hikaya': ['the drama catalog file from this website', 'poster pictures from YouTube (i.ytimg.com), which receives your IP address like any website',
                'opening an episode, a store or a submission form takes you to YouTube, Gumroad, Payhip or GitHub, which have their own privacy policies'],
-    'globeline': ['advertising (Google AdMob, Android app only)',
-               'news headlines from this website and from the news sites, YouTube channels and social accounts you choose to follow; opening a story takes you to the publisher, which has its own privacy policy',
+    'globeline': ['news headlines from this website and from the news sites, YouTube channels and social accounts you choose to follow; opening a story takes you to the publisher, which has its own privacy policy',
                'licence key check with Payhip when you buy Pro; the Google Play version sells Pro through Google Play instead'],
-    'healthkitchen': ['advertising (Google AdMob, Android app only)', 'recipe updates and partner links from this website; no personal or health data is sent', 'opening a cooking video takes you to YouTube, which has its own privacy policy', 'licence key check with Payhip when you unlock the full version'],
+    'healthkitchen': ['recipe updates and partner links from this website; no personal or health data is sent', 'opening a cooking video takes you to YouTube, which has its own privacy policy', 'licence key check with Payhip when you unlock the full version'],
 }
 AI_NOTE = {
     'siteask': '<h3>AI answers</h3><p>When you send a message, the conversation of that chat (your messages, earlier answers and the selected expert\'s instructions) is sent to an AI service to write the answer. By default it goes through our relay on Cloudflare Workers to one of these services: Google Gemini API, Groq, Cerebras, OpenRouter or Cloudflare Workers AI. Our relay does not store your messages. Those services process them under their own terms; free AI services may keep messages and use them to improve their products, and staff may review them. <b>Do not type passwords, bank details, ID numbers or other sensitive personal information.</b> If you add your own key, messages go straight from your device to the service you chose, under your own account. Your chats are saved only on your device.</p><p>If you report an answer, that question and answer are sent to us so we can check them. They are kept for 90 days, without your name or address.</p>',
@@ -160,15 +159,16 @@ HEALTH = ('<h3>Health information</h3><p>The health conditions you tick, your fa
           'They are never sent to us, to advertisers or to anyone else. The app gives general information, not medical advice.</p>')
 for a in apps:
     i = a['id']
-    net = ''.join(f'<li>{html.escape(n)}</li>' for n in NETWORK[i])
-    ads = 'advertising' in ' '.join(NETWORK[i])
+    # Every app can show ads to people who have not bought it.
+    common = ['advertising (Google AdMob, Android app only)', 'a small file from this website with suggestions of our other apps and of partners; nothing about you is sent, and tapping one opens its website']
+    net = ''.join(f'<li>{html.escape(n)}</li>' for n in common + NETWORK[i])
     body = f"""<header><h1>{html.escape(a['name'])} privacy policy</h1><p>Last updated: 26 December 2026</p></header><main><article>
 <p>{html.escape(a['name'])} is made to keep your work on your own device. We do not run accounts or servers that store your data, and we do not sell data.</p>
 <h3>What the app stores</h3><p>Everything you enter or save (for example projects, quotes, workers, photos, notes or your saved dramas) is saved only on your device or in your browser's storage. If you uninstall the app or clear browser data, it is deleted. Files you share (PDF or spreadsheet) go only where you send them.</p>
 {'' if i == 'hikaya' else '<h3>Camera and photos</h3><p>If you add photos, the app uses the camera or gallery only when you tap the button, and keeps the photos on your device.</p>'}
 <h3>Internet use</h3><p>The app connects to the internet only for:</p><ul>{net}</ul>
 {AI_NOTE.get(i, '')}
-{'<h3>Advertising</h3><p>The free Android app shows ads from Google AdMob. Google may use your device advertising ID to show and measure ads. You can reset or limit this in your phone settings. See <a href="https://policies.google.com/technologies/ads">how Google uses data in ads</a>. The web version shows no ads.</p>' if ads else ''}
+<h3>Advertising</h3><p>The free Android app may show ads from Google AdMob. Google may use your device advertising ID to show and measure ads. You can reset or limit this in your phone settings. Where the law requires it, the app asks for your consent first, and you can change your answer in the app's settings. See <a href="https://policies.google.com/technologies/ads">how Google uses data in ads</a>. The web version shows no Google ads. Suggestions marked "Sponsored" are links to partners, and we may earn a fee if you use them. Buying the full version or removing ads turns all of this off.</p>
 <h3>Children</h3><p>{html.escape(AUDIENCE.get(i, CHILDREN.get(i, 'The app is meant for adults working in construction and trade. It is not directed at children.')))}</p>
 {HEALTH if i == 'healthkitchen' else ''}
 <h3 id="contact">Contact</h3><p>Questions: <a href="mailto:{html.escape(email)}">{html.escape(email)}</a></p>
