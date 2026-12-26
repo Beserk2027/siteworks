@@ -13,6 +13,7 @@ const strings = {
   'en': {
     'experts': 'Experts', 'chats': 'Chats', 'no_chats': 'Your conversations will appear here. They stay on this phone.',
     'left_today': '{n} message left today|{n} messages left today', 'unlimited': 'Using your own key: no daily limit',
+    'report': 'Report this answer', 'report_ask': 'Is this answer offensive, harmful or wrong? Your question and this answer will be sent to us to check.', 'report_send': 'Send report', 'report_ok': 'Thank you. The report was sent.', 'report_fail': 'The report could not be sent. Check your connection and try again.',
     'type_here': 'Ask in your own language…', 'send': 'Send', 'thinking': 'Thinking…',
     'err_limit': 'You have used today\'s free messages.', 'err_network': 'No connection. Check the internet and try again.',
     'err_busy': 'The AI service is busy right now. Try again in a minute.', 'err_key': 'Your key was refused. Check it in Settings → Your own AI key.',
@@ -28,6 +29,7 @@ const strings = {
   'ar': {
     'experts': 'الخبراء', 'chats': 'المحادثات', 'no_chats': 'ستظهر محادثاتك هنا، وهي محفوظة على هذا الهاتف فقط.',
     'unlimited': 'تستخدم مفتاحك الخاص: بلا حد يومي',
+    'report': 'الإبلاغ عن هذه الإجابة', 'report_ask': 'هل هذه الإجابة مسيئة أو ضارة أو خاطئة؟ سيُرسل سؤالك وهذه الإجابة إلينا لمراجعتهما.', 'report_send': 'إرسال البلاغ', 'report_ok': 'شكراً لك. تم إرسال البلاغ.', 'report_fail': 'تعذر إرسال البلاغ. تحقق من الاتصال وحاول مرة أخرى.',
     'type_here': 'اسأل بلغتك…', 'send': 'إرسال', 'thinking': 'جارٍ التفكير…',
     'err_limit': 'استخدمت رسائلك المجانية لهذا اليوم.', 'err_network': 'لا يوجد اتصال. تحقق من الإنترنت وحاول مجدداً.',
     'err_busy': 'خدمة الذكاء الاصطناعي مشغولة الآن. حاول بعد دقيقة.', 'err_key': 'تم رفض مفتاحك. تحقق منه في الإعدادات ← مفتاحك الخاص.',

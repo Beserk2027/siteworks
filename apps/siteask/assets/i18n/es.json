@@ -84,5 +84,10 @@
  "SiteSafe Toolbox.": "SiteSafe Toolbox.",
  "Daily site diary in two minutes": "Diario de obra en dos minutos",
  "SiteBook builds the weekly client report for you.": "SiteBook prepara por usted el informe semanal del cliente.",
- "Suggested · SiteWorks app or partner": "Sugerencia · aplicación de SiteWorks o socio"
+ "Suggested · SiteWorks app or partner": "Sugerencia · aplicación de SiteWorks o socio",
+ "Report this answer": "Denunciar esta respuesta",
+ "Is this answer offensive, harmful or wrong? Your question and this answer will be sent to us to check.": "¿Esta respuesta es ofensiva, dañina o incorrecta? Tu pregunta y esta respuesta se nos enviarán para revisarlas.",
+ "Send report": "Enviar denuncia",
+ "Thank you. The report was sent.": "Gracias. La denuncia se ha enviado.",
+ "The report could not be sent. Check your connection and try again.": "No se pudo enviar la denuncia. Comprueba tu conexión e inténtalo de nuevo."
 }

@@ -84,5 +84,10 @@
  "SiteSafe Toolbox.": "SiteSafe Toolbox.",
  "Daily site diary in two minutes": "Site diary sa loob ng dalawang minuto",
  "SiteBook builds the weekly client report for you.": "Ginagawa ng SiteBook ang lingguhang report sa kliyente para sa iyo.",
- "Suggested · SiteWorks app or partner": "Mungkahi · app ng SiteWorks o partner"
+ "Suggested · SiteWorks app or partner": "Mungkahi · app ng SiteWorks o partner",
+ "Report this answer": "I-report ang sagot na ito",
+ "Is this answer offensive, harmful or wrong? Your question and this answer will be sent to us to check.": "Nakakasakit, nakakapinsala o mali ba ang sagot na ito? Ipapadala sa amin ang tanong mo at ang sagot na ito para suriin.",
+ "Send report": "Ipadala ang report",
+ "Thank you. The report was sent.": "Salamat. Naipadala na ang report.",
+ "The report could not be sent. Check your connection and try again.": "Hindi naipadala ang report. Suriin ang koneksyon mo at subukang muli."
 }
