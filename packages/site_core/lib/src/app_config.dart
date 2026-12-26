@@ -1,3 +1,9 @@
+/// True in builds made for Google Play (`--dart-define=STORE=play`). Google
+/// requires its own billing there and allows no link to another checkout, so
+/// these builds sell through Play and never show Payhip or licence keys.
+/// Uptodown, other stores and the website use the normal build.
+const playBuild = String.fromEnvironment('STORE') == 'play';
+
 /// Per-app settings. Each app passes one of these to [SiteApp].
 class AppConfig {
   const AppConfig({
@@ -12,7 +18,7 @@ class AppConfig {
     this.privacyPolicyUrl,
     this.buyUrl,
     this.licenseProductId,
-    this.usePlayBilling = false,
+    this.usePlayBilling = playBuild,
     this.showUnits = true,
     this.showCurrency = false,
   });
@@ -45,7 +51,8 @@ class AppConfig {
   /// Gumroad product id that licence keys must belong to.
   final String? licenseProductId;
 
-  /// Use Google Play Billing (only once the app is published on Play).
+  /// Sell through Google Play Billing instead of licence keys. On in Google
+  /// Play builds only.
   final bool usePlayBilling;
 
   /// Whether the settings page offers metric or imperial units.

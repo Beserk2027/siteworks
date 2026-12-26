@@ -148,7 +148,7 @@ NETWORK = {
                'opening an episode, a store or a submission form takes you to YouTube, Gumroad, Payhip or GitHub, which have their own privacy policies'],
     'globeline': ['advertising (Google AdMob, Android app only)',
                'news headlines from this website and from the news sites, YouTube channels and social accounts you choose to follow; opening a story takes you to the publisher, which has its own privacy policy',
-               'licence key check with Payhip when you buy Pro'],
+               'licence key check with Payhip when you buy Pro; the Google Play version sells Pro through Google Play instead'],
     'healthkitchen': ['advertising (Google AdMob, Android app only)', 'recipe updates and partner links from this website; no personal or health data is sent', 'opening a cooking video takes you to YouTube, which has its own privacy policy', 'licence key check with Payhip when you unlock the full version'],
 }
 AI_NOTE = {
@@ -162,7 +162,7 @@ for a in apps:
     i = a['id']
     net = ''.join(f'<li>{html.escape(n)}</li>' for n in NETWORK[i])
     ads = 'advertising' in ' '.join(NETWORK[i])
-    body = f"""<header><h1>{html.escape(a['name'])} privacy policy</h1><p>Last updated: 19 December 2026</p></header><main><article>
+    body = f"""<header><h1>{html.escape(a['name'])} privacy policy</h1><p>Last updated: 26 December 2026</p></header><main><article>
 <p>{html.escape(a['name'])} is made to keep your work on your own device. We do not run accounts or servers that store your data, and we do not sell data.</p>
 <h3>What the app stores</h3><p>Everything you enter or save (for example projects, quotes, workers, photos, notes or your saved dramas) is saved only on your device or in your browser's storage. If you uninstall the app or clear browser data, it is deleted. Files you share (PDF or spreadsheet) go only where you send them.</p>
 {'' if i == 'hikaya' else '<h3>Camera and photos</h3><p>If you add photos, the app uses the camera or gallery only when you tap the button, and keeps the photos on your device.</p>'}
@@ -171,7 +171,7 @@ for a in apps:
 {'<h3>Advertising</h3><p>The free Android app shows ads from Google AdMob. Google may use your device advertising ID to show and measure ads. You can reset or limit this in your phone settings. See <a href="https://policies.google.com/technologies/ads">how Google uses data in ads</a>. The web version shows no ads.</p>' if ads else ''}
 <h3>Children</h3><p>{html.escape(AUDIENCE.get(i, CHILDREN.get(i, 'The app is meant for adults working in construction and trade. It is not directed at children.')))}</p>
 {HEALTH if i == 'healthkitchen' else ''}
-<h3>Contact</h3><p>Questions: <a href="mailto:{html.escape(email)}">{html.escape(email)}</a></p>
+<h3 id="contact">Contact</h3><p>Questions: <a href="mailto:{html.escape(email)}">{html.escape(email)}</a></p>
 <hr><div class="ar"><h3>الخصوصية باختصار</h3><p>يحفظ التطبيق بياناتك على جهازك فقط، ولا نبيع أي بيانات. يتصل بالإنترنت فقط للأغراض المذكورة أعلاه.</p></div>
 </article></main>"""
     open(os.path.join(out, 'privacy', f'{i}.html'), 'w', encoding='utf-8').write(page(f"{a['name']} privacy policy", body))
