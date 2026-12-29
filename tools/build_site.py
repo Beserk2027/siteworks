@@ -132,6 +132,38 @@ for a in apps:
     head = f'<meta name="description" content="{E(a["en_desc"])}"><meta property="og:title" content="{E(a["name"])}"><meta property="og:description" content="{E(a["en_desc"])}">'
     open(os.path.join(out, 'about', f'{i}.html'), 'w', encoding='utf-8').write(page(a['name'], body, head=head))
 
+# One page that a "testers wanted" post can link to. It gives the three steps
+# to join a Google Play closed test. Add an app to site/testing.json once its
+# test is live, and take it out when the app is public.
+test = json.load(open(os.path.join(root, 'site', 'testing.json'), encoding='utf-8'))
+testing = [a for a in apps if a['id'] in test['apps']]
+if testing:
+    E = html.escape
+    group = f"https://groups.google.com/g/{test['group']}"
+
+    def test_steps(name, join, become, install):
+        rows = ''.join(f"""<h3>{E(a[name])}</h3><div class="btns"><a class="btn" href="https://play.google.com/apps/testing/app.siteworks.{a['id']}">{become}</a>
+<a class="btn alt" href="https://play.google.com/store/apps/details?id=app.siteworks.{a['id']}">{install}</a></div>""" for a in testing)
+        return f'<div class="btns" style="margin-bottom:8px"><a class="btn" href="{group}">{join}</a></div>{rows}'
+
+    en = test_steps('name', '1. Join the testers group', '2. Become a tester', '3. Install from Google Play')
+    ar = test_steps('ar', '1. انضم إلى مجموعة المختبرين', '2. كن مختبراً', '3. ثبّت من Google Play')
+    os.makedirs(os.path.join(out, 'test'), exist_ok=True)
+    open(os.path.join(out, 'test', 'index.html'), 'w', encoding='utf-8').write(page('Test our Android apps', f"""
+<header><h1>Test our Android apps</h1><p>ساعدنا في اختبار تطبيقاتنا على أندرويد</p></header><main class="wide">
+<article><p>We need at least 12 people with Android phones before Google lets us publish. It is free and takes about two minutes. Use the same Google account for every step, the one on your phone.</p>
+{en}
+<ul><li>Stay in the test for <b>14 days in a row</b> and open the app a few times.</li>
+<li>If a link says the app is not found, finish the earlier steps, wait an hour and try again.</li>
+<li>Tell us what is wrong or missing: <a href="mailto:{E(email)}">{E(email)}</a>. That helps most.</li>
+<li>The app shows ads. Please tap one only if it really interests you.</li></ul></article>
+<article class="ar" style="margin-top:16px"><p>نحتاج إلى 12 شخصاً على الأقل لديهم هواتف أندرويد قبل أن تسمح لنا Google بالنشر. الاختبار مجاني ويستغرق نحو دقيقتين. استخدم حساب Google نفسه في كل الخطوات، وهو الحساب الموجود على هاتفك.</p>
+{ar}
+<ul><li>ابقَ في الاختبار <b>14 يوماً متتالياً</b> وافتح التطبيق عدة مرات.</li>
+<li>إذا ظهر أن التطبيق غير موجود، فأكمل الخطوات السابقة وانتظر ساعة ثم حاول مجدداً.</li>
+<li>أخبرنا بما لا يعمل أو ينقص: <a href="mailto:{E(email)}">{E(email)}</a>. هذا أكثر ما يساعدنا.</li>
+<li>يعرض التطبيق إعلانات. اضغط على الإعلان فقط إذا كان يهمك فعلاً.</li></ul></article></main>"""))
+
 NETWORK = {
     'buildcalc': [],
     'converter': ['daily currency rates from ExchangeRate-API (open.er-api.com); no personal data is sent'],
