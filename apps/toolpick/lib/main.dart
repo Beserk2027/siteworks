@@ -10,6 +10,7 @@ const config = AppConfig(
   appName: 'ToolPick',
   appNameAr: 'تول بيك لاختيار العدد',
   seedColor: 0xFF00897B,
+  bannerAdUnitId: 'ca-app-pub-1635442727740491/2447518447',
   privacyPolicyUrl: 'privacy/toolpick.html',
 );
 
