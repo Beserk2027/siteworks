@@ -9,6 +9,7 @@ const config = AppConfig(
   appName: 'TradeDocs',
   appNameAr: 'تريد دوكس للمستندات التجارية',
   seedColor: 0xFF0D47A1,
+  bannerAdUnitId: 'ca-app-pub-1635442727740491/5415986231',
   privacyPolicyUrl: 'privacy/tradedocs.html',
 );
 
