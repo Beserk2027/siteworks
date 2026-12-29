@@ -8,6 +8,8 @@ const config = AppConfig(
   appName: 'PunchPro',
   appNameAr: 'بانش برو للملاحظات',
   seedColor: 0xFFC0392B,
+  bannerAdUnitId: 'ca-app-pub-1635442727740491/3312567070',
+  rewardedAdUnitId: 'ca-app-pub-1635442727740491/7480353279',
   proProductId: 'punchpro_full',
   privacyPolicyUrl: 'privacy/punchpro.html',
 );

@@ -10,6 +10,8 @@ const config = AppConfig(
   appName: 'SiteQuote',
   appNameAr: 'سايت كوت للعروض',
   seedColor: 0xFF1E5AA8,
+  bannerAdUnitId: 'ca-app-pub-1635442727740491/3213805204',
+  rewardedAdUnitId: 'ca-app-pub-1635442727740491/3812571008',
   proProductId: 'sitequote_full',
   privacyPolicyUrl: 'privacy/sitequote.html',
 );
